@@ -1,6 +1,5 @@
 {
   "status": "PASS",
-  "pure_init_fast_path": false,
   "verify_file": "CernyAutomata/Verify.lean",
   "declarations_verified": 348,
   "axioms_stdout_sha256": "e3a55aa4f493c8e2a7eff48d4e9c40417f4239779659388e1b7a7b9734c54726",
@@ -6062,8 +6061,7 @@
         "name": "CernyAutomata.cor2B_dim_zeroAt_ge_nonvacuous",
         "statement": "∃ (n : ℕ) (q : Fin n) (ℱ : Finset (Finset (Fin n))) (_ : ℱ.Nonempty) (_ : ∀ S ∈ ℱ, q ∈ S), True"
       }
-    ],
-    "bridges": []
+    ]
   },
   "target": "CernyAutomata",
   "spec_file": "Challenge.lean",

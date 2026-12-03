@@ -34,12 +34,12 @@ sources:
   - title: "Explicit Finite-State Bounds, Linear-Algebraic Parity Sharpenings, Exact Compression Laws, and Pure-Kernel Lean 4 Proofs for Synchronizing Automata"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/cerny-synchronizing-automata"
+    id: "https://doi.org/10.5281/zenodo.24774488"
     type: paper
-    location: "https://mathdiscoveries.org/results/cerny-synchronizing-automata"
+    location: "https://doi.org/10.5281/zenodo.24774488"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper states and proves the core written claims formalized here (including automaton-level Krylov bounds, unconditional Szykula Lemma 2 and de-bundled DFA-to-profile bridge, universal binary sink maxima for n = 2..5, and exact profiles for all eight sporadic extremals n = 3..6). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "The companion paper states and proves the core written claims formalized here (including automaton-level Krylov bounds, unconditional Szykula Lemma 2 and de-bundled DFA-to-profile bridge, universal binary sink maxima for n = 2..5, and exact profiles for all eight sporadic extremals n = 3..6). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/cerny-synchronizing-automata."
   - title: "An extremal problem for two families of sets"
     authors:
       - "Peter Frankl"

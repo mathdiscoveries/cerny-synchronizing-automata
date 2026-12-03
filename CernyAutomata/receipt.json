@@ -1693,8 +1693,7 @@
     ],
     "custom_definition_count": 12,
     "spec_comparator_checked": 199,
-    "spec_mismatches": [],
-    "stderr_tail": ""
+    "spec_mismatches": []
   },
   "kernel_fidelity": {
     "ok": true,

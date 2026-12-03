@@ -268,40 +268,28 @@ def isPow2Ge4 (n : ℕ) : Prop :=
 
 instance (n : ℕ) : Decidable (isPow2Ge4 n) :=
   inferInstanceAs (Decidable (4 ≤ n ∧ n = 2 ^ Nat.log 2 n))
-
 def eulerianBoundPow2 (n : ℕ) : ℕ :=
   if isPow2Ge4 n then eulerianBound n - 1 else eulerianBound n
-
 def avoidingBound (n : ℕ) : ℕ :=
   (n - 2) * (n - 1 - Nat.log 2 (n - 3)) + 2 ^ (Nat.log 2 (n - 3) + 1)
-
 /-! ## Public Definitions from `AutomatonBounds.lean` -/
-
 def IsPseudoEulerian {Q α : Type*} [Fintype Q] [Fintype α] [DecidableEq Q]
     (A : DFA Q α) : Prop :=
   ∃ w : α → ℚ, (∀ a : α, 0 < w a) ∧ (∑ a : α, w a) = 1 ∧
     ∀ q : Q, (∑ a : α, ((Finset.univ.filter (fun p : Q => A.δ p a = q)).card : ℚ) * w a) = 1
-
 def IsStronglyConnected {Q α : Type*} (A : DFA Q α) : Prop :=
   ∀ p q : Q, ∃ w : List α, evalWord A p w = q
-
 def HasAvoidingThresholdAtMost {Q α : Type*} [Fintype Q] [DecidableEq Q]
     (A : DFA Q α) (q : Q) (k : ℕ) : Prop :=
   ∃ w : List α, w.length ≤ k ∧ IsAvoidWord A q w
-
 /-! ## Public Definitions from `CernyWielandtLaws.lean` -/
-
 def cmaxCerny (n k : ℕ) : ℕ :=
   (n / k) * (2 * n + 1 - k * (n / k + 1))
-
 def cmaxWielandt (n k : ℕ) : ℕ :=
   (n / k) * (2 * n - k * (n / k + 1)) + 1
-
 def prefixSubset (n s : ℕ) : Finset (Fin n) :=
   Finset.univ.filter (fun x : Fin n => x.val < s)
-
 /-! ## Public Definitions from `ExtremalWitnesses.lean` -/
-
 def eul4Witness1 : DFA (Fin 4) Bool where
   δ q c :=
     match c, q.val with
@@ -313,7 +301,6 @@ def eul4Witness1 : DFA (Fin 4) Bool where
     | true, 1 => 2
     | true, 2 => 3
     | true, _ => 1
-
 def eul4Witness2 : DFA (Fin 4) Bool where
   δ q c :=
     match c, q.val with
@@ -325,7 +312,6 @@ def eul4Witness2 : DFA (Fin 4) Bool where
     | true, 1 => 1
     | true, 2 => 3
     | true, _ => 2
-
 def tern3AvoidWitness : DFA (Fin 3) (Fin 3) where
   δ q c :=
     match c.val, q.val with
@@ -338,7 +324,6 @@ def tern3AvoidWitness : DFA (Fin 3) (Fin 3) where
     | _, 0 => 0
     | _, 1 => 1
     | _, _ => 0
-
 def eul6Witness : DFA (Fin 6) Bool where
   δ q c :=
     match c, q.val with
@@ -354,7 +339,6 @@ def eul6Witness : DFA (Fin 6) Bool where
     | true, 3 => 5
     | true, 4 => 4
     | true, _ => 5
-
 def martyugin7Witness : DFA (Fin 7) Bool where
   δ q c :=
     match c, q.val with
@@ -372,7 +356,6 @@ def martyugin7Witness : DFA (Fin 7) Bool where
     | true, 4 => 2
     | true, 5 => 3
     | true, _ => 6
-
 def sink5Witness : DFA (Fin 5) Bool where
   δ q c :=
     match c, q.val with
@@ -386,7 +369,6 @@ def sink5Witness : DFA (Fin 5) Bool where
     | true, 2 => 3
     | true, 3 => 2
     | true, _ => 4
-
 def sink6Witness : DFA (Fin 6) Bool where
   δ q c :=
     match c, q.val with
@@ -402,9 +384,7 @@ def sink6Witness : DFA (Fin 6) Bool where
     | true, 3 => 2
     | true, 4 => 5
     | true, _ => 4
-
 /-! ## Public Definitions from `KariCorank.lean` -/
-
 def kari6DFA : DFA (Fin 6) Bool where
   δ q c :=
     match c, q.val with
@@ -420,13 +400,10 @@ def kari6DFA : DFA (Fin 6) Bool where
     | true, 3 => 3
     | true, 4 => 2
     | true, _ => 2
-
 /-! ## Public Definitions from `SinkFreeDFABridge.lean` -/
-
 /-- A DFA is sink-free if no state is fixed by every letter. -/
 def IsSinkFree {Q α : Type*} (A : DFA Q α) : Prop :=
   ∀ z : Q, ¬ IsSinkState A z
-
 /-- Atomic external published theorem (Frankl 1982, Eur. J. Comb. 3(2), 125–127):
     every subset `S` of size `≥ 2` in a synchronizing `n`-state DFA admits a compressing word
     of length at most `(n - |S| + 1)(n - |S| + 2) / 2`. -/
@@ -435,16 +412,13 @@ def FranklSubsetCompBound {Q α : Type*} [Fintype Q] [DecidableEq Q] (A : DFA Q 
     ∃ w : List α,
       w.length ≤ (Fintype.card Q - S.card + 1) * (Fintype.card Q - S.card + 2) / 2 ∧
       IsCompWord A S w
-
 /-- Atomic external published theorem (Pin 1983; Klyachko–Rystsov–Spivak 1987):
     every synchronizing `n`-state DFA with `n ≥ 4` admits a word of length at most `9`
     reaching image cardinality at most `n - 3` (corank `≥ 3`). -/
 def PinRank3Bound {Q α : Type*} [Fintype Q] [DecidableEq Q] (A : DFA Q α) : Prop :=
   4 ≤ Fintype.card Q →
     ∃ w : List α, w.length ≤ 9 ∧ (imgSet A w Finset.univ).card ≤ Fintype.card Q - 3
-
 /-! ## Public Definitions from `SmallProfiles.lean` -/
-
 /-- Exact worst-case subset compression threshold `c_max(A, k) = d`:
     every `k`-subset admits a compressing word of length `≤ d`, and some `k`-subset
     requires length `≥ d` to compress. -/
@@ -452,7 +426,6 @@ def HasExactCompThreshold {Q α : Type*} [DecidableEq Q]
     (A : DFA Q α) (k d : ℕ) : Prop :=
   (∀ S : Finset Q, S.card = k → ∃ w : List α, w.length ≤ d ∧ IsCompWord A S w) ∧
   (∃ S : Finset Q, S.card = k ∧ ∀ w : List α, IsCompWord A S w → d ≤ w.length)
-
 /-- Exact worst-case subset extension threshold `e_max(A, s) = d`:
     every `s`-subset admits an extending word of length `≤ d`, and some `s`-subset
     requires length `≥ d` to extend. -/
@@ -460,7 +433,6 @@ def HasExactExtThreshold {Q α : Type*} [Fintype Q] [DecidableEq Q]
     (A : DFA Q α) (s d : ℕ) : Prop :=
   (∀ S : Finset Q, S.card = s → ∃ w : List α, w.length ≤ d ∧ IsExtWord A S w) ∧
   (∃ S : Finset Q, S.card = s ∧ ∀ w : List α, IsExtWord A S w → d ≤ w.length)
-
 /-- Černý–Pirická–Rosenauerová 3-state binary sporadic extremal `B_3`. -/
 def b3DFA : DFA (Fin 3) Bool where
   δ q c :=
@@ -471,7 +443,6 @@ def b3DFA : DFA (Fin 3) Bool where
     | true, 0 => 2
     | true, 1 => 0
     | true, _ => 1
-
 /-- Kisielewicz–Szykuła 3-state ternary sporadic extremal `T_{3,1}`. -/
 def t31DFA : DFA (Fin 3) (Fin 3) where
   δ q c :=
@@ -485,7 +456,6 @@ def t31DFA : DFA (Fin 3) (Fin 3) where
     | _, 0 => 2
     | _, 1 => 1
     | _, _ => 0
-
 /-- Kisielewicz–Szykuła 3-state ternary sporadic extremal `T_{3,2}`. -/
 def t32DFA : DFA (Fin 3) (Fin 3) where
   δ q c :=
@@ -499,7 +469,6 @@ def t32DFA : DFA (Fin 3) (Fin 3) where
     | _, 0 => 1
     | _, 1 => 0
     | _, _ => 2
-
 /-- Černý–Pirická–Rosenauerová 4-state binary sporadic extremal `CPR_4`. -/
 def cpr4DFA : DFA (Fin 4) Bool where
   δ q c :=
@@ -512,7 +481,6 @@ def cpr4DFA : DFA (Fin 4) Bool where
     | true, 1 => 0
     | true, 2 => 2
     | true, _ => 0
-
 /-- Kisielewicz–Szykuła 4-state ternary sporadic extremal `T_{4,1}`. -/
 def t41DFA : DFA (Fin 4) (Fin 3) where
   δ q c :=
@@ -529,7 +497,6 @@ def t41DFA : DFA (Fin 4) (Fin 3) where
     | _, 1 => 1
     | _, 2 => 0
     | _, _ => 3
-
 /-- Kisielewicz–Szykuła 4-state ternary sporadic extremal `T_{4,2}`. -/
 def t42DFA : DFA (Fin 4) (Fin 3) where
   δ q c :=
@@ -546,7 +513,6 @@ def t42DFA : DFA (Fin 4) (Fin 3) where
     | _, 1 => 2
     | _, 2 => 0
     | _, _ => 2
-
 /-- Roman's 5-state ternary sporadic extremal `R_5`. -/
 def roman5DFA : DFA (Fin 5) (Fin 3) where
   δ q c :=
@@ -566,144 +532,113 @@ def roman5DFA : DFA (Fin 5) (Fin 3) where
     | _, 2 => 4
     | _, 3 => 0
     | _, _ => 2
-
 /-! ## Compared Main Theorems from `PrimalDualBarrier.lean` -/
-
 theorem shitovConst_eq_display_B :
     (7 : ℚ) / 48 + 2 * 15625 / 1597536 = shitovConst := by
   sorry
-
 theorem shitovConst_eq_unreduced :
     (132112 : ℚ) / 798768 = shitovConst := by
   sorry
-
 theorem shitovH_eq :
     shitovH = 125 / 16641 := by
   sorry
-
 theorem charter_typo_ne_shitovConst :
     (132121 : ℚ) / 798768 ≠ shitovConst := by
   sorry
-
 theorem shitov_gcd_unreduced :
     Nat.gcd 132112 798768 = 16 ∧ Nat.gcd 132121 798768 = 1 := by
   sorry
-
 theorem cubicEnvelope_sos_identity (x : ℚ) :
     cubicEnvelope x shitovG - shitovConst =
       -(1 / 6) * (x - shitovX0) ^ 2 * (x + 50 / 129) := by
   sorry
-
 theorem cubicEnvelope_le_shitovConst {x : ℚ} (hx : 0 ≤ x) :
     cubicEnvelope x shitovG ≤ shitovConst := by
   sorry
-
 theorem cubicEnvelope_eq_shitovConst_iff {x : ℚ} (hx : 0 ≤ x) :
     cubicEnvelope x shitovG = shitovConst ↔ x = shitovX0 := by
   sorry
-
 theorem lemma3_upper_sos_identity (y z : ℚ) :
     let u := (2 * y - shitovX0) / 4
     lemma3Upper y z - y ^ 2 / 2 = 2 * (z - u) ^ 2 + 2 * (shitovX0 - u) * y := by
   sorry
-
 theorem lemma3_barrier_all_z {y z : ℚ}
     (hy1 : shitovX0 ≤ y) (hy2 : y ≤ shitovG) :
     y ^ 2 / 2 ≤ lemma3Bound y z ∧ (z < shitovX0 → y ^ 2 / 2 < lemma3Bound y z) := by
   sorry
-
 theorem primalS_sum_le_rho (k : ℕ) (hk : 1 ≤ k) :
     ∑ r ∈ Finset.Ico (50 * k) (125 * k), primalS k r ≤ (50 * k : ℚ) := by
   sorry
-
 theorem primalCubicRatio_closed_form (k : ℕ) (hk : 1 ≤ k) :
     primalCubicRatio k =
       shitovConst + (49575 * (k : ℚ) ^ 2 - 1101 * (k : ℚ) + 6) /
         (12 * (258 * (k : ℚ)) ^ 3) := by
   sorry
-
 theorem primalCubicRatio_k20 :
     primalCubicRatio 20 = 45449829331 / 274776192000 ∧
       (8256 : ℚ) / 49923 < primalCubicRatio 20 ∧
       shitovConst < primalCubicRatio 20 := by
   sorry
-
 theorem primalCubicRatio_approaches_shitovConst :
     (∀ k : ℕ, 1 ≤ k → shitovConst < primalCubicRatio k) ∧
     (∀ ε : ℚ, 0 < ε → ∃ k : ℕ, 1 ≤ k ∧ primalCubicRatio k < shitovConst + ε) := by
   sorry
-
 /-! ## Compared Main Theorems from `ThreeRegimeQuadratic.lean` -/
-
 theorem floor_as24ClosedRat (n : ℕ) :
     ⌊as24ClosedRat n⌋ = (as24ClosedPoly n : ℤ) := by
   sorry
-
 theorem as24_crossover_158_159 :
     as24ClosedPoly 158 = 657361 ∧ pinFrankl 158 = 657358 ∧
     as24ClosedPoly 159 = 669889 ∧ pinFrankl 159 = 669919 := by
   sorry
-
 theorem as24_small_ge_pinFrankl (n : ℕ) (hn1 : 1 ≤ n) (hn2 : n ≤ 158) :
     pinFrankl n ≤ as24ClosedPoly n := by
   sorry
-
 theorem as24_lt_pinFrankl_ge_159 (n : ℕ) (hn : 159 ≤ n) :
     as24ClosedPoly n < pinFrankl n := by
   sorry
-
 theorem three_regime_crossover_1101 :
     pinFrankl 1100 ≤ threeRegimeClosedPoly 1100 ∧
     ∀ n : ℕ, 1101 ≤ n → threeRegimeClosedPoly n < pinFrankl n := by
   sorry
-
 theorem szykula_crossover_724 :
     pinFrankl 723 ≤ szykulaPoly 723 ∧
     ∀ n : ℕ, 724 ≤ n → szykulaPoly n < pinFrankl n := by
   sorry
-
 theorem as24_theorem_1_2_sinkfree_ge_159 {n : ℕ} (P : SinkFreeCorankProfile n) (hn : 159 ≤ n) :
     P.totalReset ≤ as24ClosedPoly n := by
   sorry
-
 theorem rystsov_le_as24ClosedPoly (n : ℕ) (hn : 2 ≤ n) :
     n * (n - 1) / 2 ≤ as24ClosedPoly n := by
   sorry
-
 theorem as24_theorem_1_2_all_n :
     (∀ n : ℕ, 1 ≤ n → n ≤ 158 → pinFrankl n ≤ as24ClosedPoly n) ∧
     (∀ n : ℕ, 2 ≤ n → n * (n - 1) / 2 ≤ as24ClosedPoly n) ∧
     (∀ (n : ℕ) (P : SinkFreeCorankProfile n), 159 ≤ n → P.totalReset ≤ as24ClosedPoly n) ∧
     (∀ n : ℕ, 159 ≤ n → as24ClosedPoly n < pinFrankl n) := by
   sorry
-
 theorem as24_refute_one_sixth_at_1000 :
     (125 * 1000) / 258 = 484 ∧
     ⌊dualUpperBound 1000 200 200 484⌋ = 165566213 ∧
     oneSixthPoly 1000 = 165561374 ∧
     (oneSixthPoly 1000 : ℤ) < ⌊dualUpperBound 1000 200 200 484⌋ := by
   sorry
-
 /-! ## Compared Main Theorems from `RREFAndPowerOfTwo.lean` -/
-
 theorem exists_pivot_coords {n : ℕ} (V : Submodule ℚ (Fin n → ℚ))
     (P : Finset (Fin n)) (hP : LinearIndependent ℚ (fun i : P => coordEval V i.1)) :
     ∃ I : Finset (Fin n), P ⊆ I ∧ I.card = Module.finrank ℚ V ∧
       Function.Injective (restrictCoords V I) := by
   sorry
-
 theorem card_zeroOne_in_submodule_le {n : ℕ} (V : Submodule ℚ (Fin n → ℚ))
     (X : Finset (Fin n → ℚ))
     (hXV : ∀ v ∈ X, v ∈ V) (hX01 : ∀ v ∈ X, IsZeroOne v) :
     X.card ≤ 2 ^ Module.finrank ℚ V := by
   sorry
-
 theorem card_nonzero_zeroOne_in_submodule_le {n : ℕ} (V : Submodule ℚ (Fin n → ℚ))
     (X : Finset (Fin n → ℚ))
     (hXV : ∀ v ∈ X, v ∈ V) (hX01 : ∀ v ∈ X, IsZeroOne v) (hXne0 : ∀ v ∈ X, v ≠ 0) :
     X.card ≤ 2 ^ Module.finrank ℚ V - 1 := by
   sorry
-
 theorem cor2A_dim_norm0_ge {n : ℕ} (hn : 1 ≤ n)
     (ℱ : Finset (Finset (Fin n)))
     (hℱ : ∀ S ∈ ℱ, S.Nonempty ∧ S ≠ Finset.univ) :
@@ -712,7 +647,6 @@ theorem cor2A_dim_norm0_ge {n : ℕ} (hn : 1 ≤ n)
         (Submodule.span ℚ ((insert (onesVec n) (ℱ.image charVec) : Finset (Fin n → ℚ)) : Set (Fin n → ℚ))
           ⊓ zeroSumSubspace n : Submodule ℚ (Fin n → ℚ)) := by
   sorry
-
 theorem cor2B_dim_zeroAt_ge {n : ℕ} (q : Fin n)
     (ℱ : Finset (Finset (Fin n))) (hℱne : ℱ.Nonempty) (hq : ∀ S ∈ ℱ, q ∈ S) :
     Nat.clog 2 ℱ.card ≤
@@ -720,12 +654,10 @@ theorem cor2B_dim_zeroAt_ge {n : ℕ} (q : Fin n)
         (Submodule.span ℚ ((ℱ.image charVec : Finset (Fin n → ℚ)) : Set (Fin n → ℚ))
           ⊓ zeroAtSubspace q : Submodule ℚ (Fin n → ℚ)) := by
   sorry
-
 theorem pow2_distinct_sizes_sum (m : ℕ) (hm : 2 ≤ m) :
     ∑ s ∈ Finset.Ico 2 (2 ^ m), s = (2 ^ (m - 1) - 1) * 2 ^ m + (2 ^ (m - 1) - 1) ∧
     (2 ^ (m - 1) - 1) * 2 ^ m < ∑ s ∈ Finset.Ico 2 (2 ^ m), s := by
   sorry
-
 theorem pow2_complement_sum_parity_sharpening (m : ℕ) (hm : 2 ≤ m)
     (ℱ : Finset (Finset (Fin (2 ^ m))))
     (hcard : ℱ.card = 2 ^ m - 2)
@@ -737,7 +669,6 @@ theorem pow2_complement_sum_parity_sharpening (m : ℕ) (hm : 2 ≤ m)
           Set (Fin (2 ^ m) → ℚ))
         ⊓ zeroSumSubspace (2 ^ m) : Submodule ℚ (Fin (2 ^ m) → ℚ)) := by
   sorry
-
 theorem c5_forward_induction_collision :
     imgSet (CernyDFA 5 (Nat.le.step (Nat.le.step (Nat.le.step Nat.le.refl)))) [false] c5CollisionS1 =
       c5CollisionS2 ∧
@@ -749,176 +680,134 @@ theorem c5_forward_induction_collision :
       imgSet (CernyDFA 5 (Nat.le.step (Nat.le.step (Nat.le.step Nat.le.refl)))) [c] S ∈
         ({c5CollisionS1, c5CollisionS2} : Finset (Finset (Fin 5))) := by
   sorry
-
 theorem eulerianBound_eq_sum (n : ℕ) (hn : 3 ≤ n) :
     1 + ∑ j ∈ Finset.Ico 1 (n - 1), (n - Nat.log 2 (j + 1)) = eulerianBound n := by
   sorry
-
 theorem avoidingBound_eq_sum (n : ℕ) (hn : 4 ≤ n) :
     2 + (n - 1) + ∑ j ∈ Finset.Ico 2 (n - 1), (n - Nat.clog 2 j) = avoidingBound n := by
   sorry
-
 theorem eulerianBound_lt_kari (n : ℕ) (hn : 5 ≤ n) :
     eulerianBound n < (n - 1) * (n - 2) + 1 := by
   sorry
-
 theorem avoidingBound_lt_szykula (n : ℕ) (hn : 5 ≤ n) :
     avoidingBound n < (n - 1) * (n - 2) + 2 := by
   sorry
-
 theorem eulerianBoundPow2_values :
     eulerianBound 4 = 7 ∧ eulerianBoundPow2 4 = 6 ∧
     eulerianBound 8 = 39 ∧ eulerianBoundPow2 8 = 38 ∧
     eulerianBound 16 = 191 ∧ eulerianBoundPow2 16 = 190 ∧
     eulerianBound 32 = 863 ∧ eulerianBoundPow2 32 = 862 := by
   sorry
-
 /-! ## Compared Main Theorems from `AutomatonBounds.lean` -/
-
 theorem isPseudoEulerian_of_isEulerian {Q α : Type*} [Fintype Q] [Fintype α] [Nonempty α]
     [DecidableEq Q] (A : DFA Q α) (h : IsEulerian A) : IsPseudoEulerian A := by
   sorry
-
 theorem pseudo_eulerian_reset_threshold_le {n : ℕ} {α : Type*} [Fintype α]
     (hn : 3 ≤ n) (A : DFA (Fin n) α)
     (hpe : IsPseudoEulerian A) (hsync : IsSynchronizing A) :
     HasResetThresholdAtMost A (eulerianBoundPow2 n) := by
   sorry
-
 theorem eulerian_reset_threshold_le {n : ℕ} {α : Type*} [Fintype α] [Nonempty α]
     (hn : 3 ≤ n) (A : DFA (Fin n) α) (heul : IsEulerian A) (hsync : IsSynchronizing A) :
     HasResetThresholdAtMost A (eulerianBoundPow2 n) := by
   sorry
-
 theorem strongly_connected_avoiding_threshold_le {n : ℕ} {α : Type*}
     (hn : 4 ≤ n) (A : DFA (Fin n) α)
     (hsc : IsStronglyConnected A) (hsync : IsSynchronizing A) (q : Fin n) :
     HasAvoidingThresholdAtMost A q (avoidingBound n) := by
   sorry
-
 /-! ## Compared Main Theorems from `Basic.lean` -/
-
 theorem cerny_upper_bound (n : ℕ) (hn : 2 ≤ n) :
     HasResetThresholdAtMost (CernyDFA n hn) ((n - 1) ^ 2) := by
   sorry
-
 theorem wielandt_upper_bound (n : ℕ) (hn : 3 ≤ n) :
     HasResetThresholdAtMost (WielandtDFA n hn) (n ^ 2 - 3 * n + 3) := by
   sorry
-
 theorem rystsov_sink_reset_threshold_le {Q α : Type*} [Fintype Q] [DecidableEq Q]
     (A : DFA Q α) (z : Q) (hz : IsSinkState A z) (hsync : IsSynchronizing A)
     (hn : 2 ≤ Fintype.card Q) :
     HasResetThresholdAtMost A (Fintype.card Q * (Fintype.card Q - 1) / 2) := by
   sorry
-
 theorem rystsovSinkDFA_exact_rt (n : ℕ) (hn : 2 ≤ n) :
     HasExactResetThreshold (RystsovSinkDFA n hn) (n * (n - 1) / 2) := by
   sorry
-
 /-! ## Compared Main Theorems from `CernyWielandtLaws.lean` -/
-
 theorem cmaxCerny_two (n : ℕ) (hn : 2 ≤ n) :
     cmaxCerny n 2 = n * (n - 1) / 2 := by
   sorry
-
 theorem cmaxCerny_sub_cmaxWielandt (n k : ℕ) (hk : 2 ≤ k) (hkn : k ≤ n) :
     cmaxCerny n k = cmaxWielandt n k + (n / k - 1) := by
   sorry
-
 theorem cerny_ext_exact (n : ℕ) (hn : 2 ≤ n) (s : ℕ) (hs1 : 1 ≤ s) (hsn : s < n) :
     (∀ S : Finset (Fin n), S.card = s →
       ∃ w : List Bool, w.length ≤ n ∧ IsExtWord (CernyDFA n hn) S w) ∧
     (∃ w : List Bool, w.length = n ∧ IsExtWord (CernyDFA n hn) (prefixSubset n s) w) ∧
     (∀ w : List Bool, IsExtWord (CernyDFA n hn) (prefixSubset n s) w → n ≤ w.length) := by
   sorry
-
 theorem wielandt_ext_exact (n : ℕ) (hn : 3 ≤ n) (s : ℕ) (hs1 : 1 ≤ s) (hsn : s < n) :
     (∀ S : Finset (Fin n), S.card = s →
       ∃ w : List Bool, w.length ≤ n ∧ IsExtWord (WielandtDFA n hn) S w) ∧
     (∃ w : List Bool, w.length = n ∧ IsExtWord (WielandtDFA n hn) (prefixSubset n s) w) ∧
     (∀ w : List Bool, IsExtWord (WielandtDFA n hn) (prefixSubset n s) w → n ≤ w.length) := by
   sorry
-
 theorem wielandt_avoiding_exact (n : ℕ) (hn : 3 ≤ n) (s : Fin n) :
     HasExactAvoidingThreshold (WielandtDFA n hn) s (s.val + 1) := by
   sorry
-
 theorem frobeniusNotInSemigroup (n : ℕ) (hn : 3 ≤ n) :
     ∀ u v : ℕ, u * (n - 1) + v * n ≠ n ^ 2 - 3 * n + 1 := by
   sorry
-
 theorem wielandt_exact_rt (n : ℕ) (hn : 3 ≤ n) :
     HasExactResetThreshold (WielandtDFA n hn) (n ^ 2 - 3 * n + 3) := by
   sorry
-
 theorem cerny_cmax_exact (n k : ℕ) (hn : 2 ≤ n) (hk : 2 ≤ k) (hkn : k ≤ n) :
     (∀ S : Finset (Fin n), S.card = k →
       ∃ w : List Bool, w.length ≤ cmaxCerny n k ∧ IsCompWord (CernyDFA n hn) S w) ∧
     (∃ S : Finset (Fin n), S.card = k ∧
       ∀ w : List Bool, IsCompWord (CernyDFA n hn) S w → cmaxCerny n k ≤ w.length) := by
   sorry
-
 theorem wielandt_cmax_exact (n k : ℕ) (hn : 3 ≤ n) (hk : 2 ≤ k) (hkn : k ≤ n) :
     (∀ S : Finset (Fin n), S.card = k →
       ∃ w : List Bool, w.length ≤ cmaxWielandt n k ∧ IsCompWord (WielandtDFA n hn) S w) ∧
     (∃ S : Finset (Fin n), S.card = k ∧
       ∀ w : List Bool, IsCompWord (WielandtDFA n hn) S w → cmaxWielandt n k ≤ w.length) := by
   sorry
-
 theorem cerny_rank_wall_barrier (n : ℕ) (hn : 4 ≤ n) :
     (n - 1) ^ 2 < ∑ k ∈ Finset.Icc 2 n, cmaxCerny n k := by
   sorry
-
 /-! ## Compared Main Theorems from `ExtremalWitnesses.lean` -/
-
 theorem eul4Witness1_isEulerian : IsEulerian eul4Witness1 := by
   sorry
-
 theorem eul4Witness1_exact_rt : HasExactResetThreshold eul4Witness1 5 := by
   sorry
-
 theorem eul4Witness2_isEulerian : IsEulerian eul4Witness2 := by
   sorry
-
 theorem eul4Witness2_exact_rt : HasExactResetThreshold eul4Witness2 5 := by
   sorry
-
 theorem tern3AvoidWitness_exact_at_and_rt :
     HasExactAvoidingThreshold tern3AvoidWitness 0 4 ∧
     HasExactResetThreshold tern3AvoidWitness 3 := by
   sorry
-
 theorem eul6Witness_isEulerian : IsEulerian eul6Witness := by
   sorry
-
 theorem eul6Witness_exact_rt : HasExactResetThreshold eul6Witness 14 := by
   sorry
-
 theorem martyugin7Witness_isEulerian : IsEulerian martyugin7Witness := by
   sorry
-
 theorem martyugin7Witness_exact_rt : HasExactResetThreshold martyugin7Witness 22 := by
   sorry
-
 theorem sink5Witness_sink_and_exact_rt :
     IsSinkState sink5Witness 0 ∧ HasExactResetThreshold sink5Witness 9 := by
   sorry
-
 theorem sink6Witness_sink_and_exact_rt :
     IsSinkState sink6Witness 0 ∧ HasExactResetThreshold sink6Witness 13 := by
   sorry
-
 /-! ## Compared Main Theorems from `KariCorank.lean` -/
-
 theorem kari6_corank4_threshold_eq_17 :
     HasExactRankThreshold kari6DFA 2 17 := by
   sorry
-
 theorem kari6_exact_rt :
     HasExactResetThreshold kari6DFA 25 := by
   sorry
-
 theorem kari6_corank_profile :
     HasExactRankThreshold kari6DFA 6 0 ∧
     HasExactRankThreshold kari6DFA 5 1 ∧
@@ -927,72 +816,59 @@ theorem kari6_corank_profile :
     HasExactRankThreshold kari6DFA 2 17 ∧
     HasExactRankThreshold kari6DFA 1 25 := by
   sorry
-
 /-! ## Compared Main Theorems from `Sink5Bound.lean` -/
-
 theorem binary_sink2_max_reset_threshold_eq_1 :
     (∀ (A : DFA (Fin 2) Bool) (z : Fin 2),
       IsSinkState A z → IsSynchronizing A → HasResetThresholdAtMost A 1) ∧
     (∃ (A : DFA (Fin 2) Bool) (z : Fin 2),
       IsSinkState A z ∧ HasExactResetThreshold A 1) := by
   sorry
-
 theorem binary_sink3_max_reset_threshold_eq_3 :
     (∀ (A : DFA (Fin 3) Bool) (z : Fin 3),
       IsSinkState A z → IsSynchronizing A → HasResetThresholdAtMost A 3) ∧
     (∃ (A : DFA (Fin 3) Bool) (z : Fin 3),
       IsSinkState A z ∧ HasExactResetThreshold A 3) := by
   sorry
-
 theorem binary_sink4_max_reset_threshold_eq_6 :
     (∀ (A : DFA (Fin 4) Bool) (z : Fin 4),
       IsSinkState A z → IsSynchronizing A → HasResetThresholdAtMost A 6) ∧
     (∃ (A : DFA (Fin 4) Bool) (z : Fin 4),
       IsSinkState A z ∧ HasExactResetThreshold A 6) := by
   sorry
-
 theorem binary_sink5_reset_threshold_le_9 (A : DFA (Fin 5) Bool) (z : Fin 5)
     (hz : IsSinkState A z) (hsync : IsSynchronizing A) :
     HasResetThresholdAtMost A 9 := by
   sorry
-
 theorem binary_sink5_max_reset_threshold_eq_9 :
     (∀ (A : DFA (Fin 5) Bool) (z : Fin 5),
       IsSinkState A z → IsSynchronizing A → HasResetThresholdAtMost A 9) ∧
     (∃ (A : DFA (Fin 5) Bool) (z : Fin 5),
       IsSinkState A z ∧ HasExactResetThreshold A 9) := by
   sorry
-
 /-! ## Compared Main Theorems from `SinkFreeDFABridge.lean` -/
-
 theorem szykula_lemma2 {Q α : Type*} [Fintype Q] [DecidableEq Q]
     (A : DFA Q α) (S T : Finset Q) (hTne : T.Nonempty) (hTS : T ⊂ S)
     (havoid : ∃ w : List α, ¬ (T ⊆ imgSet A w S)) :
     ∃ w' : List α, w'.length ≤ Fintype.card Q - T.card ∧
       (¬ (T ⊆ imgSet A w' S) ∨ IsCompWord A S w') := by
   sorry
-
 theorem pin_frankl_dfa_bound {Q α : Type*} [Fintype Q] [DecidableEq Q]
     (A : DFA Q α) (hn : 1 ≤ Fintype.card Q) (hsync : IsSynchronizing A)
     (hFrankl : FranklSubsetCompBound A) (hPin : PinRank3Bound A) :
     HasResetThresholdAtMost A (pinFrankl (Fintype.card Q)) := by
   sorry
-
 theorem as24_sinkfree_dfa_bound_ge_159 {Q α : Type*} [Fintype Q] [DecidableEq Q]
     (A : DFA Q α) (hn : 159 ≤ Fintype.card Q)
     (hsync : IsSynchronizing A) (hsf : IsSinkFree A)
     (hFrankl : FranklSubsetCompBound A) :
     HasResetThresholdAtMost A (as24ClosedPoly (Fintype.card Q)) := by
   sorry
-
 theorem as24_dfa_bound_all_n {Q α : Type*} [Fintype Q] [DecidableEq Q]
     (A : DFA Q α) (hn : 1 ≤ Fintype.card Q) (hsync : IsSynchronizing A)
     (hFrankl : FranklSubsetCompBound A) :
     HasResetThresholdAtMost A (as24ClosedPoly (Fintype.card Q)) := by
   sorry
-
 /-! ## Compared Main Theorems from `SmallProfiles.lean` -/
-
 theorem b3_full_profile :
     HasExactResetThreshold b3DFA 4 ∧
     (HasExactRankThreshold b3DFA 3 0 ∧ HasExactRankThreshold b3DFA 2 1 ∧
@@ -1002,7 +878,6 @@ theorem b3_full_profile :
     (HasExactAvoidingThreshold b3DFA 0 3 ∧ HasExactAvoidingThreshold b3DFA 1 2 ∧
       HasExactAvoidingThreshold b3DFA 2 1) := by
   sorry
-
 theorem t31_full_profile :
     HasExactResetThreshold t31DFA 4 ∧
     (HasExactRankThreshold t31DFA 3 0 ∧ HasExactRankThreshold t31DFA 2 1 ∧
@@ -1012,7 +887,6 @@ theorem t31_full_profile :
     (HasExactAvoidingThreshold t31DFA 0 2 ∧ HasExactAvoidingThreshold t31DFA 1 1 ∧
       HasExactAvoidingThreshold t31DFA 2 3) := by
   sorry
-
 theorem t32_full_profile :
     HasExactResetThreshold t32DFA 4 ∧
     (HasExactRankThreshold t32DFA 3 0 ∧ HasExactRankThreshold t32DFA 2 1 ∧
@@ -1022,7 +896,6 @@ theorem t32_full_profile :
     (HasExactAvoidingThreshold t32DFA 0 3 ∧ HasExactAvoidingThreshold t32DFA 1 2 ∧
       HasExactAvoidingThreshold t32DFA 2 1) := by
   sorry
-
 theorem cpr4_full_profile :
     HasExactResetThreshold cpr4DFA 9 ∧
     (HasExactRankThreshold cpr4DFA 4 0 ∧ HasExactRankThreshold cpr4DFA 3 1 ∧
@@ -1034,7 +907,6 @@ theorem cpr4_full_profile :
     (HasExactAvoidingThreshold cpr4DFA 0 6 ∧ HasExactAvoidingThreshold cpr4DFA 1 2 ∧
       HasExactAvoidingThreshold cpr4DFA 2 3 ∧ HasExactAvoidingThreshold cpr4DFA 3 1) := by
   sorry
-
 theorem t41_full_profile :
     HasExactResetThreshold t41DFA 9 ∧
     (HasExactRankThreshold t41DFA 4 0 ∧ HasExactRankThreshold t41DFA 3 1 ∧
@@ -1046,7 +918,6 @@ theorem t41_full_profile :
     (HasExactAvoidingThreshold t41DFA 0 3 ∧ HasExactAvoidingThreshold t41DFA 1 6 ∧
       HasExactAvoidingThreshold t41DFA 2 2 ∧ HasExactAvoidingThreshold t41DFA 3 1) := by
   sorry
-
 theorem t42_full_profile :
     HasExactResetThreshold t42DFA 9 ∧
     (HasExactRankThreshold t42DFA 4 0 ∧ HasExactRankThreshold t42DFA 3 1 ∧
@@ -1058,7 +929,6 @@ theorem t42_full_profile :
     (HasExactAvoidingThreshold t42DFA 0 4 ∧ HasExactAvoidingThreshold t42DFA 1 1 ∧
       HasExactAvoidingThreshold t42DFA 2 3 ∧ HasExactAvoidingThreshold t42DFA 3 2) := by
   sorry
-
 theorem roman5_full_profile :
     HasExactResetThreshold roman5DFA 16 ∧
     (HasExactRankThreshold roman5DFA 5 0 ∧ HasExactRankThreshold roman5DFA 4 1 ∧
@@ -1072,7 +942,6 @@ theorem roman5_full_profile :
       HasExactAvoidingThreshold roman5DFA 2 6 ∧ HasExactAvoidingThreshold roman5DFA 3 3 ∧
       HasExactAvoidingThreshold roman5DFA 4 7) := by
   sorry
-
 theorem kari6_comp_ext_avoid_profile :
     (HasExactCompThreshold kari6DFA 2 11 ∧ HasExactCompThreshold kari6DFA 3 8 ∧
       HasExactCompThreshold kari6DFA 4 6 ∧ HasExactCompThreshold kari6DFA 5 3 ∧
@@ -1084,5 +953,4 @@ theorem kari6_comp_ext_avoid_profile :
       HasExactAvoidingThreshold kari6DFA 2 6 ∧ HasExactAvoidingThreshold kari6DFA 3 3 ∧
       HasExactAvoidingThreshold kari6DFA 4 1 ∧ HasExactAvoidingThreshold kari6DFA 5 2) := by
   sorry
-
 end CernyAutomata

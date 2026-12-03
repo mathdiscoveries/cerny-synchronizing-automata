@@ -62,15 +62,15 @@ sources:
     id: "https://doi.org/10.1016/S0304-3975(96)00136-3"
     type: paper
     location: "Theor. Comput. Sci. 172(1-2) (1997), 273-279"
-    relationship: background
-    note: "Abstract and survey accounts consulted; full text not read locally. Establishes the sharp n(n - 1)/2 reset threshold and (n - 1)-letter extremal witness for synchronizing automata with a sink state formalized here."
+    relationship: independently-proves
+    note: "Abstract and survey accounts consulted; full text not read locally. Establishes the sharp n(n - 1)/2 reset threshold and (n - 1)-letter extremal witness for synchronizing automata with a sink state independently proved here."
   - title: "Improving the upper bound on the length of the shortest reset word"
     authors:
       - "Marek Szykula"
     id: "https://doi.org/10.4230/LIPIcs.STACS.2018.56"
     type: paper
     location: "STACS 2018, LIPIcs 96, 56:1-56:13 (arXiv:1702.05455v5)"
-    relationship: background
+    relationship: adapts
     note: "Full text consulted. Introduces Lemma 2 (proved unconditionally here), the Lemma 3 inequality, Theorem 11 closed-form cubic bound, and Corollary 5 avoiding bound sharpened here."
   - title: "An improvement to a recent upper bound for synchronizing words of finite automata"
     authors:

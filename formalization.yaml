@@ -77,7 +77,7 @@ sources:
       - "Yaroslav Shitov"
     id: "https://doi.org/10.25596/jalc-2019-367"
     type: paper
-    location: "J. Autom. Lang. Comb. 24(2-4) (2019), 367-373 (arXiv:1901.06542v1)"
+    location: "Journal of Automata, Languages and Combinatorics 24(2-4) (2019), 367-373 (arXiv:1901.06542v1)"
     relationship: background
     note: "Full text consulted. Establishes the leading asymptotic cubic constant 8257/49923 whose primal-dual SOS barrier and explicit +(1/5) n^2 remainder are proved here."
   - title: "Synchronizing Automata: Open Problems"
@@ -85,7 +85,7 @@ sources:
       - "Marek Szykula"
     id: "https://doi.org/10.4204/EPTCS.451.3"
     type: paper
-    location: "EPTCS 451 (2026), 33-47 (arXiv:2608.24245v2)"
+    location: "Electronic Proceedings in Theoretical Computer Science (EPTCS) 451 (2026), 33-47 (arXiv:2608.24245v2)"
     relationship: background
     note: "Full text consulted. Presents multi-subset initialization and backward tournament elimination sharpened by the Q-RREF pivot and power-of-two parity theorems here."
 

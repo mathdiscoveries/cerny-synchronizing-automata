@@ -1,0 +1,1778 @@
+{
+  "definitions": [
+    {
+      "equations": [
+        {
+          "name": "CernyAutomata.CernyDFA.eq_1",
+          "statement": "∀ (n : ℕ) (hn : 2 ≤ n),\n  CernyAutomata.CernyDFA n hn =\n    {\n      δ := fun (q : Fin n) (c : Bool) =>\n        match c with\n        | false => if (↑q : ℕ) = 0 then ⟨1, ⋯⟩ else q\n        | true => ⟨((↑q : ℕ) + 1) % n, ⋯⟩ }"
+        }
+      ],
+      "kind": "def",
+      "name": "CernyAutomata.CernyDFA",
+      "type": "(n : ℕ) → 2 ≤ n → CernyAutomata.DFA (Fin n) Bool",
+      "value": "fun (n : ℕ) (hn : 2 ≤ n) =>\n  {\n    δ := fun (q : Fin n) (c : Bool) =>\n      match c with\n      | false => if ↑q = 0 then ⟨1, ⋯⟩ else q\n      | true => ⟨(↑q + 1) % n, ⋯⟩ }",
+      "value_typed": "fun (n : ℕ) (hn : 2 ≤ n) =>\n  {\n    δ := fun (q : Fin n) (c : Bool) =>\n      match c with\n      | false => if (↑q : ℕ) = 0 then ⟨1, ⋯⟩ else q\n      | true => ⟨((↑q : ℕ) + 1) % n, ⋯⟩ }"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "δ",
+              "type": "Q → α → Q"
+            }
+          ],
+          "name": "CernyAutomata.DFA.mk",
+          "type": "{Q : Type u_1} → {α : Type u_2} → (Q → α → Q) → CernyAutomata.DFA Q α"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "δ",
+          "projection": "CernyAutomata.DFA.δ",
+          "type": "Q → α → Q"
+        }
+      ],
+      "kind": "structure",
+      "name": "CernyAutomata.DFA",
+      "type": "Type u_1 → Type u_2 → Type (max u_1 u_2)"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.FranklSubsetCompBound",
+      "type": "{Q : Type u_1} → {α : Type u_2} → [Fintype Q] → [DecidableEq Q] → CernyAutomata.DFA Q α → Prop",
+      "value": "fun {Q : Type u_1} {α : Type u_2} [Fintype Q] [DecidableEq Q] (A : CernyAutomata.DFA Q α) =>\n  ∀ (S : Finset Q),\n    2 ≤ S.card →\n      ∃ (w : List α),\n        w.length ≤ (Fintype.card Q - S.card + 1) * (Fintype.card Q - S.card + 2) / 2 ∧ CernyAutomata.IsCompWord A S w"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.HasAvoidingThresholdAtMost",
+      "type": "{Q : Type u_1} → {α : Type u_2} → [Fintype Q] → [DecidableEq Q] → CernyAutomata.DFA Q α → Q → ℕ → Prop",
+      "value": "fun {Q : Type u_1} {α : Type u_2} [Fintype Q] [DecidableEq Q] (A : CernyAutomata.DFA Q α) (q : Q) (k : ℕ) =>\n  ∃ (w : List α), w.length ≤ k ∧ CernyAutomata.IsAvoidWord A q w"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.HasExactAvoidingThreshold",
+      "type": "{Q : Type u_1} → {α : Type u_2} → [Fintype Q] → [DecidableEq Q] → CernyAutomata.DFA Q α → Q → ℕ → Prop",
+      "value": "fun {Q : Type u_1} {α : Type u_2} [Fintype Q] [DecidableEq Q] (A : CernyAutomata.DFA Q α) (q : Q) (k : ℕ) =>\n  (∃ (w : List α), w.length = k ∧ CernyAutomata.IsAvoidWord A q w) ∧\n    ∀ (w : List α), CernyAutomata.IsAvoidWord A q w → k ≤ w.length"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.HasExactCompThreshold",
+      "type": "{Q : Type u_1} → {α : Type u_2} → [DecidableEq Q] → CernyAutomata.DFA Q α → ℕ → ℕ → Prop",
+      "value": "fun {Q : Type u_1} {α : Type u_2} [DecidableEq Q] (A : CernyAutomata.DFA Q α) (k d : ℕ) =>\n  (∀ (S : Finset Q), S.card = k → ∃ (w : List α), w.length ≤ d ∧ CernyAutomata.IsCompWord A S w) ∧\n    ∃ (S : Finset Q), S.card = k ∧ ∀ (w : List α), CernyAutomata.IsCompWord A S w → d ≤ w.length"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.HasExactExtThreshold",
+      "type": "{Q : Type u_1} → {α : Type u_2} → [Fintype Q] → [DecidableEq Q] → CernyAutomata.DFA Q α → ℕ → ℕ → Prop",
+      "value": "fun {Q : Type u_1} {α : Type u_2} [Fintype Q] [DecidableEq Q] (A : CernyAutomata.DFA Q α) (s d : ℕ) =>\n  (∀ (S : Finset Q), S.card = s → ∃ (w : List α), w.length ≤ d ∧ CernyAutomata.IsExtWord A S w) ∧\n    ∃ (S : Finset Q), S.card = s ∧ ∀ (w : List α), CernyAutomata.IsExtWord A S w → d ≤ w.length"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.HasExactRankThreshold",
+      "type": "{Q : Type u_1} → {α : Type u_2} → [Fintype Q] → [DecidableEq Q] → CernyAutomata.DFA Q α → ℕ → ℕ → Prop",
+      "value": "fun {Q : Type u_1} {α : Type u_2} [Fintype Q] [DecidableEq Q] (A : CernyAutomata.DFA Q α) (r k : ℕ) =>\n  (∃ (w : List α), w.length = k ∧ (CernyAutomata.imgSet A w Finset.univ).card ≤ r) ∧\n    ∀ (w : List α), (CernyAutomata.imgSet A w Finset.univ).card ≤ r → k ≤ w.length"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.HasExactResetThreshold",
+      "type": "{Q : Type u_1} → {α : Type u_2} → [Fintype Q] → [DecidableEq Q] → CernyAutomata.DFA Q α → ℕ → Prop",
+      "value": "fun {Q : Type u_1} {α : Type u_2} [Fintype Q] [DecidableEq Q] (A : CernyAutomata.DFA Q α) (k : ℕ) =>\n  (∃ (w : List α), w.length = k ∧ CernyAutomata.IsSyncWord A w) ∧\n    ∀ (w : List α), CernyAutomata.IsSyncWord A w → k ≤ w.length"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.HasResetThresholdAtMost",
+      "type": "{Q : Type u_1} → {α : Type u_2} → [Fintype Q] → [DecidableEq Q] → CernyAutomata.DFA Q α → ℕ → Prop",
+      "value": "fun {Q : Type u_1} {α : Type u_2} [Fintype Q] [DecidableEq Q] (A : CernyAutomata.DFA Q α) (k : ℕ) =>\n  ∃ (w : List α), w.length ≤ k ∧ CernyAutomata.IsSyncWord A w"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.IsAvoidWord",
+      "type": "{Q : Type u_1} → {α : Type u_2} → [Fintype Q] → [DecidableEq Q] → CernyAutomata.DFA Q α → Q → List α → Prop",
+      "value": "fun {Q : Type u_1} {α : Type u_2} [Fintype Q] [DecidableEq Q] (A : CernyAutomata.DFA Q α) (q : Q) (w : List α) =>\n  q ∉ CernyAutomata.imgSet A w Finset.univ"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.IsCompWord",
+      "type": "{Q : Type u_1} → {α : Type u_2} → [DecidableEq Q] → CernyAutomata.DFA Q α → Finset Q → List α → Prop",
+      "value": "fun {Q : Type u_1} {α : Type u_2} [DecidableEq Q] (A : CernyAutomata.DFA Q α) (S : Finset Q) (w : List α) =>\n  (CernyAutomata.imgSet A w S).card < S.card"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.IsEulerian",
+      "type": "{Q : Type u_1} → {α : Type u_2} → [Fintype Q] → [Fintype α] → [DecidableEq Q] → CernyAutomata.DFA Q α → Prop",
+      "value": "fun {Q : Type u_1} {α : Type u_2} [Fintype Q] [Fintype α] [DecidableEq Q] (A : CernyAutomata.DFA Q α) =>\n  ∀ (q : Q), ∑ a : α, {p : Q | A.δ p a = q}.card = Fintype.card α"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.IsExtWord",
+      "type": "{Q : Type u_1} → {α : Type u_2} → [Fintype Q] → [DecidableEq Q] → CernyAutomata.DFA Q α → Finset Q → List α → Prop",
+      "value": "fun {Q : Type u_1} {α : Type u_2} [Fintype Q] [DecidableEq Q] (A : CernyAutomata.DFA Q α) (S : Finset Q) (w : List α) =>\n  S.card < (CernyAutomata.preimgSet A w S).card"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "CernyAutomata.IsPseudoEulerian",
+      "type": "{Q : Type u_1} → {α : Type u_2} → [Fintype Q] → [Fintype α] → [DecidableEq Q] → CernyAutomata.DFA Q α → Prop",
+      "value": "fun {Q : Type u_1} {α : Type u_2} [Fintype Q] [Fintype α] [DecidableEq Q] (A : CernyAutomata.DFA Q α) =>\n  ∃ (w : α → ℚ), (∀ (a : α), 0 < w a) ∧ ∑ a : α, w a = 1 ∧ ∀ (q : Q), ∑ a : α, ↑{p : Q | A.δ p a = q}.card * w a = 1",
+      "value_typed": "fun {Q : Type u_1} {α : Type u_2} [Fintype Q] [Fintype α] [DecidableEq Q] (A : CernyAutomata.DFA Q α) =>\n  ∃ (w : α → ℚ),\n    (∀ (a : α), 0 < w a) ∧ ∑ a : α, w a = 1 ∧ ∀ (q : Q), ∑ a : α, (↑{p : Q | A.δ p a = q}.card : ℚ) * w a = 1"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.IsSinkFree",
+      "type": "{Q : Type u_1} → {α : Type u_2} → CernyAutomata.DFA Q α → Prop",
+      "value": "fun {Q : Type u_1} {α : Type u_2} (A : CernyAutomata.DFA Q α) => ∀ (z : Q), ¬CernyAutomata.IsSinkState A z"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.IsSinkState",
+      "type": "{Q : Type u_1} → {α : Type u_2} → CernyAutomata.DFA Q α → Q → Prop",
+      "value": "fun {Q : Type u_1} {α : Type u_2} (A : CernyAutomata.DFA Q α) (z : Q) => ∀ (a : α), A.δ z a = z"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.IsStronglyConnected",
+      "type": "{Q : Type u_1} → {α : Type u_2} → CernyAutomata.DFA Q α → Prop",
+      "value": "fun {Q : Type u_1} {α : Type u_2} (A : CernyAutomata.DFA Q α) =>\n  ∀ (p q : Q), ∃ (w : List α), CernyAutomata.evalWord A p w = q"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.IsSyncWord",
+      "type": "{Q : Type u_1} → {α : Type u_2} → [Fintype Q] → [DecidableEq Q] → CernyAutomata.DFA Q α → List α → Prop",
+      "value": "fun {Q : Type u_1} {α : Type u_2} [Fintype Q] [DecidableEq Q] (A : CernyAutomata.DFA Q α) (w : List α) =>\n  (CernyAutomata.imgSet A w Finset.univ).card = 1"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.IsSynchronizing",
+      "type": "{Q : Type u_1} → {α : Type u_2} → [Fintype Q] → [DecidableEq Q] → CernyAutomata.DFA Q α → Prop",
+      "value": "fun {Q : Type u_1} {α : Type u_2} [Fintype Q] [DecidableEq Q] (A : CernyAutomata.DFA Q α) =>\n  ∃ (w : List α), CernyAutomata.IsSyncWord A w"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.IsZeroOne",
+      "type": "{n : ℕ} → (Fin n → ℚ) → Prop",
+      "value": "fun {n : ℕ} (v : Fin n → ℚ) => ∀ (i : Fin n), v i = 0 ∨ v i = 1"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.PinRank3Bound",
+      "type": "{Q : Type u_1} → {α : Type u_2} → [Fintype Q] → [DecidableEq Q] → CernyAutomata.DFA Q α → Prop",
+      "value": "fun {Q : Type u_1} {α : Type u_2} [Fintype Q] [DecidableEq Q] (A : CernyAutomata.DFA Q α) =>\n  4 ≤ Fintype.card Q → ∃ (w : List α), w.length ≤ 9 ∧ (CernyAutomata.imgSet A w Finset.univ).card ≤ Fintype.card Q - 3"
+    },
+    {
+      "equations": [
+        {
+          "name": "CernyAutomata.RystsovSinkDFA.eq_1",
+          "statement": "∀ (n : ℕ) (hn : 2 ≤ n), CernyAutomata.RystsovSinkDFA n hn = { δ := fun (q : Fin n) (a : Fin (n - 1)) => if (↑a : ℕ) = 0 then if (↑q : ℕ) = 1 then ⟨0, ⋯⟩ else q else if (↑q : ℕ) = (↑a : ℕ) then ⟨(↑a : ℕ) + 1, ⋯⟩ else if (↑q : ℕ) = (↑a : ℕ) + 1 then ⟨(↑a : ℕ), ⋯⟩ else q }"
+        }
+      ],
+      "kind": "def",
+      "name": "CernyAutomata.RystsovSinkDFA",
+      "type": "(n : ℕ) → 2 ≤ n → CernyAutomata.DFA (Fin n) (Fin (n - 1))",
+      "value": "fun (n : ℕ) (hn : 2 ≤ n) =>\n  {\n    δ := fun (q : Fin n) (a : Fin (n - 1)) =>\n      if ↑a = 0 then if ↑q = 1 then ⟨0, ⋯⟩ else q\n      else if ↑q = ↑a then ⟨↑a + 1, ⋯⟩ else if ↑q = ↑a + 1 then ⟨↑a, ⋯⟩ else q }",
+      "value_typed": "fun (n : ℕ) (hn : 2 ≤ n) =>\n  {\n    δ := fun (q : Fin n) (a : Fin (n - 1)) =>\n      if (↑a : ℕ) = 0 then if (↑q : ℕ) = 1 then ⟨0, ⋯⟩ else q\n      else if (↑q : ℕ) = (↑a : ℕ) then ⟨(↑a : ℕ) + 1, ⋯⟩ else if (↑q : ℕ) = (↑a : ℕ) + 1 then ⟨(↑a : ℕ), ⋯⟩ else q }"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "δ",
+              "type": "ℕ → ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "δ_zero",
+              "type": "δ 0 = 1"
+            },
+            {
+              "binder": "explicit",
+              "name": "δ_frankl",
+              "type": "∀ j < n - 1, δ j ≤ (j + 1) * (j + 2) / 2"
+            },
+            {
+              "binder": "explicit",
+              "name": "avoid_or_compress",
+              "type": "∀ (ρ : ℕ), 1 ≤ ρ → ρ ≤ (n - 1) / 2 → 2 * ((n - 1) / 2) < δ ρ → (∀ (j : ℕ), 1 ≤ j → j < ρ → δ j ≤ 2 * ((n - 1) / 2)) → ∀ (r : ℕ), ρ ≤ r → r ≤ (n - 1) / 2 → δ r ≤ 1 + 2 * r + 2 * ∑ t ∈ Finset.Icc 1 r, t * {j ∈ Finset.Ico 1 ρ | 2 * t - 1 ≤ δ j ∧ δ j ≤ 2 * t}.card"
+            }
+          ],
+          "name": "CernyAutomata.SinkFreeCorankProfile.mk",
+          "type": "{n : ℕ} →\n  (δ : ℕ → ℕ) →\n    δ 0 = 1 →\n      (∀ j < n - 1, δ j ≤ (j + 1) * (j + 2) / 2) →\n        (∀ (ρ : ℕ),\n            1 ≤ ρ →\n              ρ ≤ (n - 1) / 2 →\n                2 * ((n - 1) / 2) < δ ρ →\n                  (∀ (j : ℕ), 1 ≤ j → j < ρ → δ j ≤ 2 * ((n - 1) / 2)) →\n                    ∀ (r : ℕ),\n                      ρ ≤ r →\n                        r ≤ (n - 1) / 2 →\n                          δ r ≤\n                            1 + 2 * r +\n                              2 * ∑ t ∈ Finset.Icc 1 r, t * {j ∈ Finset.Ico 1 ρ | 2 * t - 1 ≤ δ j ∧ δ j ≤ 2 * t}.card) →\n          CernyAutomata.SinkFreeCorankProfile n"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "δ",
+          "projection": "CernyAutomata.SinkFreeCorankProfile.δ",
+          "type": "ℕ → ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "δ_zero",
+          "projection": "CernyAutomata.SinkFreeCorankProfile.δ_zero",
+          "type": "δ 0 = 1"
+        },
+        {
+          "binder": "explicit",
+          "name": "δ_frankl",
+          "projection": "CernyAutomata.SinkFreeCorankProfile.δ_frankl",
+          "type": "∀ j < n - 1, δ j ≤ (j + 1) * (j + 2) / 2"
+        },
+        {
+          "binder": "explicit",
+          "name": "avoid_or_compress",
+          "projection": "CernyAutomata.SinkFreeCorankProfile.avoid_or_compress",
+          "type": "∀ (ρ : ℕ), 1 ≤ ρ → ρ ≤ (n - 1) / 2 → 2 * ((n - 1) / 2) < δ ρ → (∀ (j : ℕ), 1 ≤ j → j < ρ → δ j ≤ 2 * ((n - 1) / 2)) → ∀ (r : ℕ), ρ ≤ r → r ≤ (n - 1) / 2 → δ r ≤ 1 + 2 * r + 2 * ∑ t ∈ Finset.Icc 1 r, t * {j ∈ Finset.Ico 1 ρ | 2 * t - 1 ≤ δ j ∧ δ j ≤ 2 * t}.card"
+        }
+      ],
+      "kind": "structure",
+      "name": "CernyAutomata.SinkFreeCorankProfile",
+      "type": "ℕ → Type"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.SinkFreeCorankProfile.totalReset",
+      "type": "{n : ℕ} → CernyAutomata.SinkFreeCorankProfile n → ℕ",
+      "value": "fun {n : ℕ} (P : CernyAutomata.SinkFreeCorankProfile n) => ∑ j ∈ Finset.range (n - 1), P.δ j"
+    },
+    {
+      "equations": [
+        {
+          "name": "CernyAutomata.WielandtDFA.eq_1",
+          "statement": "∀ (n : ℕ) (hn : 3 ≤ n),\n  CernyAutomata.WielandtDFA n hn =\n    {\n      δ := fun (q : Fin n) (c : Bool) =>\n        match c with\n        | false => if h : (↑q : ℕ) + 1 < n then ⟨(↑q : ℕ) + 1, h⟩ else ⟨1, ⋯⟩\n        | true => ⟨((↑q : ℕ) + 1) % n, ⋯⟩ }"
+        }
+      ],
+      "kind": "def",
+      "name": "CernyAutomata.WielandtDFA",
+      "type": "(n : ℕ) → 3 ≤ n → CernyAutomata.DFA (Fin n) Bool",
+      "value": "fun (n : ℕ) (hn : 3 ≤ n) =>\n  {\n    δ := fun (q : Fin n) (c : Bool) =>\n      match c with\n      | false => if h : ↑q + 1 < n then ⟨↑q + 1, h⟩ else ⟨1, ⋯⟩\n      | true => ⟨(↑q + 1) % n, ⋯⟩ }",
+      "value_typed": "fun (n : ℕ) (hn : 3 ≤ n) =>\n  {\n    δ := fun (q : Fin n) (c : Bool) =>\n      match c with\n      | false => if h : (↑q : ℕ) + 1 < n then ⟨(↑q : ℕ) + 1, h⟩ else ⟨1, ⋯⟩\n      | true => ⟨((↑q : ℕ) + 1) % n, ⋯⟩ }"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.as24ClosedPoly",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => (41285 * n ^ 3 + 49923 * n ^ 2) / 249615"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "CernyAutomata.as24ClosedRat",
+      "type": "ℕ → ℚ",
+      "value": "fun (n : ℕ) => CernyAutomata.shitovConst * ↑n ^ 3 + 1 / 5 * ↑n ^ 2",
+      "value_typed": "fun (n : ℕ) => CernyAutomata.shitovConst * (↑n : ℚ) ^ 3 + 1 / 5 * (↑n : ℚ) ^ 2"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.avoidingBound",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => (n - 2) * (n - 1 - Nat.log 2 (n - 3)) + 2 ^ (Nat.log 2 (n - 3) + 1)"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.b3DFA",
+      "type": "CernyAutomata.DFA (Fin 3) Bool",
+      "value": "{\n  δ := fun (q : Fin 3) (c : Bool) =>\n    match c, ↑q with\n    | false, 0 => 1\n    | false, 1 => 0\n    | false, x => 0\n    | true, 0 => 2\n    | true, 1 => 0\n    | true, x => 1 }",
+      "value_typed": "{\n  δ := fun (q : Fin 3) (c : Bool) =>\n    match c, (↑q : ℕ) with\n    | false, 0 => 1\n    | false, 1 => 0\n    | false, x => 0\n    | true, 0 => 2\n    | true, 1 => 0\n    | true, x => 1 }"
+    },
+    {
+      "equations": [
+        {
+          "name": "CernyAutomata.c5CollisionS1.eq_1",
+          "statement": "CernyAutomata.c5CollisionS1 = {0, 1, 2, 3}"
+        }
+      ],
+      "kind": "def",
+      "name": "CernyAutomata.c5CollisionS1",
+      "type": "Finset (Fin 5)",
+      "value": "{0, 1, 2, 3}"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.c5CollisionS2",
+      "type": "Finset (Fin 5)",
+      "value": "{1, 2, 3}"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.charVec",
+      "type": "{n : ℕ} → Finset (Fin n) → Fin n → ℚ",
+      "value": "fun {n : ℕ} (S : Finset (Fin n)) (i : Fin n) => if i ∈ S then 1 else 0"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.cmaxCerny",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (n k : ℕ) => n / k * (2 * n + 1 - k * (n / k + 1))"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.cmaxWielandt",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (n k : ℕ) => n / k * (2 * n - k * (n / k + 1)) + 1"
+    },
+    {
+      "equations": [
+        {
+          "name": "CernyAutomata.coordEval.eq_1",
+          "statement": "∀ {n : ℕ} (V : Submodule ℚ (Fin n → ℚ)) (i : Fin n), CernyAutomata.coordEval V i = { toFun := fun (v : ↥V) => (↑v : Fin n → ℚ) i, map_add' := ⋯, map_smul' := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "CernyAutomata.coordEval",
+      "type": "{n : ℕ} → (V : Submodule ℚ (Fin n → ℚ)) → Fin n → Module.Dual ℚ ↥V",
+      "value": "fun {n : ℕ} (V : Submodule ℚ (Fin n → ℚ)) (i : Fin n) =>\n  { toFun := fun (v : ↥V) => ↑v i, map_add' := ⋯, map_smul' := ⋯ }",
+      "value_typed": "fun {n : ℕ} (V : Submodule ℚ (Fin n → ℚ)) (i : Fin n) =>\n  { toFun := fun (v : ↥V) => (↑v : Fin n → ℚ) i, map_add' := ⋯, map_smul' := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.cpr4DFA",
+      "type": "CernyAutomata.DFA (Fin 4) Bool",
+      "value": "{\n  δ := fun (q : Fin 4) (c : Bool) =>\n    match c, ↑q with\n    | false, 0 => 0\n    | false, 1 => 2\n    | false, 2 => 3\n    | false, x => 1\n    | true, 0 => 1\n    | true, 1 => 0\n    | true, 2 => 2\n    | true, x => 0 }",
+      "value_typed": "{\n  δ := fun (q : Fin 4) (c : Bool) =>\n    match c, (↑q : ℕ) with\n    | false, 0 => 0\n    | false, 1 => 2\n    | false, 2 => 3\n    | false, x => 1\n    | true, 0 => 1\n    | true, 1 => 0\n    | true, 2 => 2\n    | true, x => 0 }"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.cubicEnvelope",
+      "type": "ℚ → ℚ → ℚ",
+      "value": "fun (x g : ℚ) =>\n  have h := g * (1 / 2 - g);\n  7 / 48 + g ^ 3 / 6 - h * g / 2 - x ^ 3 / 6 + 5 * h * x / 2"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "CernyAutomata.dualUpperBound",
+      "type": "ℕ → ℕ → ℕ → ℕ → ℚ",
+      "value": "fun (n ρ β γ : ℕ) =>\n  have m := (n - 1) / 2;\n  have K := ↑(γ * (m - γ + 1));\n  1 + (2 * K + 2 * ↑γ) * (↑ρ - 1) + (↑n ^ 3 - ↑n) / 6 - ↑ρ * (↑ρ + 1) * (↑ρ + 2) / 6 -\n      (K / 2 * (↑γ - ↑β) - K * CernyAutomata.harmonicSum β γ) -\n    (↑m * (↑m ^ 2 - 1) - ↑γ * (↑γ - 1) * (↑γ - 2)) / 6",
+      "value_typed": "fun (n ρ β γ : ℕ) =>\n  have m := (n - 1) / 2;\n  have K := (↑(γ * (m - γ + 1)) : ℚ);\n  1 + (2 * K + 2 * (↑γ : ℚ)) * ((↑ρ : ℚ) - 1) + ((↑n : ℚ) ^ 3 - (↑n : ℚ)) / 6 -\n        (↑ρ : ℚ) * ((↑ρ : ℚ) + 1) * ((↑ρ : ℚ) + 2) / 6 -\n      (K / 2 * ((↑γ : ℚ) - (↑β : ℚ)) - K * CernyAutomata.harmonicSum β γ) -\n    ((↑m : ℚ) * ((↑m : ℚ) ^ 2 - 1) - (↑γ : ℚ) * ((↑γ : ℚ) - 1) * ((↑γ : ℚ) - 2)) / 6"
+    },
+    {
+      "equations": [
+        {
+          "name": "CernyAutomata.eul4Witness1.eq_1",
+          "statement": "CernyAutomata.eul4Witness1 =\n  {\n    δ := fun (q : Fin 4) (c : Bool) =>\n      match c, (↑q : ℕ) with\n      | false, 0 => 0\n      | false, 1 => 0\n      | false, 2 => 3\n      | false, x => 2\n      | true, 0 => 1\n      | true, 1 => 2\n      | true, 2 => 3\n      | true, x => 1 }"
+        }
+      ],
+      "kind": "def",
+      "name": "CernyAutomata.eul4Witness1",
+      "type": "CernyAutomata.DFA (Fin 4) Bool",
+      "value": "{\n  δ := fun (q : Fin 4) (c : Bool) =>\n    match c, ↑q with\n    | false, 0 => 0\n    | false, 1 => 0\n    | false, 2 => 3\n    | false, x => 2\n    | true, 0 => 1\n    | true, 1 => 2\n    | true, 2 => 3\n    | true, x => 1 }",
+      "value_typed": "{\n  δ := fun (q : Fin 4) (c : Bool) =>\n    match c, (↑q : ℕ) with\n    | false, 0 => 0\n    | false, 1 => 0\n    | false, 2 => 3\n    | false, x => 2\n    | true, 0 => 1\n    | true, 1 => 2\n    | true, 2 => 3\n    | true, x => 1 }"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.eul4Witness2",
+      "type": "CernyAutomata.DFA (Fin 4) Bool",
+      "value": "{\n  δ := fun (q : Fin 4) (c : Bool) =>\n    match c, ↑q with\n    | false, 0 => 0\n    | false, 1 => 2\n    | false, 2 => 0\n    | false, x => 3\n    | true, 0 => 1\n    | true, 1 => 1\n    | true, 2 => 3\n    | true, x => 2 }",
+      "value_typed": "{\n  δ := fun (q : Fin 4) (c : Bool) =>\n    match c, (↑q : ℕ) with\n    | false, 0 => 0\n    | false, 1 => 2\n    | false, 2 => 0\n    | false, x => 3\n    | true, 0 => 1\n    | true, 1 => 1\n    | true, 2 => 3\n    | true, x => 2 }"
+    },
+    {
+      "equations": [
+        {
+          "name": "CernyAutomata.eul6Witness.eq_1",
+          "statement": "CernyAutomata.eul6Witness =\n  {\n    δ := fun (q : Fin 6) (c : Bool) =>\n      match c, (↑q : ℕ) with\n      | false, 0 => 0\n      | false, 1 => 1\n      | false, 2 => 3\n      | false, 3 => 4\n      | false, 4 => 3\n      | false, x => 2\n      | true, 0 => 1\n      | true, 1 => 2\n      | true, 2 => 0\n      | true, 3 => 5\n      | true, 4 => 4\n      | true, x => 5 }"
+        }
+      ],
+      "kind": "def",
+      "name": "CernyAutomata.eul6Witness",
+      "type": "CernyAutomata.DFA (Fin 6) Bool",
+      "value": "{\n  δ := fun (q : Fin 6) (c : Bool) =>\n    match c, ↑q with\n    | false, 0 => 0\n    | false, 1 => 1\n    | false, 2 => 3\n    | false, 3 => 4\n    | false, 4 => 3\n    | false, x => 2\n    | true, 0 => 1\n    | true, 1 => 2\n    | true, 2 => 0\n    | true, 3 => 5\n    | true, 4 => 4\n    | true, x => 5 }",
+      "value_typed": "{\n  δ := fun (q : Fin 6) (c : Bool) =>\n    match c, (↑q : ℕ) with\n    | false, 0 => 0\n    | false, 1 => 1\n    | false, 2 => 3\n    | false, 3 => 4\n    | false, 4 => 3\n    | false, x => 2\n    | true, 0 => 1\n    | true, 1 => 2\n    | true, 2 => 0\n    | true, 3 => 5\n    | true, 4 => 4\n    | true, x => 5 }"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.eulerianBound",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => n ^ 2 + 2 ^ (Nat.log 2 (n - 1) + 1) - (Nat.log 2 (n - 1) + 2) * n - 1"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.eulerianBoundPow2",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => if CernyAutomata.isPow2Ge4 n then CernyAutomata.eulerianBound n - 1 else CernyAutomata.eulerianBound n"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.evalWord",
+      "type": "{Q : Type u_1} → {α : Type u_2} → CernyAutomata.DFA Q α → Q → List α → Q",
+      "value": "fun {Q : Type u_1} {α : Type u_2} (A : CernyAutomata.DFA Q α) (q : Q) (w : List α) => List.foldl A.δ q w"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "CernyAutomata.harmonicSum",
+      "type": "ℕ → ℕ → ℚ",
+      "value": "fun (β γ : ℕ) => ∑ r ∈ Finset.Ico β γ, 1 / (↑r + 1)",
+      "value_typed": "fun (β γ : ℕ) => ∑ r ∈ Finset.Ico β γ, 1 / ((↑r : ℚ) + 1)"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.imgSet",
+      "type": "{Q : Type u_1} → {α : Type u_2} → [DecidableEq Q] → CernyAutomata.DFA Q α → List α → Finset Q → Finset Q",
+      "value": "fun {Q : Type u_1} {α : Type u_2} [DecidableEq Q] (A : CernyAutomata.DFA Q α) (w : List α) (S : Finset Q) =>\n  Finset.image (fun (q : Q) => CernyAutomata.evalWord A q w) S"
+    },
+    {
+      "equations": [
+        {
+          "name": "CernyAutomata.instDecidableIsPow2Ge4.eq_1",
+          "statement": "∀ (n : ℕ), CernyAutomata.instDecidableIsPow2Ge4 n = { decide := decide (4 ≤ n) && decide (n = 2 ^ Nat.log 2 n), reflects_decide := ⋯ }"
+        }
+      ],
+      "kind": "instance",
+      "name": "CernyAutomata.instDecidableIsPow2Ge4",
+      "type": "(n : ℕ) → Decidable (CernyAutomata.isPow2Ge4 n)",
+      "value": "fun (n : ℕ) => { decide := decide (4 ≤ n) && decide (n = 2 ^ Nat.log 2 n), reflects_decide := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.isPow2Ge4",
+      "type": "ℕ → Prop",
+      "value": "fun (n : ℕ) => 4 ≤ n ∧ n = 2 ^ Nat.log 2 n"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.kari6DFA",
+      "type": "CernyAutomata.DFA (Fin 6) Bool",
+      "value": "{\n  δ := fun (q : Fin 6) (c : Bool) =>\n    match c, ↑q with\n    | false, 0 => 1\n    | false, 1 => 2\n    | false, 2 => 0\n    | false, 3 => 4\n    | false, 4 => 5\n    | false, x => 3\n    | true, 0 => 0\n    | true, 1 => 1\n    | true, 2 => 5\n    | true, 3 => 3\n    | true, 4 => 2\n    | true, x => 2 }",
+      "value_typed": "{\n  δ := fun (q : Fin 6) (c : Bool) =>\n    match c, (↑q : ℕ) with\n    | false, 0 => 1\n    | false, 1 => 2\n    | false, 2 => 0\n    | false, 3 => 4\n    | false, 4 => 5\n    | false, x => 3\n    | true, 0 => 0\n    | true, 1 => 1\n    | true, 2 => 5\n    | true, 3 => 3\n    | true, 4 => 2\n    | true, x => 2 }"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.lemma3Bound",
+      "type": "ℚ → ℚ → ℚ",
+      "value": "fun (y z : ℚ) => CernyAutomata.primalLam z + 2 * (CernyAutomata.shitovX0 - z) * y"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.lemma3Upper",
+      "type": "ℚ → ℚ → ℚ",
+      "value": "fun (y z : ℚ) =>\n  2 * z ^ 2 + CernyAutomata.shitovX0 * z + CernyAutomata.shitovX0 ^ 2 / 8 + 2 * (CernyAutomata.shitovX0 - z) * y"
+    },
+    {
+      "equations": [
+        {
+          "name": "CernyAutomata.martyugin7Witness.eq_1",
+          "statement": "CernyAutomata.martyugin7Witness =\n  {\n    δ := fun (q : Fin 7) (c : Bool) =>\n      match c, (↑q : ℕ) with\n      | false, 0 => 0\n      | false, 1 => 2\n      | false, 2 => 1\n      | false, 3 => 0\n      | false, 4 => 4\n      | false, 5 => 6\n      | false, x => 5\n      | true, 0 => 1\n      | true, 1 => 3\n      | true, 2 => 4\n      | true, 3 => 5\n      | true, 4 => 2\n      | true, 5 => 3\n      | true, x => 6 }"
+        }
+      ],
+      "kind": "def",
+      "name": "CernyAutomata.martyugin7Witness",
+      "type": "CernyAutomata.DFA (Fin 7) Bool",
+      "value": "{\n  δ := fun (q : Fin 7) (c : Bool) =>\n    match c, ↑q with\n    | false, 0 => 0\n    | false, 1 => 2\n    | false, 2 => 1\n    | false, 3 => 0\n    | false, 4 => 4\n    | false, 5 => 6\n    | false, x => 5\n    | true, 0 => 1\n    | true, 1 => 3\n    | true, 2 => 4\n    | true, 3 => 5\n    | true, 4 => 2\n    | true, 5 => 3\n    | true, x => 6 }",
+      "value_typed": "{\n  δ := fun (q : Fin 7) (c : Bool) =>\n    match c, (↑q : ℕ) with\n    | false, 0 => 0\n    | false, 1 => 2\n    | false, 2 => 1\n    | false, 3 => 0\n    | false, 4 => 4\n    | false, 5 => 6\n    | false, x => 5\n    | true, 0 => 1\n    | true, 1 => 3\n    | true, 2 => 4\n    | true, 3 => 5\n    | true, 4 => 2\n    | true, 5 => 3\n    | true, x => 6 }"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.oneSixthPoly",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => (49542 * n ^ 3 + 49923 * n ^ 2) / 299538"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.onesVec",
+      "type": "(n : ℕ) → Fin n → ℚ",
+      "value": "fun (n : ℕ) (x : Fin n) => 1"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.pinFrankl",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => if n ≤ 3 then (n - 1) ^ 2 else (n ^ 3 - n) / 6 - 1"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.prefixSubset",
+      "type": "(n : ℕ) → ℕ → Finset (Fin n)",
+      "value": "fun (n s : ℕ) => {x : Fin n | ↑x < s}",
+      "value_typed": "fun (n s : ℕ) => {x : Fin n | (↑x : ℕ) < s}"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.preimgSet",
+      "type": "{Q : Type u_1} → {α : Type u_2} → [Fintype Q] → [DecidableEq Q] → CernyAutomata.DFA Q α → List α → Finset Q → Finset Q",
+      "value": "fun {Q : Type u_1} {α : Type u_2} [Fintype Q] [DecidableEq Q] (A : CernyAutomata.DFA Q α) (w : List α) (S : Finset Q) =>\n  {q : Q | CernyAutomata.evalWord A q w ∈ S}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "CernyAutomata.primalCubicRatio",
+      "type": "ℕ → ℚ",
+      "value": "fun (k : ℕ) => 7 / 48 + 2 * CernyAutomata.primalPhi k / (258 * ↑k) ^ 3",
+      "value_typed": "fun (k : ℕ) => 7 / 48 + 2 * CernyAutomata.primalPhi k / (258 * (↑k : ℚ)) ^ 3"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.primalLam",
+      "type": "ℚ → ℚ",
+      "value": "fun (z : ℚ) =>\n  if z < CernyAutomata.shitovX0 / 4 then 2 * CernyAutomata.shitovX0 * z\n  else 2 * z ^ 2 + CernyAutomata.shitovX0 * z + CernyAutomata.shitovX0 ^ 2 / 8"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "CernyAutomata.primalPhi",
+      "type": "ℕ → ℚ",
+      "value": "fun (k : ℕ) => ∑ r ∈ Finset.Icc (50 * k) (129 * k), min (↑r ^ 2 / 4) (CernyAutomata.primalPrefixTS k r)",
+      "value_typed": "fun (k : ℕ) => ∑ r ∈ Finset.Icc (50 * k) (129 * k), min ((↑r : ℚ) ^ 2 / 4) (CernyAutomata.primalPrefixTS k r)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "CernyAutomata.primalPrefixTS",
+      "type": "ℕ → ℕ → ℚ",
+      "value": "fun (k r : ℕ) => ∑ t ∈ Finset.Icc (50 * k) r, ↑t * CernyAutomata.primalS k t",
+      "value_typed": "fun (k r : ℕ) => ∑ t ∈ Finset.Icc (50 * k) r, (↑t : ℚ) * CernyAutomata.primalS k t"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "CernyAutomata.primalS",
+      "type": "ℕ → ℕ → ℚ",
+      "value": "fun (k r : ℕ) => if r = 50 * k then (50 * ↑k + 1) / 4 else if 50 * k < r ∧ r < 125 * k then 1 / 2 - 1 / (4 * ↑r) else 0",
+      "value_typed": "fun (k r : ℕ) =>\n  if r = 50 * k then (50 * (↑k : ℚ) + 1) / 4 else if 50 * k < r ∧ r < 125 * k then 1 / 2 - 1 / (4 * (↑r : ℚ)) else 0"
+    },
+    {
+      "equations": [
+        {
+          "name": "CernyAutomata.restrictCoords.eq_1",
+          "statement": "∀ {n : ℕ} (V : Submodule ℚ (Fin n → ℚ)) (I : Finset (Fin n)), CernyAutomata.restrictCoords V I = { toFun := fun (v : ↥V) (i : ↥I) => (↑v : Fin n → ℚ) (↑i : Fin n), map_add' := ⋯, map_smul' := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "CernyAutomata.restrictCoords",
+      "type": "{n : ℕ} → (V : Submodule ℚ (Fin n → ℚ)) → (I : Finset (Fin n)) → ↥V →ₗ[ℚ] ↥I → ℚ",
+      "value": "fun {n : ℕ} (V : Submodule ℚ (Fin n → ℚ)) (I : Finset (Fin n)) =>\n  { toFun := fun (v : ↥V) (i : ↥I) => ↑v ↑i, map_add' := ⋯, map_smul' := ⋯ }",
+      "value_typed": "fun {n : ℕ} (V : Submodule ℚ (Fin n → ℚ)) (I : Finset (Fin n)) =>\n  { toFun := fun (v : ↥V) (i : ↥I) => (↑v : Fin n → ℚ) (↑i : Fin n), map_add' := ⋯, map_smul' := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.roman5DFA",
+      "type": "CernyAutomata.DFA (Fin 5) (Fin 3)",
+      "value": "{\n  δ := fun (q : Fin 5) (c : Fin 3) =>\n    match ↑c, ↑q with\n    | 0, 0 => 1\n    | 0, 1 => 0\n    | 0, 2 => 2\n    | 0, 3 => 3\n    | 0, x => 4\n    | 1, 0 => 2\n    | 1, 1 => 2\n    | 1, 2 => 0\n    | 1, 3 => 3\n    | 1, x => 4\n    | x, 0 => 3\n    | x, 1 => 1\n    | x, 2 => 4\n    | x, 3 => 0\n    | x, x_1 => 2 }",
+      "value_typed": "{\n  δ := fun (q : Fin 5) (c : Fin 3) =>\n    match (↑c : ℕ), (↑q : ℕ) with\n    | 0, 0 => 1\n    | 0, 1 => 0\n    | 0, 2 => 2\n    | 0, 3 => 3\n    | 0, x => 4\n    | 1, 0 => 2\n    | 1, 1 => 2\n    | 1, 2 => 0\n    | 1, 3 => 3\n    | 1, x => 4\n    | x, 0 => 3\n    | x, 1 => 1\n    | x, 2 => 4\n    | x, 3 => 0\n    | x, x_1 => 2 }"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.shitovConst",
+      "type": "ℚ",
+      "value": "8257 / 49923"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.shitovG",
+      "type": "ℚ",
+      "value": "125 / 258"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.shitovH",
+      "type": "ℚ",
+      "value": "CernyAutomata.shitovG * (1 / 2 - CernyAutomata.shitovG)"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.shitovX0",
+      "type": "ℚ",
+      "value": "25 / 129"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.sink5Witness",
+      "type": "CernyAutomata.DFA (Fin 5) Bool",
+      "value": "{\n  δ := fun (q : Fin 5) (c : Bool) =>\n    match c, ↑q with\n    | false, 0 => 0\n    | false, 1 => 0\n    | false, 2 => 1\n    | false, 3 => 4\n    | false, x => 3\n    | true, 0 => 0\n    | true, 1 => 3\n    | true, 2 => 3\n    | true, 3 => 2\n    | true, x => 4 }",
+      "value_typed": "{\n  δ := fun (q : Fin 5) (c : Bool) =>\n    match c, (↑q : ℕ) with\n    | false, 0 => 0\n    | false, 1 => 0\n    | false, 2 => 1\n    | false, 3 => 4\n    | false, x => 3\n    | true, 0 => 0\n    | true, 1 => 3\n    | true, 2 => 3\n    | true, 3 => 2\n    | true, x => 4 }"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.sink6Witness",
+      "type": "CernyAutomata.DFA (Fin 6) Bool",
+      "value": "{\n  δ := fun (q : Fin 6) (c : Bool) =>\n    match c, ↑q with\n    | false, 0 => 0\n    | false, 1 => 0\n    | false, 2 => 1\n    | false, 3 => 4\n    | false, 4 => 5\n    | false, x => 3\n    | true, 0 => 0\n    | true, 1 => 3\n    | true, 2 => 3\n    | true, 3 => 2\n    | true, 4 => 5\n    | true, x => 4 }",
+      "value_typed": "{\n  δ := fun (q : Fin 6) (c : Bool) =>\n    match c, (↑q : ℕ) with\n    | false, 0 => 0\n    | false, 1 => 0\n    | false, 2 => 1\n    | false, 3 => 4\n    | false, 4 => 5\n    | false, x => 3\n    | true, 0 => 0\n    | true, 1 => 3\n    | true, 2 => 3\n    | true, 3 => 2\n    | true, 4 => 5\n    | true, x => 4 }"
+    },
+    {
+      "equations": [
+        {
+          "name": "CernyAutomata.sumFunctional.eq_1",
+          "statement": "∀ (n : ℕ), CernyAutomata.sumFunctional n = { toFun := fun (v : Fin n → ℚ) => ∑ i : Fin n, v i, map_add' := ⋯, map_smul' := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "CernyAutomata.sumFunctional",
+      "type": "(n : ℕ) → (Fin n → ℚ) →ₗ[ℚ] ℚ",
+      "value": "fun (n : ℕ) => { toFun := fun (v : Fin n → ℚ) => ∑ i : Fin n, v i, map_add' := ⋯, map_smul' := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.szykulaPoly",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => (85059 * n ^ 3 + 90024 * n ^ 2 + 196504 * n - 10648) / 511104"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.t31DFA",
+      "type": "CernyAutomata.DFA (Fin 3) (Fin 3)",
+      "value": "{\n  δ := fun (q c : Fin 3) =>\n    match ↑c, ↑q with\n    | 0, 0 => 0\n    | 0, 1 => 0\n    | 0, x => 2\n    | 1, 0 => 1\n    | 1, 1 => 0\n    | 1, x => 2\n    | x, 0 => 2\n    | x, 1 => 1\n    | x, x_1 => 0 }",
+      "value_typed": "{\n  δ := fun (q c : Fin 3) =>\n    match (↑c : ℕ), (↑q : ℕ) with\n    | 0, 0 => 0\n    | 0, 1 => 0\n    | 0, x => 2\n    | 1, 0 => 1\n    | 1, 1 => 0\n    | 1, x => 2\n    | x, 0 => 2\n    | x, 1 => 1\n    | x, x_1 => 0 }"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.t32DFA",
+      "type": "CernyAutomata.DFA (Fin 3) (Fin 3)",
+      "value": "{\n  δ := fun (q c : Fin 3) =>\n    match ↑c, ↑q with\n    | 0, 0 => 0\n    | 0, 1 => 2\n    | 0, x => 1\n    | 1, 0 => 1\n    | 1, 1 => 0\n    | 1, x => 0\n    | x, 0 => 1\n    | x, 1 => 0\n    | x, x_1 => 2 }",
+      "value_typed": "{\n  δ := fun (q c : Fin 3) =>\n    match (↑c : ℕ), (↑q : ℕ) with\n    | 0, 0 => 0\n    | 0, 1 => 2\n    | 0, x => 1\n    | 1, 0 => 1\n    | 1, 1 => 0\n    | 1, x => 0\n    | x, 0 => 1\n    | x, 1 => 0\n    | x, x_1 => 2 }"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.t41DFA",
+      "type": "CernyAutomata.DFA (Fin 4) (Fin 3)",
+      "value": "{\n  δ := fun (q : Fin 4) (c : Fin 3) =>\n    match ↑c, ↑q with\n    | 0, 0 => 0\n    | 0, 1 => 1\n    | 0, 2 => 3\n    | 0, x => 2\n    | 1, 0 => 0\n    | 1, 1 => 2\n    | 1, 2 => 1\n    | 1, x => 1\n    | x, 0 => 2\n    | x, 1 => 1\n    | x, 2 => 0\n    | x, x_1 => 3 }",
+      "value_typed": "{\n  δ := fun (q : Fin 4) (c : Fin 3) =>\n    match (↑c : ℕ), (↑q : ℕ) with\n    | 0, 0 => 0\n    | 0, 1 => 1\n    | 0, 2 => 3\n    | 0, x => 2\n    | 1, 0 => 0\n    | 1, 1 => 2\n    | 1, 2 => 1\n    | 1, x => 1\n    | x, 0 => 2\n    | x, 1 => 1\n    | x, 2 => 0\n    | x, x_1 => 3 }"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.t42DFA",
+      "type": "CernyAutomata.DFA (Fin 4) (Fin 3)",
+      "value": "{\n  δ := fun (q : Fin 4) (c : Fin 3) =>\n    match ↑c, ↑q with\n    | 0, 0 => 0\n    | 0, 1 => 1\n    | 0, 2 => 3\n    | 0, x => 2\n    | 1, 0 => 2\n    | 1, 1 => 3\n    | 1, 2 => 0\n    | 1, x => 1\n    | x, 0 => 3\n    | x, 1 => 2\n    | x, 2 => 0\n    | x, x_1 => 2 }",
+      "value_typed": "{\n  δ := fun (q : Fin 4) (c : Fin 3) =>\n    match (↑c : ℕ), (↑q : ℕ) with\n    | 0, 0 => 0\n    | 0, 1 => 1\n    | 0, 2 => 3\n    | 0, x => 2\n    | 1, 0 => 2\n    | 1, 1 => 3\n    | 1, 2 => 0\n    | 1, x => 1\n    | x, 0 => 3\n    | x, 1 => 2\n    | x, 2 => 0\n    | x, x_1 => 2 }"
+    },
+    {
+      "equations": [
+        {
+          "name": "CernyAutomata.tern3AvoidWitness.eq_1",
+          "statement": "CernyAutomata.tern3AvoidWitness =\n  {\n    δ := fun (q c : Fin 3) =>\n      match (↑c : ℕ), (↑q : ℕ) with\n      | 0, 0 => 1\n      | 0, 1 => 0\n      | 0, x => 0\n      | 1, 0 => 0\n      | 1, 1 => 2\n      | 1, x => 1\n      | x, 0 => 0\n      | x, 1 => 1\n      | x, x_1 => 0 }"
+        }
+      ],
+      "kind": "def",
+      "name": "CernyAutomata.tern3AvoidWitness",
+      "type": "CernyAutomata.DFA (Fin 3) (Fin 3)",
+      "value": "{\n  δ := fun (q c : Fin 3) =>\n    match ↑c, ↑q with\n    | 0, 0 => 1\n    | 0, 1 => 0\n    | 0, x => 0\n    | 1, 0 => 0\n    | 1, 1 => 2\n    | 1, x => 1\n    | x, 0 => 0\n    | x, 1 => 1\n    | x, x_1 => 0 }",
+      "value_typed": "{\n  δ := fun (q c : Fin 3) =>\n    match (↑c : ℕ), (↑q : ℕ) with\n    | 0, 0 => 1\n    | 0, 1 => 0\n    | 0, x => 0\n    | 1, 0 => 0\n    | 1, 1 => 2\n    | 1, x => 1\n    | x, 0 => 0\n    | x, 1 => 1\n    | x, x_1 => 0 }"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.threeRegimeClosedPoly",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => (41285 * n ^ 3 + 349461 * n ^ 2) / 249615"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.zeroAtSubspace",
+      "type": "{n : ℕ} → Fin n → Submodule ℚ (Fin n → ℚ)",
+      "value": "fun {n : ℕ} (q : Fin n) => (LinearMap.proj q).ker"
+    },
+    {
+      "kind": "def",
+      "name": "CernyAutomata.zeroSumSubspace",
+      "type": "(n : ℕ) → Submodule ℚ (Fin n → ℚ)",
+      "value": "fun (n : ℕ) => (CernyAutomata.sumFunctional n).ker"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "CernyAutomata.CernyDFA",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "CernyAutomata.FranklSubsetCompBound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.FranklSubsetCompBound",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CernyAutomata.PinRank3Bound",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CernyAutomata.RystsovSinkDFA",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CernyAutomata.SinkFreeCorankProfile.mk",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.SinkFreeCorankProfile.mk",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CernyAutomata.SinkFreeCorankProfile.mk.inj",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.SinkFreeCorankProfile.mk.inj",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CernyAutomata.SinkFreeCorankProfile.mk.injEq",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.SinkFreeCorankProfile.mk.injEq",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CernyAutomata.SinkFreeCorankProfile.rec",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.SinkFreeCorankProfile.rec",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CernyAutomata.SinkFreeCorankProfile.totalReset",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CernyAutomata.WielandtDFA",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "CernyAutomata.as24ClosedPoly",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.as24ClosedRat",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.as24_refute_one_sixth_at_1000",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.as24_theorem_1_2_all_n",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.as24_theorem_1_2_all_n",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CernyAutomata.avoidingBound",
+      "details": [
+        "Nat.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CernyAutomata.avoidingBound",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CernyAutomata.avoidingBound_eq_sum",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CernyAutomata.avoidingBound_lt_szykula",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CernyAutomata.card_nonzero_zeroOne_in_submodule_le",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CernyAutomata.cerny_rank_wall_barrier",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CernyAutomata.cerny_upper_bound",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CernyAutomata.charter_typo_ne_shitovConst",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.cmaxCerny",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.cmaxCerny",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CernyAutomata.cmaxCerny_sub_cmaxWielandt",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.cmaxCerny_sub_cmaxWielandt",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CernyAutomata.cmaxCerny_two",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.cmaxCerny_two",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CernyAutomata.cmaxWielandt",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.cmaxWielandt",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CernyAutomata.cor2A_dim_norm0_ge",
+      "details": [
+        "Nat.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CernyAutomata.cubicEnvelope",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.cubicEnvelope_sos_identity",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.dualUpperBound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.dualUpperBound",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CernyAutomata.eulerianBound",
+      "details": [
+        "Nat.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CernyAutomata.eulerianBound",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CernyAutomata.eulerianBoundPow2",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CernyAutomata.eulerianBound_eq_sum",
+      "details": [
+        "Nat.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CernyAutomata.eulerianBound_eq_sum",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CernyAutomata.eulerianBound_lt_kari",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CernyAutomata.frobeniusNotInSemigroup",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CernyAutomata.harmonicSum",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.instDecidableIsPow2Ge4",
+      "details": [
+        "Nat.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CernyAutomata.isPow2Ge4",
+      "details": [
+        "Nat.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CernyAutomata.lemma3Upper",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.lemma3_barrier_all_z",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.lemma3_upper_sos_identity",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.oneSixthPoly",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.pinFrankl",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.pinFrankl",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CernyAutomata.pow2_complement_sum_parity_sharpening",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CernyAutomata.pow2_distinct_sizes_sum",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CernyAutomata.primalCubicRatio",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.primalCubicRatio_closed_form",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.primalCubicRatio_k20",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.primalLam",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.primalPhi",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.primalS",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.rystsovSinkDFA_exact_rt",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.rystsovSinkDFA_exact_rt",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CernyAutomata.rystsov_le_as24ClosedPoly",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.rystsov_le_as24ClosedPoly",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CernyAutomata.rystsov_sink_reset_threshold_le",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.rystsov_sink_reset_threshold_le",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CernyAutomata.shitovConst",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.shitovConst_eq_display_B",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.shitovConst_eq_unreduced",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.shitovG",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.shitovH",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.shitovH_eq",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.shitovX0",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.szykulaPoly",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.szykulaPoly",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CernyAutomata.szykula_lemma2",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CernyAutomata.threeRegimeClosedPoly",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CernyAutomata.wielandt_exact_rt",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CernyAutomata.wielandt_upper_bound",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "CernyAutomata.as24_crossover_158_159",
+      "statement": "CernyAutomata.as24ClosedPoly 158 = 657361 ∧ CernyAutomata.pinFrankl 158 = 657358 ∧ CernyAutomata.as24ClosedPoly 159 = 669889 ∧ CernyAutomata.pinFrankl 159 = 669919",
+      "statement_sha256": "3449a8661710e489029864b8bce98d002685870a1111a397d26ce6151cfcf8ba"
+    },
+    {
+      "name": "CernyAutomata.as24_dfa_bound_all_n",
+      "statement": "∀ {Q : Type u_1} {α : Type u_2} [inst : Fintype Q] [inst_1 : DecidableEq Q] (A : CernyAutomata.DFA Q α), 1 ≤ Fintype.card Q → CernyAutomata.IsSynchronizing A → CernyAutomata.FranklSubsetCompBound A → CernyAutomata.HasResetThresholdAtMost A (CernyAutomata.as24ClosedPoly (Fintype.card Q))",
+      "statement_sha256": "641b0c368cdfd58aaa3f06009a9f1f184ad9306d079523f9f7b88392f8b35f38"
+    },
+    {
+      "name": "CernyAutomata.as24_lt_pinFrankl_ge_159",
+      "statement": "∀ (n : ℕ), 159 ≤ n → CernyAutomata.as24ClosedPoly n < CernyAutomata.pinFrankl n",
+      "statement_sha256": "105bcc72daa6db1e7086cb3acbae9a830f8b8e9c4a26ecbdb4a6815d6c45aa99"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "CernyAutomata.as24_refute_one_sixth_at_1000",
+      "statement": "125 * 1000 / 258 = 484 ∧ ⌊CernyAutomata.dualUpperBound 1000 200 200 484⌋ = 165566213 ∧ CernyAutomata.oneSixthPoly 1000 = 165561374 ∧ ↑(CernyAutomata.oneSixthPoly 1000) < ⌊CernyAutomata.dualUpperBound 1000 200 200 484⌋",
+      "statement_sha256": "930141591bbd6bfc889ec0b305cadb368b6607410f435ec912441365eb11d71e",
+      "statement_typed": "125 * 1000 / 258 = 484 ∧ ⌊CernyAutomata.dualUpperBound 1000 200 200 484⌋ = 165566213 ∧ CernyAutomata.oneSixthPoly 1000 = 165561374 ∧ (↑(CernyAutomata.oneSixthPoly 1000) : ℤ) < ⌊CernyAutomata.dualUpperBound 1000 200 200 484⌋"
+    },
+    {
+      "name": "CernyAutomata.as24_sinkfree_dfa_bound_ge_159",
+      "statement": "∀ {Q : Type u_1} {α : Type u_2} [inst : Fintype Q] [inst_1 : DecidableEq Q] (A : CernyAutomata.DFA Q α), 159 ≤ Fintype.card Q → CernyAutomata.IsSynchronizing A → CernyAutomata.IsSinkFree A → CernyAutomata.FranklSubsetCompBound A → CernyAutomata.HasResetThresholdAtMost A (CernyAutomata.as24ClosedPoly (Fintype.card Q))",
+      "statement_sha256": "fc79b153ed2e2772f439388454de038f5af20aa425f56ee3f834d1a1840a1e4f"
+    },
+    {
+      "name": "CernyAutomata.as24_small_ge_pinFrankl",
+      "statement": "∀ (n : ℕ), 1 ≤ n → n ≤ 158 → CernyAutomata.pinFrankl n ≤ CernyAutomata.as24ClosedPoly n",
+      "statement_sha256": "bb66c35ad7a94644119caf32807a5c406ef9cc2e588aeb2ac0b708bae6a26926"
+    },
+    {
+      "name": "CernyAutomata.as24_theorem_1_2_all_n",
+      "statement": "(∀ (n : ℕ), 1 ≤ n → n ≤ 158 → CernyAutomata.pinFrankl n ≤ CernyAutomata.as24ClosedPoly n) ∧ (∀ (n : ℕ), 2 ≤ n → n * (n - 1) / 2 ≤ CernyAutomata.as24ClosedPoly n) ∧ (∀ (n : ℕ) (P : CernyAutomata.SinkFreeCorankProfile n), 159 ≤ n → P.totalReset ≤ CernyAutomata.as24ClosedPoly n) ∧ ∀ (n : ℕ), 159 ≤ n → CernyAutomata.as24ClosedPoly n < CernyAutomata.pinFrankl n",
+      "statement_sha256": "43cdad2eed37e179919a8964eec13c86a02dd2c959da92688a4f31df60b81eb4"
+    },
+    {
+      "name": "CernyAutomata.as24_theorem_1_2_sinkfree_ge_159",
+      "statement": "∀ {n : ℕ} (P : CernyAutomata.SinkFreeCorankProfile n), 159 ≤ n → P.totalReset ≤ CernyAutomata.as24ClosedPoly n",
+      "statement_sha256": "cbf2137e75a1a23ca7f7ad717704a4fa2321e7baa9ccb730b005b060de3a034a"
+    },
+    {
+      "name": "CernyAutomata.avoidingBound_eq_sum",
+      "statement": "∀ (n : ℕ), 4 ≤ n → 2 + (n - 1) + ∑ j ∈ Finset.Ico 2 (n - 1), (n - Nat.clog 2 j) = CernyAutomata.avoidingBound n",
+      "statement_sha256": "19b2ce85398c28cb02302a5cbea94ef1eb66042891b0b537771f3b5462d2646c"
+    },
+    {
+      "name": "CernyAutomata.avoidingBound_lt_szykula",
+      "statement": "∀ (n : ℕ), 5 ≤ n → CernyAutomata.avoidingBound n < (n - 1) * (n - 2) + 2",
+      "statement_sha256": "33664da7e09c34626e4cfab3b40856251674905b5092bac42df603dc1ffd0a3f"
+    },
+    {
+      "name": "CernyAutomata.b3_full_profile",
+      "statement": "CernyAutomata.HasExactResetThreshold CernyAutomata.b3DFA 4 ∧ (CernyAutomata.HasExactRankThreshold CernyAutomata.b3DFA 3 0 ∧ CernyAutomata.HasExactRankThreshold CernyAutomata.b3DFA 2 1 ∧ CernyAutomata.HasExactRankThreshold CernyAutomata.b3DFA 1 4) ∧ (CernyAutomata.HasExactCompThreshold CernyAutomata.b3DFA 2 3 ∧ CernyAutomata.HasExactCompThreshold CernyAutomata.b3DFA 3 1) ∧ (CernyAutomata.HasExactExtThreshold CernyAutomata.b3DFA 1 2 ∧ CernyAutomata.HasExactExtThreshold CernyAutomata.b3DFA 2 3) ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.b3DFA 0 3 ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.b3DFA 1 2 ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.b3DFA 2 1",
+      "statement_sha256": "8df8e0ee39d40c30d40ac5bfbcc1f19c82aa99cde1b0edd20ed1f750457b491b"
+    },
+    {
+      "name": "CernyAutomata.binary_sink2_max_reset_threshold_eq_1",
+      "statement": "(∀ (A : CernyAutomata.DFA (Fin 2) Bool) (z : Fin 2), CernyAutomata.IsSinkState A z → CernyAutomata.IsSynchronizing A → CernyAutomata.HasResetThresholdAtMost A 1) ∧ ∃ (A : CernyAutomata.DFA (Fin 2) Bool) (z : Fin 2), CernyAutomata.IsSinkState A z ∧ CernyAutomata.HasExactResetThreshold A 1",
+      "statement_sha256": "f3e66af9e4046c408e77ed43389508f575eac70307ed8815ff8145b0b9dfd629"
+    },
+    {
+      "name": "CernyAutomata.binary_sink3_max_reset_threshold_eq_3",
+      "statement": "(∀ (A : CernyAutomata.DFA (Fin 3) Bool) (z : Fin 3), CernyAutomata.IsSinkState A z → CernyAutomata.IsSynchronizing A → CernyAutomata.HasResetThresholdAtMost A 3) ∧ ∃ (A : CernyAutomata.DFA (Fin 3) Bool) (z : Fin 3), CernyAutomata.IsSinkState A z ∧ CernyAutomata.HasExactResetThreshold A 3",
+      "statement_sha256": "c83ed189ce9e1e2f5f5664c6062e3336f02255db637f2be4df5124afc07b1151"
+    },
+    {
+      "name": "CernyAutomata.binary_sink4_max_reset_threshold_eq_6",
+      "statement": "(∀ (A : CernyAutomata.DFA (Fin 4) Bool) (z : Fin 4), CernyAutomata.IsSinkState A z → CernyAutomata.IsSynchronizing A → CernyAutomata.HasResetThresholdAtMost A 6) ∧ ∃ (A : CernyAutomata.DFA (Fin 4) Bool) (z : Fin 4), CernyAutomata.IsSinkState A z ∧ CernyAutomata.HasExactResetThreshold A 6",
+      "statement_sha256": "469caf1ead0732554685e81450a5bd766370225347f1652ff4fdf1428d33bffd"
+    },
+    {
+      "name": "CernyAutomata.binary_sink5_max_reset_threshold_eq_9",
+      "statement": "(∀ (A : CernyAutomata.DFA (Fin 5) Bool) (z : Fin 5), CernyAutomata.IsSinkState A z → CernyAutomata.IsSynchronizing A → CernyAutomata.HasResetThresholdAtMost A 9) ∧ ∃ (A : CernyAutomata.DFA (Fin 5) Bool) (z : Fin 5), CernyAutomata.IsSinkState A z ∧ CernyAutomata.HasExactResetThreshold A 9",
+      "statement_sha256": "196e43f8c34fe657215c34b014e60e86dc8336ce3e68b44eace1f57d18a7c457"
+    },
+    {
+      "name": "CernyAutomata.binary_sink5_reset_threshold_le_9",
+      "statement": "∀ (A : CernyAutomata.DFA (Fin 5) Bool) (z : Fin 5), CernyAutomata.IsSinkState A z → CernyAutomata.IsSynchronizing A → CernyAutomata.HasResetThresholdAtMost A 9",
+      "statement_sha256": "e24063610b8b584c96281e46bdb90e44e475b784055ba743ab692d2d13565051"
+    },
+    {
+      "name": "CernyAutomata.c5_forward_induction_collision",
+      "statement": "CernyAutomata.imgSet (CernyAutomata.CernyDFA 5 ⋯) [false] CernyAutomata.c5CollisionS1 = CernyAutomata.c5CollisionS2 ∧ ∀ (c : Bool), ∀ S ∈ {CernyAutomata.c5CollisionS1, CernyAutomata.c5CollisionS2}, ⟨3, ⋯⟩ ∉ CernyAutomata.imgSet (CernyAutomata.CernyDFA 5 ⋯) [c] S ∨ (CernyAutomata.imgSet (CernyAutomata.CernyDFA 5 ⋯) [c] S).card < S.card → CernyAutomata.imgSet (CernyAutomata.CernyDFA 5 ⋯) [c] S ∈ {CernyAutomata.c5CollisionS1, CernyAutomata.c5CollisionS2}",
+      "statement_sha256": "f98d0b0657a9e8339eb5f5167ad6e45e5faf65fe60ca7dc64976c3ce54d888ba"
+    },
+    {
+      "name": "CernyAutomata.card_nonzero_zeroOne_in_submodule_le",
+      "statement": "∀ {n : ℕ} (V : Submodule ℚ (Fin n → ℚ)) (X : Finset (Fin n → ℚ)), (∀ v ∈ X, v ∈ V) → (∀ v ∈ X, CernyAutomata.IsZeroOne v) → (∀ v ∈ X, v ≠ 0) → X.card ≤ 2 ^ Module.finrank ℚ ↥V - 1",
+      "statement_sha256": "0c69f063d6a0fe0e456961189970a53162026ff95b4dcbfd79429bf40878a643"
+    },
+    {
+      "name": "CernyAutomata.card_zeroOne_in_submodule_le",
+      "statement": "∀ {n : ℕ} (V : Submodule ℚ (Fin n → ℚ)) (X : Finset (Fin n → ℚ)), (∀ v ∈ X, v ∈ V) → (∀ v ∈ X, CernyAutomata.IsZeroOne v) → X.card ≤ 2 ^ Module.finrank ℚ ↥V",
+      "statement_sha256": "01b8c59c17dc599ea86f3f677a0614127cc0efe04162e3871e1655a911e12578"
+    },
+    {
+      "name": "CernyAutomata.cerny_cmax_exact",
+      "statement": "∀ (n k : ℕ) (hn : 2 ≤ n), 2 ≤ k → k ≤ n → (∀ (S : Finset (Fin n)), S.card = k → ∃ (w : List Bool), w.length ≤ CernyAutomata.cmaxCerny n k ∧ CernyAutomata.IsCompWord (CernyAutomata.CernyDFA n hn) S w) ∧ ∃ (S : Finset (Fin n)), S.card = k ∧ ∀ (w : List Bool), CernyAutomata.IsCompWord (CernyAutomata.CernyDFA n hn) S w → CernyAutomata.cmaxCerny n k ≤ w.length",
+      "statement_sha256": "c40b741380d897f0b7b5906fe865d75f2d3694ae5503f5316c32e525db1ecc73"
+    },
+    {
+      "name": "CernyAutomata.cerny_ext_exact",
+      "statement": "∀ (n : ℕ) (hn : 2 ≤ n) (s : ℕ), 1 ≤ s → s < n → (∀ (S : Finset (Fin n)), S.card = s → ∃ (w : List Bool), w.length ≤ n ∧ CernyAutomata.IsExtWord (CernyAutomata.CernyDFA n hn) S w) ∧ (∃ (w : List Bool), w.length = n ∧ CernyAutomata.IsExtWord (CernyAutomata.CernyDFA n hn) (CernyAutomata.prefixSubset n s) w) ∧ ∀ (w : List Bool), CernyAutomata.IsExtWord (CernyAutomata.CernyDFA n hn) (CernyAutomata.prefixSubset n s) w → n ≤ w.length",
+      "statement_sha256": "53695cabfff5e7a5f669b7a106068cf713046db94233f335e215f6f2a6cc3c2e"
+    },
+    {
+      "name": "CernyAutomata.cerny_rank_wall_barrier",
+      "statement": "∀ (n : ℕ), 4 ≤ n → (n - 1) ^ 2 < ∑ k ∈ Finset.Icc 2 n, CernyAutomata.cmaxCerny n k",
+      "statement_sha256": "ff22a15a6f16728ae0a46682471b8f26f41fe878278612483c6c2632f3feadcf"
+    },
+    {
+      "name": "CernyAutomata.cerny_upper_bound",
+      "statement": "∀ (n : ℕ) (hn : 2 ≤ n), CernyAutomata.HasResetThresholdAtMost (CernyAutomata.CernyDFA n hn) ((n - 1) ^ 2)",
+      "statement_sha256": "4cb6e9c488fa5e479d0dbabad0303fe7743deb8279c520f595fdd7bce56fc69d"
+    },
+    {
+      "name": "CernyAutomata.charter_typo_ne_shitovConst",
+      "statement": "132121 / 798768 ≠ CernyAutomata.shitovConst",
+      "statement_sha256": "b2baaca7acbdc1ffe09e893086c9b7effc6f7f0cb7ebea04eff377ec45cc4e5b"
+    },
+    {
+      "name": "CernyAutomata.cmaxCerny_sub_cmaxWielandt",
+      "statement": "∀ (n k : ℕ), 2 ≤ k → k ≤ n → CernyAutomata.cmaxCerny n k = CernyAutomata.cmaxWielandt n k + (n / k - 1)",
+      "statement_sha256": "2e346c4736a374bfe5f93cc0b6d9ca1ca161c6a84be8b78955d9bc7c15cb3845"
+    },
+    {
+      "name": "CernyAutomata.cmaxCerny_two",
+      "statement": "∀ (n : ℕ), 2 ≤ n → CernyAutomata.cmaxCerny n 2 = n * (n - 1) / 2",
+      "statement_sha256": "e9145cd2a3cd9e4b4e5512b5faa3aa55d7a2e3ac1f80fb7618ef40bec13fd47e"
+    },
+    {
+      "name": "CernyAutomata.cor2A_dim_norm0_ge",
+      "statement": "∀ {n : ℕ}, 1 ≤ n → ∀ (ℱ : Finset (Finset (Fin n))), (∀ S ∈ ℱ, S.Nonempty ∧ S ≠ Finset.univ) → Nat.log 2 (ℱ.card + 1) ≤ Module.finrank ℚ ↥(Submodule.span ℚ ↑(insert (CernyAutomata.onesVec n) (Finset.image CernyAutomata.charVec ℱ)) ⊓ CernyAutomata.zeroSumSubspace n)",
+      "statement_sha256": "64db727f9ef8e65cbb604d41abaf0f1527449d483ede450204e55fa20cf5842e",
+      "statement_typed": "∀ {n : ℕ}, 1 ≤ n → ∀ (ℱ : Finset (Finset (Fin n))), (∀ S ∈ ℱ, S.Nonempty ∧ S ≠ Finset.univ) → Nat.log 2 (ℱ.card + 1) ≤ Module.finrank ℚ ↥(Submodule.span ℚ (↑(insert (CernyAutomata.onesVec n) (Finset.image CernyAutomata.charVec ℱ)) : Set (Fin n → ℚ)) ⊓ CernyAutomata.zeroSumSubspace n)"
+    },
+    {
+      "name": "CernyAutomata.cor2B_dim_zeroAt_ge",
+      "statement": "∀ {n : ℕ} (q : Fin n) (ℱ : Finset (Finset (Fin n))), ℱ.Nonempty → (∀ S ∈ ℱ, q ∈ S) → Nat.clog 2 ℱ.card ≤ Module.finrank ℚ ↥(Submodule.span ℚ ↑(Finset.image CernyAutomata.charVec ℱ) ⊓ CernyAutomata.zeroAtSubspace q)",
+      "statement_sha256": "235819dd0f26327999c666300652bbbc071eafac97551fea59212fe5a958d7d3",
+      "statement_typed": "∀ {n : ℕ} (q : Fin n) (ℱ : Finset (Finset (Fin n))), ℱ.Nonempty → (∀ S ∈ ℱ, q ∈ S) → Nat.clog 2 ℱ.card ≤ Module.finrank ℚ ↥(Submodule.span ℚ (↑(Finset.image CernyAutomata.charVec ℱ) : Set (Fin n → ℚ)) ⊓ CernyAutomata.zeroAtSubspace q)"
+    },
+    {
+      "name": "CernyAutomata.cpr4_full_profile",
+      "statement": "CernyAutomata.HasExactResetThreshold CernyAutomata.cpr4DFA 9 ∧ (CernyAutomata.HasExactRankThreshold CernyAutomata.cpr4DFA 4 0 ∧ CernyAutomata.HasExactRankThreshold CernyAutomata.cpr4DFA 3 1 ∧ CernyAutomata.HasExactRankThreshold CernyAutomata.cpr4DFA 2 4 ∧ CernyAutomata.HasExactRankThreshold CernyAutomata.cpr4DFA 1 9) ∧ (CernyAutomata.HasExactCompThreshold CernyAutomata.cpr4DFA 2 6 ∧ CernyAutomata.HasExactCompThreshold CernyAutomata.cpr4DFA 3 3 ∧ CernyAutomata.HasExactCompThreshold CernyAutomata.cpr4DFA 4 1) ∧ (CernyAutomata.HasExactExtThreshold CernyAutomata.cpr4DFA 1 4 ∧ CernyAutomata.HasExactExtThreshold CernyAutomata.cpr4DFA 2 4 ∧ CernyAutomata.HasExactExtThreshold CernyAutomata.cpr4DFA 3 6) ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.cpr4DFA 0 6 ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.cpr4DFA 1 2 ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.cpr4DFA 2 3 ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.cpr4DFA 3 1",
+      "statement_sha256": "715522cda8a6e9c4fc9712586fd3dae2e29ceb1f8b6f58381434985cf204f7d7"
+    },
+    {
+      "name": "CernyAutomata.cubicEnvelope_eq_shitovConst_iff",
+      "statement": "∀ {x : ℚ}, 0 ≤ x → (CernyAutomata.cubicEnvelope x CernyAutomata.shitovG = CernyAutomata.shitovConst ↔ x = CernyAutomata.shitovX0)",
+      "statement_sha256": "978be8617eeba9b1e898fea590477bb722767d1a8dc7e92994b84e32b07efeec"
+    },
+    {
+      "name": "CernyAutomata.cubicEnvelope_le_shitovConst",
+      "statement": "∀ {x : ℚ}, 0 ≤ x → CernyAutomata.cubicEnvelope x CernyAutomata.shitovG ≤ CernyAutomata.shitovConst",
+      "statement_sha256": "ecaf7649653498687baa7b7350c4ec6e87fa978689794a21b49f6685ec899c67"
+    },
+    {
+      "name": "CernyAutomata.cubicEnvelope_sos_identity",
+      "statement": "∀ (x : ℚ), CernyAutomata.cubicEnvelope x CernyAutomata.shitovG - CernyAutomata.shitovConst = -(1 / 6) * (x - CernyAutomata.shitovX0) ^ 2 * (x + 50 / 129)",
+      "statement_sha256": "481d34abc1a468d075fc73131a3ed5ac9a94089bf3d00a509c8407b75b6ad776"
+    },
+    {
+      "name": "CernyAutomata.eul4Witness1_exact_rt",
+      "statement": "CernyAutomata.HasExactResetThreshold CernyAutomata.eul4Witness1 5",
+      "statement_sha256": "755abaf0e11a88a357fcc55858c272f49a5d9b10d0cc5418539cb52983f59049"
+    },
+    {
+      "name": "CernyAutomata.eul4Witness1_isEulerian",
+      "statement": "CernyAutomata.IsEulerian CernyAutomata.eul4Witness1",
+      "statement_sha256": "81f2c2ae04b764e7ed1176aee8d11a7289d172764643a7a43fb705aaa42e5f6f"
+    },
+    {
+      "name": "CernyAutomata.eul4Witness2_exact_rt",
+      "statement": "CernyAutomata.HasExactResetThreshold CernyAutomata.eul4Witness2 5",
+      "statement_sha256": "d3e739933470239691ab3e35a307ef6dd4fcc867e74644417c2456e3765df007"
+    },
+    {
+      "name": "CernyAutomata.eul4Witness2_isEulerian",
+      "statement": "CernyAutomata.IsEulerian CernyAutomata.eul4Witness2",
+      "statement_sha256": "7c5b6f02920fb30f246728cfdca99b508de1b8ab4b6b02f24ad34cb7ea8b68ca"
+    },
+    {
+      "name": "CernyAutomata.eul6Witness_exact_rt",
+      "statement": "CernyAutomata.HasExactResetThreshold CernyAutomata.eul6Witness 14",
+      "statement_sha256": "cf2b28fe826548d739b530248c38d9733151263a8432efebd198bbc13d30ad38"
+    },
+    {
+      "name": "CernyAutomata.eul6Witness_isEulerian",
+      "statement": "CernyAutomata.IsEulerian CernyAutomata.eul6Witness",
+      "statement_sha256": "44c2e6a80f926fbf90940b8b0eacf5f41e130578a1e7682bb0e39acbcaf86a5e"
+    },
+    {
+      "name": "CernyAutomata.eulerianBoundPow2_values",
+      "statement": "CernyAutomata.eulerianBound 4 = 7 ∧ CernyAutomata.eulerianBoundPow2 4 = 6 ∧ CernyAutomata.eulerianBound 8 = 39 ∧ CernyAutomata.eulerianBoundPow2 8 = 38 ∧ CernyAutomata.eulerianBound 16 = 191 ∧ CernyAutomata.eulerianBoundPow2 16 = 190 ∧ CernyAutomata.eulerianBound 32 = 863 ∧ CernyAutomata.eulerianBoundPow2 32 = 862",
+      "statement_sha256": "7fb7fdff0c1dabf99f27b37b5ccd1ada13925862c70bbdd22b89e67e1c0276a8"
+    },
+    {
+      "name": "CernyAutomata.eulerianBound_eq_sum",
+      "statement": "∀ (n : ℕ), 3 ≤ n → 1 + ∑ j ∈ Finset.Ico 1 (n - 1), (n - Nat.log 2 (j + 1)) = CernyAutomata.eulerianBound n",
+      "statement_sha256": "ebab1d9cbc27133e849c83bd532fa5bfd0e97d40a78a724d24e291148d31455c"
+    },
+    {
+      "name": "CernyAutomata.eulerianBound_lt_kari",
+      "statement": "∀ (n : ℕ), 5 ≤ n → CernyAutomata.eulerianBound n < (n - 1) * (n - 2) + 1",
+      "statement_sha256": "4d04f7742e0a1042ad76a979e60d924f576ec1c4e9c4758dc30cc197ed43ff7b"
+    },
+    {
+      "name": "CernyAutomata.eulerian_reset_threshold_le",
+      "statement": "∀ {n : ℕ} {α : Type u_1} [inst : Fintype α] [Nonempty α], 3 ≤ n → ∀ (A : CernyAutomata.DFA (Fin n) α), CernyAutomata.IsEulerian A → CernyAutomata.IsSynchronizing A → CernyAutomata.HasResetThresholdAtMost A (CernyAutomata.eulerianBoundPow2 n)",
+      "statement_sha256": "d2d69d58a14a94d98ed2e2a636216050463c6bdae6101076423d097cf86809b6"
+    },
+    {
+      "name": "CernyAutomata.exists_pivot_coords",
+      "statement": "∀ {n : ℕ} (V : Submodule ℚ (Fin n → ℚ)) (P : Finset (Fin n)), (LinearIndependent ℚ fun (i : ↥P) => CernyAutomata.coordEval V ↑i) → ∃ (I : Finset (Fin n)), P ⊆ I ∧ I.card = Module.finrank ℚ ↥V ∧ Function.Injective ⇑(CernyAutomata.restrictCoords V I)",
+      "statement_sha256": "b7a83eae0382f5e989199dda054b21980617fb82c257f0a69ab49caa8d1c2931",
+      "statement_typed": "∀ {n : ℕ} (V : Submodule ℚ (Fin n → ℚ)) (P : Finset (Fin n)), (LinearIndependent ℚ fun (i : ↥P) => CernyAutomata.coordEval V (↑i : Fin n)) → ∃ (I : Finset (Fin n)), P ⊆ I ∧ I.card = Module.finrank ℚ ↥V ∧ Function.Injective (⇑(CernyAutomata.restrictCoords V I) : ↥V → ↥I → ℚ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "CernyAutomata.floor_as24ClosedRat",
+      "statement": "∀ (n : ℕ), ⌊CernyAutomata.as24ClosedRat n⌋ = ↑(CernyAutomata.as24ClosedPoly n)",
+      "statement_sha256": "4562803bc33d7af4d70603bb38109cd0379390bbfb53ea72102bcaa95dc180fe",
+      "statement_typed": "∀ (n : ℕ), ⌊CernyAutomata.as24ClosedRat n⌋ = (↑(CernyAutomata.as24ClosedPoly n) : ℤ)"
+    },
+    {
+      "name": "CernyAutomata.frobeniusNotInSemigroup",
+      "statement": "∀ (n : ℕ), 3 ≤ n → ∀ (u v : ℕ), u * (n - 1) + v * n ≠ n ^ 2 - 3 * n + 1",
+      "statement_sha256": "13489cc076e2cbac1de08c10c0c4763d611ead4ca2b013e10b65fcbd72071f51"
+    },
+    {
+      "name": "CernyAutomata.isPseudoEulerian_of_isEulerian",
+      "statement": "∀ {Q : Type u_1} {α : Type u_2} [inst : Fintype Q] [inst_1 : Fintype α] [Nonempty α] [inst_3 : DecidableEq Q] (A : CernyAutomata.DFA Q α), CernyAutomata.IsEulerian A → CernyAutomata.IsPseudoEulerian A",
+      "statement_sha256": "e675bd31a08bd3aa8ef2a21f2b78f549146d15129119b4977113beba336cdf91"
+    },
+    {
+      "name": "CernyAutomata.kari6_comp_ext_avoid_profile",
+      "statement": "(CernyAutomata.HasExactCompThreshold CernyAutomata.kari6DFA 2 11 ∧ CernyAutomata.HasExactCompThreshold CernyAutomata.kari6DFA 3 8 ∧ CernyAutomata.HasExactCompThreshold CernyAutomata.kari6DFA 4 6 ∧ CernyAutomata.HasExactCompThreshold CernyAutomata.kari6DFA 5 3 ∧ CernyAutomata.HasExactCompThreshold CernyAutomata.kari6DFA 6 1) ∧ (CernyAutomata.HasExactExtThreshold CernyAutomata.kari6DFA 1 4 ∧ CernyAutomata.HasExactExtThreshold CernyAutomata.kari6DFA 2 4 ∧ CernyAutomata.HasExactExtThreshold CernyAutomata.kari6DFA 3 7 ∧ CernyAutomata.HasExactExtThreshold CernyAutomata.kari6DFA 4 8 ∧ CernyAutomata.HasExactExtThreshold CernyAutomata.kari6DFA 5 8) ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.kari6DFA 0 7 ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.kari6DFA 1 8 ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.kari6DFA 2 6 ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.kari6DFA 3 3 ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.kari6DFA 4 1 ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.kari6DFA 5 2",
+      "statement_sha256": "e10f68a2c80b180a895ebbe08c871411e997f8419b4e049fcfa7fbbacff57c78"
+    },
+    {
+      "name": "CernyAutomata.kari6_corank4_threshold_eq_17",
+      "statement": "CernyAutomata.HasExactRankThreshold CernyAutomata.kari6DFA 2 17",
+      "statement_sha256": "8045c9453fc5f4cffecf5f1619555e9cca3e66a07643dbc5672b3bd0166dd954"
+    },
+    {
+      "name": "CernyAutomata.kari6_corank_profile",
+      "statement": "CernyAutomata.HasExactRankThreshold CernyAutomata.kari6DFA 6 0 ∧ CernyAutomata.HasExactRankThreshold CernyAutomata.kari6DFA 5 1 ∧ CernyAutomata.HasExactRankThreshold CernyAutomata.kari6DFA 4 4 ∧ CernyAutomata.HasExactRankThreshold CernyAutomata.kari6DFA 3 9 ∧ CernyAutomata.HasExactRankThreshold CernyAutomata.kari6DFA 2 17 ∧ CernyAutomata.HasExactRankThreshold CernyAutomata.kari6DFA 1 25",
+      "statement_sha256": "cbbcf33fb4020ba50da8662291ec7349613ac471e539b2e837359fdedec5a486"
+    },
+    {
+      "name": "CernyAutomata.kari6_exact_rt",
+      "statement": "CernyAutomata.HasExactResetThreshold CernyAutomata.kari6DFA 25",
+      "statement_sha256": "c2a0dfef28a0bfb0d544560ae91d1a2124ad24779b22aa36e68250e0f63c28e5"
+    },
+    {
+      "name": "CernyAutomata.lemma3_barrier_all_z",
+      "statement": "∀ {y z : ℚ}, CernyAutomata.shitovX0 ≤ y → y ≤ CernyAutomata.shitovG → y ^ 2 / 2 ≤ CernyAutomata.lemma3Bound y z ∧ (z < CernyAutomata.shitovX0 → y ^ 2 / 2 < CernyAutomata.lemma3Bound y z)",
+      "statement_sha256": "3f4acbce4cf698832f7972a01f06770547579bec2ad006a9627c4e778d2213d2"
+    },
+    {
+      "name": "CernyAutomata.lemma3_upper_sos_identity",
+      "statement": "∀ (y z : ℚ),\n  have u := (2 * y - CernyAutomata.shitovX0) / 4;\n  CernyAutomata.lemma3Upper y z - y ^ 2 / 2 = 2 * (z - u) ^ 2 + 2 * (CernyAutomata.shitovX0 - u) * y",
+      "statement_sha256": "977c992e023c660cd9990b7417e144c6d3016d5b40df372ae1d74f5f1a7da2f8"
+    },
+    {
+      "name": "CernyAutomata.martyugin7Witness_exact_rt",
+      "statement": "CernyAutomata.HasExactResetThreshold CernyAutomata.martyugin7Witness 22",
+      "statement_sha256": "5fe33aa391e6979a3fe68e8a52285c77a6e72f6f1f7a534ac174f73106918282"
+    },
+    {
+      "name": "CernyAutomata.martyugin7Witness_isEulerian",
+      "statement": "CernyAutomata.IsEulerian CernyAutomata.martyugin7Witness",
+      "statement_sha256": "e49273901ba379f16f0fa56f338a6108a0af7904e04e635f27705a9533a7a3fa"
+    },
+    {
+      "name": "CernyAutomata.pin_frankl_dfa_bound",
+      "statement": "∀ {Q : Type u_1} {α : Type u_2} [inst : Fintype Q] [inst_1 : DecidableEq Q] (A : CernyAutomata.DFA Q α), 1 ≤ Fintype.card Q → CernyAutomata.IsSynchronizing A → CernyAutomata.FranklSubsetCompBound A → CernyAutomata.PinRank3Bound A → CernyAutomata.HasResetThresholdAtMost A (CernyAutomata.pinFrankl (Fintype.card Q))",
+      "statement_sha256": "2a2b6fbb7db229ff42b5947159b2824d48ff37245b136939e96887224f09b364"
+    },
+    {
+      "name": "CernyAutomata.pow2_complement_sum_parity_sharpening",
+      "statement": "∀ (m : ℕ), 2 ≤ m → ∀ (ℱ : Finset (Finset (Fin (2 ^ m)))), ℱ.card = 2 ^ m - 2 → (∀ S ∈ ℱ, 2 ≤ S.card ∧ S.card < 2 ^ m) → Set.InjOn Finset.card ↑ℱ → m ≤ Module.finrank ℚ ↥(Submodule.span ℚ ↑(insert (CernyAutomata.onesVec (2 ^ m)) (Finset.image CernyAutomata.charVec ℱ)) ⊓ CernyAutomata.zeroSumSubspace (2 ^ m))",
+      "statement_sha256": "e294715215e5d7712341848b3a658ea26b791602e361fcac50754ad870539875",
+      "statement_typed": "∀ (m : ℕ), 2 ≤ m → ∀ (ℱ : Finset (Finset (Fin (2 ^ m)))), ℱ.card = 2 ^ m - 2 → (∀ S ∈ ℱ, 2 ≤ S.card ∧ S.card < 2 ^ m) → Set.InjOn Finset.card (↑ℱ : Set (Finset (Fin (2 ^ m)))) → m ≤ Module.finrank ℚ ↥(Submodule.span ℚ (↑(insert (CernyAutomata.onesVec (2 ^ m)) (Finset.image CernyAutomata.charVec ℱ)) : Set (Fin (2 ^ m) → ℚ)) ⊓ CernyAutomata.zeroSumSubspace (2 ^ m))"
+    },
+    {
+      "name": "CernyAutomata.pow2_distinct_sizes_sum",
+      "statement": "∀ (m : ℕ), 2 ≤ m → ∑ s ∈ Finset.Ico 2 (2 ^ m), s = (2 ^ (m - 1) - 1) * 2 ^ m + (2 ^ (m - 1) - 1) ∧ (2 ^ (m - 1) - 1) * 2 ^ m < ∑ s ∈ Finset.Ico 2 (2 ^ m), s",
+      "statement_sha256": "2b891a6e4e33eceb0e09a3c7025df3a5201005bea9011c5893e07269a3fce895"
+    },
+    {
+      "name": "CernyAutomata.primalCubicRatio_approaches_shitovConst",
+      "statement": "(∀ (k : ℕ), 1 ≤ k → CernyAutomata.shitovConst < CernyAutomata.primalCubicRatio k) ∧ ∀ (ε : ℚ), 0 < ε → ∃ (k : ℕ), 1 ≤ k ∧ CernyAutomata.primalCubicRatio k < CernyAutomata.shitovConst + ε",
+      "statement_sha256": "b07136078ba8d5844cb0f05a8ecf15637791da3b1529bf89239c78befb5ad67b"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "CernyAutomata.primalCubicRatio_closed_form",
+      "statement": "∀ (k : ℕ), 1 ≤ k → CernyAutomata.primalCubicRatio k = CernyAutomata.shitovConst + (49575 * ↑k ^ 2 - 1101 * ↑k + 6) / (12 * (258 * ↑k) ^ 3)",
+      "statement_sha256": "6ee136d846a9d4df9ff4b433fa62df315d6ead109908e5074a79a09cfd5ee94c",
+      "statement_typed": "∀ (k : ℕ), 1 ≤ k → CernyAutomata.primalCubicRatio k = CernyAutomata.shitovConst + (49575 * (↑k : ℚ) ^ 2 - 1101 * (↑k : ℚ) + 6) / (12 * (258 * (↑k : ℚ)) ^ 3)"
+    },
+    {
+      "name": "CernyAutomata.primalCubicRatio_k20",
+      "statement": "CernyAutomata.primalCubicRatio 20 = 45449829331 / 274776192000 ∧ 8256 / 49923 < CernyAutomata.primalCubicRatio 20 ∧ CernyAutomata.shitovConst < CernyAutomata.primalCubicRatio 20",
+      "statement_sha256": "6fe9a6f3498e5dc5bff56556e805145d956c4ba83caf661fbadd7f92018c3cfc"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "CernyAutomata.primalS_sum_le_rho",
+      "statement": "∀ (k : ℕ), 1 ≤ k → ∑ r ∈ Finset.Ico (50 * k) (125 * k), CernyAutomata.primalS k r ≤ 50 * ↑k",
+      "statement_sha256": "2b157069bfe17e56ea022ce98b83b99358ee7a4d5dff874faaea29dac0e8a169",
+      "statement_typed": "∀ (k : ℕ), 1 ≤ k → ∑ r ∈ Finset.Ico (50 * k) (125 * k), CernyAutomata.primalS k r ≤ 50 * (↑k : ℚ)"
+    },
+    {
+      "name": "CernyAutomata.pseudo_eulerian_reset_threshold_le",
+      "statement": "∀ {n : ℕ} {α : Type u_1} [inst : Fintype α], 3 ≤ n → ∀ (A : CernyAutomata.DFA (Fin n) α), CernyAutomata.IsPseudoEulerian A → CernyAutomata.IsSynchronizing A → CernyAutomata.HasResetThresholdAtMost A (CernyAutomata.eulerianBoundPow2 n)",
+      "statement_sha256": "ee65347e06b617ac4f43678ffbfcc1b4f985b7d39ba9bbdd7e2a8525413c2ad0"
+    },
+    {
+      "name": "CernyAutomata.roman5_full_profile",
+      "statement": "CernyAutomata.HasExactResetThreshold CernyAutomata.roman5DFA 16 ∧ (CernyAutomata.HasExactRankThreshold CernyAutomata.roman5DFA 5 0 ∧ CernyAutomata.HasExactRankThreshold CernyAutomata.roman5DFA 4 1 ∧ CernyAutomata.HasExactRankThreshold CernyAutomata.roman5DFA 3 4 ∧ CernyAutomata.HasExactRankThreshold CernyAutomata.roman5DFA 2 9 ∧ CernyAutomata.HasExactRankThreshold CernyAutomata.roman5DFA 1 16) ∧ (CernyAutomata.HasExactCompThreshold CernyAutomata.roman5DFA 2 9 ∧ CernyAutomata.HasExactCompThreshold CernyAutomata.roman5DFA 3 6 ∧ CernyAutomata.HasExactCompThreshold CernyAutomata.roman5DFA 4 3 ∧ CernyAutomata.HasExactCompThreshold CernyAutomata.roman5DFA 5 1) ∧ (CernyAutomata.HasExactExtThreshold CernyAutomata.roman5DFA 1 3 ∧ CernyAutomata.HasExactExtThreshold CernyAutomata.roman5DFA 2 4 ∧ CernyAutomata.HasExactExtThreshold CernyAutomata.roman5DFA 3 7 ∧ CernyAutomata.HasExactExtThreshold CernyAutomata.roman5DFA 4 7) ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.roman5DFA 0 2 ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.roman5DFA 1 1 ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.roman5DFA 2 6 ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.roman5DFA 3 3 ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.roman5DFA 4 7",
+      "statement_sha256": "e7e0c993ae800221e6c055750df300249f882983e225e582a7c5b7c329039fe6"
+    },
+    {
+      "name": "CernyAutomata.rystsovSinkDFA_exact_rt",
+      "statement": "∀ (n : ℕ) (hn : 2 ≤ n), CernyAutomata.HasExactResetThreshold (CernyAutomata.RystsovSinkDFA n hn) (n * (n - 1) / 2)",
+      "statement_sha256": "346f760083438bd77a52811ac807424a8f44a5f7534d993bcfacf22fb5ca30aa"
+    },
+    {
+      "name": "CernyAutomata.rystsov_le_as24ClosedPoly",
+      "statement": "∀ (n : ℕ), 2 ≤ n → n * (n - 1) / 2 ≤ CernyAutomata.as24ClosedPoly n",
+      "statement_sha256": "d80c3b5b475cb1ee0c04419d2c54ee22baf2bc66a98b7b5ca8c7a1eb4bb024f3"
+    },
+    {
+      "name": "CernyAutomata.rystsov_sink_reset_threshold_le",
+      "statement": "∀ {Q : Type u_1} {α : Type u_2} [inst : Fintype Q] [inst_1 : DecidableEq Q] (A : CernyAutomata.DFA Q α) (z : Q), CernyAutomata.IsSinkState A z → CernyAutomata.IsSynchronizing A → 2 ≤ Fintype.card Q → CernyAutomata.HasResetThresholdAtMost A (Fintype.card Q * (Fintype.card Q - 1) / 2)",
+      "statement_sha256": "fb4a773dd028c6c7df7e0f82227af1d15489138fd33b044767d6fd1f5adcb6d7"
+    },
+    {
+      "name": "CernyAutomata.shitovConst_eq_display_B",
+      "statement": "7 / 48 + 2 * 15625 / 1597536 = CernyAutomata.shitovConst",
+      "statement_sha256": "b1ef60aa77bdf0a7d93ad35d39e623d11357babae6bdf9e777d431f50c348c00"
+    },
+    {
+      "name": "CernyAutomata.shitovConst_eq_unreduced",
+      "statement": "132112 / 798768 = CernyAutomata.shitovConst",
+      "statement_sha256": "08ca69f848fab97815e5837213e1031ae95c94bca678aae1d3377bd122c5b869"
+    },
+    {
+      "name": "CernyAutomata.shitovH_eq",
+      "statement": "CernyAutomata.shitovH = 125 / 16641",
+      "statement_sha256": "fbae2e3c2064e2ab13512cdc5a6db65d422b9254e38436f2f3a0a15286a1d34b"
+    },
+    {
+      "name": "CernyAutomata.shitov_gcd_unreduced",
+      "statement": "Nat.gcd 132112 798768 = 16 ∧ Nat.gcd 132121 798768 = 1",
+      "statement_sha256": "f63073d1e9477d94fe2e490f2519860c090e26dda4e2d4ba45defdab05a5a0e8"
+    },
+    {
+      "name": "CernyAutomata.sink5Witness_sink_and_exact_rt",
+      "statement": "CernyAutomata.IsSinkState CernyAutomata.sink5Witness 0 ∧ CernyAutomata.HasExactResetThreshold CernyAutomata.sink5Witness 9",
+      "statement_sha256": "cb03f46a9fa6f4d5c9849c2f32f8650fd26699090c284f447565eb367cb802f6"
+    },
+    {
+      "name": "CernyAutomata.sink6Witness_sink_and_exact_rt",
+      "statement": "CernyAutomata.IsSinkState CernyAutomata.sink6Witness 0 ∧ CernyAutomata.HasExactResetThreshold CernyAutomata.sink6Witness 13",
+      "statement_sha256": "a54eb363c1cc03f5fa9a9904ec547b5facd6658a3b1e6b8f128ea4ee3de9026c"
+    },
+    {
+      "name": "CernyAutomata.strongly_connected_avoiding_threshold_le",
+      "statement": "∀ {n : ℕ} {α : Type u_1}, 4 ≤ n → ∀ (A : CernyAutomata.DFA (Fin n) α), CernyAutomata.IsStronglyConnected A → CernyAutomata.IsSynchronizing A → ∀ (q : Fin n), CernyAutomata.HasAvoidingThresholdAtMost A q (CernyAutomata.avoidingBound n)",
+      "statement_sha256": "cc8755d7fc54fae08c560a4ae3d81217eb76fad38a2e31ef68dfa9ef348bb3ef"
+    },
+    {
+      "name": "CernyAutomata.szykula_crossover_724",
+      "statement": "CernyAutomata.pinFrankl 723 ≤ CernyAutomata.szykulaPoly 723 ∧ ∀ (n : ℕ), 724 ≤ n → CernyAutomata.szykulaPoly n < CernyAutomata.pinFrankl n",
+      "statement_sha256": "63cbc5e987c929596af3cb7a653961ec1b5ef55beae8aa5264e9a6c70bcee438"
+    },
+    {
+      "name": "CernyAutomata.szykula_lemma2",
+      "statement": "∀ {Q : Type u_1} {α : Type u_2} [inst : Fintype Q] [inst_1 : DecidableEq Q] (A : CernyAutomata.DFA Q α) (S T : Finset Q), T.Nonempty → T ⊂ S → (∃ (w : List α), ¬T ⊆ CernyAutomata.imgSet A w S) → ∃ (w' : List α), w'.length ≤ Fintype.card Q - T.card ∧ (¬T ⊆ CernyAutomata.imgSet A w' S ∨ CernyAutomata.IsCompWord A S w')",
+      "statement_sha256": "3e4ebcb809848c0e0d74798cced286db09da8c2adbfe1e6dffdbe1e2884e4737"
+    },
+    {
+      "name": "CernyAutomata.t31_full_profile",
+      "statement": "CernyAutomata.HasExactResetThreshold CernyAutomata.t31DFA 4 ∧ (CernyAutomata.HasExactRankThreshold CernyAutomata.t31DFA 3 0 ∧ CernyAutomata.HasExactRankThreshold CernyAutomata.t31DFA 2 1 ∧ CernyAutomata.HasExactRankThreshold CernyAutomata.t31DFA 1 4) ∧ (CernyAutomata.HasExactCompThreshold CernyAutomata.t31DFA 2 3 ∧ CernyAutomata.HasExactCompThreshold CernyAutomata.t31DFA 3 1) ∧ (CernyAutomata.HasExactExtThreshold CernyAutomata.t31DFA 1 2 ∧ CernyAutomata.HasExactExtThreshold CernyAutomata.t31DFA 2 3) ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.t31DFA 0 2 ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.t31DFA 1 1 ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.t31DFA 2 3",
+      "statement_sha256": "bbaf916994c95de1560fe31a999778abf07c5274fb4637ef73aba3ccbd7f6cfb"
+    },
+    {
+      "name": "CernyAutomata.t32_full_profile",
+      "statement": "CernyAutomata.HasExactResetThreshold CernyAutomata.t32DFA 4 ∧ (CernyAutomata.HasExactRankThreshold CernyAutomata.t32DFA 3 0 ∧ CernyAutomata.HasExactRankThreshold CernyAutomata.t32DFA 2 1 ∧ CernyAutomata.HasExactRankThreshold CernyAutomata.t32DFA 1 4) ∧ (CernyAutomata.HasExactCompThreshold CernyAutomata.t32DFA 2 3 ∧ CernyAutomata.HasExactCompThreshold CernyAutomata.t32DFA 3 1) ∧ (CernyAutomata.HasExactExtThreshold CernyAutomata.t32DFA 1 3 ∧ CernyAutomata.HasExactExtThreshold CernyAutomata.t32DFA 2 3) ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.t32DFA 0 3 ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.t32DFA 1 2 ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.t32DFA 2 1",
+      "statement_sha256": "e73985fe6e05cf89e23b20e4502c1804175503b5cae6ade7f38f76df8f8ec4ee"
+    },
+    {
+      "name": "CernyAutomata.t41_full_profile",
+      "statement": "CernyAutomata.HasExactResetThreshold CernyAutomata.t41DFA 9 ∧ (CernyAutomata.HasExactRankThreshold CernyAutomata.t41DFA 4 0 ∧ CernyAutomata.HasExactRankThreshold CernyAutomata.t41DFA 3 1 ∧ CernyAutomata.HasExactRankThreshold CernyAutomata.t41DFA 2 4 ∧ CernyAutomata.HasExactRankThreshold CernyAutomata.t41DFA 1 9) ∧ (CernyAutomata.HasExactCompThreshold CernyAutomata.t41DFA 2 6 ∧ CernyAutomata.HasExactCompThreshold CernyAutomata.t41DFA 3 3 ∧ CernyAutomata.HasExactCompThreshold CernyAutomata.t41DFA 4 1) ∧ (CernyAutomata.HasExactExtThreshold CernyAutomata.t41DFA 1 3 ∧ CernyAutomata.HasExactExtThreshold CernyAutomata.t41DFA 2 4 ∧ CernyAutomata.HasExactExtThreshold CernyAutomata.t41DFA 3 6) ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.t41DFA 0 3 ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.t41DFA 1 6 ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.t41DFA 2 2 ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.t41DFA 3 1",
+      "statement_sha256": "1a92249c82312911e0db9688a6c5076337351fac1008399e0cfcb5d949c04552"
+    },
+    {
+      "name": "CernyAutomata.t42_full_profile",
+      "statement": "CernyAutomata.HasExactResetThreshold CernyAutomata.t42DFA 9 ∧ (CernyAutomata.HasExactRankThreshold CernyAutomata.t42DFA 4 0 ∧ CernyAutomata.HasExactRankThreshold CernyAutomata.t42DFA 3 1 ∧ CernyAutomata.HasExactRankThreshold CernyAutomata.t42DFA 2 4 ∧ CernyAutomata.HasExactRankThreshold CernyAutomata.t42DFA 1 9) ∧ (CernyAutomata.HasExactCompThreshold CernyAutomata.t42DFA 2 6 ∧ CernyAutomata.HasExactCompThreshold CernyAutomata.t42DFA 3 3 ∧ CernyAutomata.HasExactCompThreshold CernyAutomata.t42DFA 4 1) ∧ (CernyAutomata.HasExactExtThreshold CernyAutomata.t42DFA 1 3 ∧ CernyAutomata.HasExactExtThreshold CernyAutomata.t42DFA 2 4 ∧ CernyAutomata.HasExactExtThreshold CernyAutomata.t42DFA 3 4) ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.t42DFA 0 4 ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.t42DFA 1 1 ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.t42DFA 2 3 ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.t42DFA 3 2",
+      "statement_sha256": "2e8478b53156f48104f9d7ee91e85e91d2d4b43069d9364797f5d7ec128734c8"
+    },
+    {
+      "name": "CernyAutomata.tern3AvoidWitness_exact_at_and_rt",
+      "statement": "CernyAutomata.HasExactAvoidingThreshold CernyAutomata.tern3AvoidWitness 0 4 ∧ CernyAutomata.HasExactResetThreshold CernyAutomata.tern3AvoidWitness 3",
+      "statement_sha256": "0599cb71a344120a6d434bcf01990b9396549c4e00e10bb83dec2ead42538026"
+    },
+    {
+      "name": "CernyAutomata.three_regime_crossover_1101",
+      "statement": "CernyAutomata.pinFrankl 1100 ≤ CernyAutomata.threeRegimeClosedPoly 1100 ∧ ∀ (n : ℕ), 1101 ≤ n → CernyAutomata.threeRegimeClosedPoly n < CernyAutomata.pinFrankl n",
+      "statement_sha256": "f575524927832f1066ec577ced178225ca2c7a1706f9da45d6cac544625cde7d"
+    },
+    {
+      "name": "CernyAutomata.wielandt_avoiding_exact",
+      "statement": "∀ (n : ℕ) (hn : 3 ≤ n) (s : Fin n), CernyAutomata.HasExactAvoidingThreshold (CernyAutomata.WielandtDFA n hn) s (↑s + 1)",
+      "statement_sha256": "10060238cc5acc165c0f9504941a60b6ecdf6f3f85bc47cfc6b3d6c0d7835058",
+      "statement_typed": "∀ (n : ℕ) (hn : 3 ≤ n) (s : Fin n), CernyAutomata.HasExactAvoidingThreshold (CernyAutomata.WielandtDFA n hn) s ((↑s : ℕ) + 1)"
+    },
+    {
+      "name": "CernyAutomata.wielandt_cmax_exact",
+      "statement": "∀ (n k : ℕ) (hn : 3 ≤ n), 2 ≤ k → k ≤ n → (∀ (S : Finset (Fin n)), S.card = k → ∃ (w : List Bool), w.length ≤ CernyAutomata.cmaxWielandt n k ∧ CernyAutomata.IsCompWord (CernyAutomata.WielandtDFA n hn) S w) ∧ ∃ (S : Finset (Fin n)), S.card = k ∧ ∀ (w : List Bool), CernyAutomata.IsCompWord (CernyAutomata.WielandtDFA n hn) S w → CernyAutomata.cmaxWielandt n k ≤ w.length",
+      "statement_sha256": "9c8fb882e5ecf7bd7fe84f78fb1f77c5711f3f43056597772cc87d568d29e333"
+    },
+    {
+      "name": "CernyAutomata.wielandt_exact_rt",
+      "statement": "∀ (n : ℕ) (hn : 3 ≤ n), CernyAutomata.HasExactResetThreshold (CernyAutomata.WielandtDFA n hn) (n ^ 2 - 3 * n + 3)",
+      "statement_sha256": "1a0897bc6536924ee88460cd2c25ba37b0b10267dfa95a7b9749930253048cd3"
+    },
+    {
+      "name": "CernyAutomata.wielandt_ext_exact",
+      "statement": "∀ (n : ℕ) (hn : 3 ≤ n) (s : ℕ), 1 ≤ s → s < n → (∀ (S : Finset (Fin n)), S.card = s → ∃ (w : List Bool), w.length ≤ n ∧ CernyAutomata.IsExtWord (CernyAutomata.WielandtDFA n hn) S w) ∧ (∃ (w : List Bool), w.length = n ∧ CernyAutomata.IsExtWord (CernyAutomata.WielandtDFA n hn) (CernyAutomata.prefixSubset n s) w) ∧ ∀ (w : List Bool), CernyAutomata.IsExtWord (CernyAutomata.WielandtDFA n hn) (CernyAutomata.prefixSubset n s) w → n ≤ w.length",
+      "statement_sha256": "bfb35e921f634573c257b342fb997faf5479b92e0c55c5abdfe4132f09fdf2bf"
+    },
+    {
+      "name": "CernyAutomata.wielandt_upper_bound",
+      "statement": "∀ (n : ℕ) (hn : 3 ≤ n), CernyAutomata.HasResetThresholdAtMost (CernyAutomata.WielandtDFA n hn) (n ^ 2 - 3 * n + 3)",
+      "statement_sha256": "b79233e403ec03cb8b2358cb5d4414aa036c3c61e74071989ad7be4bc8a29199"
+    }
+  ]
+}

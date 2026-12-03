@@ -1,0 +1,1349 @@
+CernyAutomata.DFA : Type u_1 → Type u_2 → Type (max u_1 u_2)
+@CernyAutomata.evalWord : {Q : Type u_1} → {α : Type u_2} → CernyAutomata.DFA Q α → Q → List α → Q
+@CernyAutomata.evalWord_nil : ∀ {Q : Type u_1} {α : Type u_2} (A : CernyAutomata.DFA Q α) (q : Q),
+  CernyAutomata.evalWord A q [] = q
+@CernyAutomata.evalWord_cons : ∀ {Q : Type u_1} {α : Type u_2} (A : CernyAutomata.DFA Q α) (q : Q) (a : α) (w : List α),
+  CernyAutomata.evalWord A q (a :: w) = CernyAutomata.evalWord A (A.δ q a) w
+@CernyAutomata.evalWord_singleton : ∀ {Q : Type u_1} {α : Type u_2} (A : CernyAutomata.DFA Q α) (q : Q) (a : α),
+  CernyAutomata.evalWord A q [a] = A.δ q a
+@CernyAutomata.evalWord_append : ∀ {Q : Type u_1} {α : Type u_2} (A : CernyAutomata.DFA Q α) (q : Q) (u v : List α),
+  CernyAutomata.evalWord A q (u ++ v) = CernyAutomata.evalWord A (CernyAutomata.evalWord A q u) v
+@CernyAutomata.imgSet : {Q : Type u_1} →
+  {α : Type u_2} → [DecidableEq Q] → CernyAutomata.DFA Q α → List α → Finset Q → Finset Q
+@CernyAutomata.mem_imgSet : ∀ {Q : Type u_1} {α : Type u_2} [inst : DecidableEq Q] {A : CernyAutomata.DFA Q α}
+  {w : List α} {S : Finset Q} {y : Q}, y ∈ CernyAutomata.imgSet A w S ↔ ∃ x ∈ S, CernyAutomata.evalWord A x w = y
+@CernyAutomata.imgSet_nil : ∀ {Q : Type u_1} {α : Type u_2} [inst : DecidableEq Q] (A : CernyAutomata.DFA Q α)
+  (S : Finset Q), CernyAutomata.imgSet A [] S = S
+@CernyAutomata.imgSet_append : ∀ {Q : Type u_1} {α : Type u_2} [inst : DecidableEq Q] (A : CernyAutomata.DFA Q α)
+  (u v : List α) (S : Finset Q),
+  CernyAutomata.imgSet A (u ++ v) S = CernyAutomata.imgSet A v (CernyAutomata.imgSet A u S)
+@CernyAutomata.imgSet_cons : ∀ {Q : Type u_1} {α : Type u_2} [inst : DecidableEq Q] (A : CernyAutomata.DFA Q α) (a : α)
+  (w : List α) (S : Finset Q),
+  CernyAutomata.imgSet A (a :: w) S = CernyAutomata.imgSet A w (CernyAutomata.imgSet A [a] S)
+@CernyAutomata.card_imgSet_le : ∀ {Q : Type u_1} {α : Type u_2} [inst : DecidableEq Q] (A : CernyAutomata.DFA Q α)
+  (w : List α) (S : Finset Q), (CernyAutomata.imgSet A w S).card ≤ S.card
+@CernyAutomata.imgSet_mono : ∀ {Q : Type u_1} {α : Type u_2} [inst : DecidableEq Q] (A : CernyAutomata.DFA Q α)
+  (w : List α) {S T : Finset Q}, S ⊆ T → CernyAutomata.imgSet A w S ⊆ CernyAutomata.imgSet A w T
+@CernyAutomata.preimgSet : {Q : Type u_1} →
+  {α : Type u_2} → [Fintype Q] → [DecidableEq Q] → CernyAutomata.DFA Q α → List α → Finset Q → Finset Q
+@CernyAutomata.mem_preimgSet : ∀ {Q : Type u_1} {α : Type u_2} [inst : Fintype Q] [inst_1 : DecidableEq Q]
+  {A : CernyAutomata.DFA Q α} {w : List α} {S : Finset Q} {q : Q},
+  q ∈ CernyAutomata.preimgSet A w S ↔ CernyAutomata.evalWord A q w ∈ S
+@CernyAutomata.preimgSet_nil : ∀ {Q : Type u_1} {α : Type u_2} [inst : Fintype Q] [inst_1 : DecidableEq Q]
+  (A : CernyAutomata.DFA Q α) (S : Finset Q), CernyAutomata.preimgSet A [] S = S
+@CernyAutomata.preimgSet_append : ∀ {Q : Type u_1} {α : Type u_2} [inst : Fintype Q] [inst_1 : DecidableEq Q]
+  (A : CernyAutomata.DFA Q α) (u v : List α) (S : Finset Q),
+  CernyAutomata.preimgSet A (u ++ v) S = CernyAutomata.preimgSet A u (CernyAutomata.preimgSet A v S)
+@CernyAutomata.preimgSet_cons : ∀ {Q : Type u_1} {α : Type u_2} [inst : Fintype Q] [inst_1 : DecidableEq Q]
+  (A : CernyAutomata.DFA Q α) (a : α) (w : List α) (S : Finset Q),
+  CernyAutomata.preimgSet A (a :: w) S = CernyAutomata.preimgSet A [a] (CernyAutomata.preimgSet A w S)
+@CernyAutomata.preimgSet_mono : ∀ {Q : Type u_1} {α : Type u_2} [inst : Fintype Q] [inst_1 : DecidableEq Q]
+  (A : CernyAutomata.DFA Q α) (w : List α) {S T : Finset Q},
+  S ⊆ T → CernyAutomata.preimgSet A w S ⊆ CernyAutomata.preimgSet A w T
+@CernyAutomata.card_preimgSet_eq_card_of_bijective : ∀ {Q : Type u_1} {α : Type u_2} [inst : Fintype Q]
+  [inst_1 : DecidableEq Q] (A : CernyAutomata.DFA Q α) (w : List α) (S : Finset Q),
+  (Function.Bijective fun q => CernyAutomata.evalWord A q w) → (CernyAutomata.preimgSet A w S).card = S.card
+@CernyAutomata.IsSyncWord : {Q : Type u_1} →
+  {α : Type u_2} → [Fintype Q] → [DecidableEq Q] → CernyAutomata.DFA Q α → List α → Prop
+@CernyAutomata.isSyncWord_iff_exists_unique_target : ∀ {Q : Type u_1} {α : Type u_2} [inst : Fintype Q]
+  [inst_1 : DecidableEq Q] [Nonempty Q] (A : CernyAutomata.DFA Q α) (w : List α),
+  CernyAutomata.IsSyncWord A w ↔ ∃ t, ∀ (q : Q), CernyAutomata.evalWord A q w = t
+@CernyAutomata.IsSynchronizing : {Q : Type u_1} →
+  {α : Type u_2} → [Fintype Q] → [DecidableEq Q] → CernyAutomata.DFA Q α → Prop
+@CernyAutomata.HasResetThresholdAtMost : {Q : Type u_1} →
+  {α : Type u_2} → [Fintype Q] → [DecidableEq Q] → CernyAutomata.DFA Q α → ℕ → Prop
+@CernyAutomata.HasExactResetThreshold : {Q : Type u_1} →
+  {α : Type u_2} → [Fintype Q] → [DecidableEq Q] → CernyAutomata.DFA Q α → ℕ → Prop
+@CernyAutomata.IsAvoidWord : {Q : Type u_1} →
+  {α : Type u_2} → [Fintype Q] → [DecidableEq Q] → CernyAutomata.DFA Q α → Q → List α → Prop
+@CernyAutomata.HasExactAvoidingThreshold : {Q : Type u_1} →
+  {α : Type u_2} → [Fintype Q] → [DecidableEq Q] → CernyAutomata.DFA Q α → Q → ℕ → Prop
+@CernyAutomata.HasExactRankThreshold : {Q : Type u_1} →
+  {α : Type u_2} → [Fintype Q] → [DecidableEq Q] → CernyAutomata.DFA Q α → ℕ → ℕ → Prop
+@CernyAutomata.IsCompWord : {Q : Type u_1} →
+  {α : Type u_2} → [DecidableEq Q] → CernyAutomata.DFA Q α → Finset Q → List α → Prop
+@CernyAutomata.isCompWord_iff_exists_pair : ∀ {Q : Type u_1} {α : Type u_2} [inst : DecidableEq Q]
+  (A : CernyAutomata.DFA Q α) (S : Finset Q) (w : List α),
+  CernyAutomata.IsCompWord A S w ↔ ∃ x ∈ S, ∃ y ∈ S, x ≠ y ∧ CernyAutomata.evalWord A x w = CernyAutomata.evalWord A y w
+@CernyAutomata.IsExtWord : {Q : Type u_1} →
+  {α : Type u_2} → [Fintype Q] → [DecidableEq Q] → CernyAutomata.DFA Q α → Finset Q → List α → Prop
+@CernyAutomata.IsSinkState : {Q : Type u_1} → {α : Type u_2} → CernyAutomata.DFA Q α → Q → Prop
+@CernyAutomata.evalWord_sink : ∀ {Q : Type u_1} {α : Type u_2} {A : CernyAutomata.DFA Q α} {z : Q},
+  CernyAutomata.IsSinkState A z → ∀ (w : List α), CernyAutomata.evalWord A z w = z
+@CernyAutomata.IsEulerian : {Q : Type u_1} →
+  {α : Type u_2} → [Fintype Q] → [Fintype α] → [DecidableEq Q] → CernyAutomata.DFA Q α → Prop
+CernyAutomata.CernyDFA : (n : ℕ) → 2 ≤ n → CernyAutomata.DFA (Fin n) Bool
+CernyAutomata.cerny_eval_b_pow : ∀ (n : ℕ) (hn : 2 ≤ n) (q : Fin n) (t : ℕ),
+  ↑(CernyAutomata.evalWord (CernyAutomata.CernyDFA n hn) q (List.replicate t true)) = (↑q + t) % n
+CernyAutomata.cerny_eval_b_pred : ∀ (n : ℕ) (hn : 2 ≤ n) (q : Fin n),
+  ↑(CernyAutomata.evalWord (CernyAutomata.CernyDFA n hn) q (List.replicate (n - 1) true)) =
+    if ↑q = 0 then n - 1 else ↑q - 1
+CernyAutomata.cernyBlock : ℕ → List Bool
+CernyAutomata.cernySyncWord : ℕ → List Bool
+CernyAutomata.cernyBlock_length : ∀ (n : ℕ), 2 ≤ n → (CernyAutomata.cernyBlock n).length = n
+CernyAutomata.cernySyncWord_length : ∀ (n : ℕ), 2 ≤ n → (CernyAutomata.cernySyncWord n).length = (n - 1) ^ 2
+CernyAutomata.cerny_block_step : ∀ (n : ℕ) (hn : 2 ≤ n) (k : ℕ),
+  1 ≤ k →
+    k ≤ n - 1 →
+      ∀ (q : Fin n),
+        1 ≤ ↑q →
+          ↑q ≤ k →
+            1 ≤ ↑(CernyAutomata.evalWord (CernyAutomata.CernyDFA n hn) q (CernyAutomata.cernyBlock n)) ∧
+              ↑(CernyAutomata.evalWord (CernyAutomata.CernyDFA n hn) q (CernyAutomata.cernyBlock n)) ≤ max 1 (k - 1)
+CernyAutomata.cerny_blocks_iter : ∀ (n : ℕ) (hn : 2 ≤ n),
+  ∀ r ≤ n - 2,
+    ∀ (q : Fin n),
+      1 ≤ ↑q →
+        ↑q ≤ n - 1 →
+          1 ≤
+              ↑(CernyAutomata.evalWord (CernyAutomata.CernyDFA n hn) q
+                  (List.replicate r (CernyAutomata.cernyBlock n)).flatten) ∧
+            ↑(CernyAutomata.evalWord (CernyAutomata.CernyDFA n hn) q
+                  (List.replicate r (CernyAutomata.cernyBlock n)).flatten) ≤
+              n - 1 - r
+CernyAutomata.cernySyncWord_isSyncWord : ∀ (n : ℕ) (hn : 2 ≤ n),
+  CernyAutomata.IsSyncWord (CernyAutomata.CernyDFA n hn) (CernyAutomata.cernySyncWord n)
+CernyAutomata.cerny_upper_bound : ∀ (n : ℕ) (hn : 2 ≤ n),
+  CernyAutomata.HasResetThresholdAtMost (CernyAutomata.CernyDFA n hn) ((n - 1) ^ 2)
+CernyAutomata.WielandtDFA : (n : ℕ) → 3 ≤ n → CernyAutomata.DFA (Fin n) Bool
+CernyAutomata.wielandt_eval_b_pow : ∀ (n : ℕ) (hn : 3 ≤ n) (q : Fin n) (t : ℕ),
+  ↑(CernyAutomata.evalWord (CernyAutomata.WielandtDFA n hn) q (List.replicate t true)) = (↑q + t) % n
+CernyAutomata.wielandtBlock : ℕ → List Bool
+CernyAutomata.wielandtSyncWord : ℕ → List Bool
+CernyAutomata.wielandtBlock_length : ∀ (n : ℕ), 3 ≤ n → (CernyAutomata.wielandtBlock n).length = n - 1
+CernyAutomata.wielandtSyncWord_length : ∀ (n : ℕ), 3 ≤ n → (CernyAutomata.wielandtSyncWord n).length = n ^ 2 - 3 * n + 3
+CernyAutomata.wielandt_block_step : ∀ (n : ℕ) (hn : 3 ≤ n) (k : ℕ),
+  2 ≤ k →
+    k ≤ n - 1 →
+      ∀ (q : Fin n),
+        1 ≤ ↑q →
+          ↑q ≤ k →
+            1 ≤ ↑(CernyAutomata.evalWord (CernyAutomata.WielandtDFA n hn) q (CernyAutomata.wielandtBlock n)) ∧
+              ↑(CernyAutomata.evalWord (CernyAutomata.WielandtDFA n hn) q (CernyAutomata.wielandtBlock n)) ≤ k - 1
+CernyAutomata.wielandt_blocks_iter : ∀ (n : ℕ) (hn : 3 ≤ n),
+  ∀ r ≤ n - 2,
+    ∀ (q : Fin n),
+      1 ≤ ↑q →
+        ↑q ≤ n - 1 →
+          1 ≤
+              ↑(CernyAutomata.evalWord (CernyAutomata.WielandtDFA n hn) q
+                  (List.replicate r (CernyAutomata.wielandtBlock n)).flatten) ∧
+            ↑(CernyAutomata.evalWord (CernyAutomata.WielandtDFA n hn) q
+                  (List.replicate r (CernyAutomata.wielandtBlock n)).flatten) ≤
+              n - 1 - r
+CernyAutomata.wielandtSyncWord_isSyncWord : ∀ (n : ℕ) (hn : 3 ≤ n),
+  CernyAutomata.IsSyncWord (CernyAutomata.WielandtDFA n hn) (CernyAutomata.wielandtSyncWord n)
+CernyAutomata.wielandt_upper_bound : ∀ (n : ℕ) (hn : 3 ≤ n),
+  CernyAutomata.HasResetThresholdAtMost (CernyAutomata.WielandtDFA n hn) (n ^ 2 - 3 * n + 3)
+@CernyAutomata.sink_reachable_from_all : ∀ {Q : Type u_1} {α : Type u_2} [inst : Fintype Q] [inst_1 : DecidableEq Q]
+  (A : CernyAutomata.DFA Q α) (z : Q),
+  CernyAutomata.IsSinkState A z → CernyAutomata.IsSynchronizing A → ∀ (p : Q), ∃ u, CernyAutomata.evalWord A p u = z
+@CernyAutomata.rystsov_sink_compress : ∀ {Q : Type u_1} {α : Type u_2} [inst : Fintype Q] [inst_1 : DecidableEq Q]
+  (A : CernyAutomata.DFA Q α) (z : Q),
+  CernyAutomata.IsSinkState A z →
+    CernyAutomata.IsSynchronizing A →
+      ∀ (S : Finset Q),
+        z ∈ S →
+          2 ≤ S.card →
+            ∃ u,
+              u.length ≤ Fintype.card Q - S.card + 1 ∧
+                z ∈ CernyAutomata.imgSet A u S ∧ (CernyAutomata.imgSet A u S).card < S.card
+@CernyAutomata.rystsov_sink_reset_threshold_le : ∀ {Q : Type u_1} {α : Type u_2} [inst : Fintype Q]
+  [inst_1 : DecidableEq Q] (A : CernyAutomata.DFA Q α) (z : Q),
+  CernyAutomata.IsSinkState A z →
+    CernyAutomata.IsSynchronizing A →
+      2 ≤ Fintype.card Q → CernyAutomata.HasResetThresholdAtMost A (Fintype.card Q * (Fintype.card Q - 1) / 2)
+CernyAutomata.RystsovSinkDFA : (n : ℕ) → 2 ≤ n → CernyAutomata.DFA (Fin n) (Fin (n - 1))
+CernyAutomata.rystsovSinkDFA_isSinkState_zero : ∀ (n : ℕ) (hn : 2 ≤ n),
+  CernyAutomata.IsSinkState (CernyAutomata.RystsovSinkDFA n hn) ⟨0, ⋯⟩
+CernyAutomata.rystsovSinkDFA_potential_step : ∀ (n : ℕ) (hn : 2 ≤ n) (a : Fin (n - 1)) (S : Finset (Fin n)),
+  ∑ x ∈ S, ↑x ≤ ∑ x ∈ CernyAutomata.imgSet (CernyAutomata.RystsovSinkDFA n hn) [a] S, ↑x + 1
+CernyAutomata.rystsovSinkDFA_potential_word : ∀ (n : ℕ) (hn : 2 ≤ n) (w : List (Fin (n - 1))) (S : Finset (Fin n)),
+  ∑ x ∈ S, ↑x ≤ ∑ x ∈ CernyAutomata.imgSet (CernyAutomata.RystsovSinkDFA n hn) w S, ↑x + w.length
+CernyAutomata.rystsovSweep : (n : ℕ) → 2 ≤ n → (k : ℕ) → k < n → List (Fin (n - 1))
+CernyAutomata.rystsovSweep_length : ∀ (n : ℕ) (hn : 2 ≤ n) (k : ℕ) (hk : k < n),
+  (CernyAutomata.rystsovSweep n hn k hk).length = k
+CernyAutomata.rystsovSweep_on_high : ∀ (n : ℕ) (hn : 2 ≤ n) (k : ℕ) (hk : k < n) (q : Fin n),
+  ↑q = 0 ∨ ↑q ≥ k →
+    ↑(CernyAutomata.evalWord (CernyAutomata.RystsovSinkDFA n hn) q (CernyAutomata.rystsovSweep n hn k hk)) = 0 ∨
+      ↑(CernyAutomata.evalWord (CernyAutomata.RystsovSinkDFA n hn) q (CernyAutomata.rystsovSweep n hn k hk)) ≥ k + 1
+CernyAutomata.rystsovSyncWordAux : (n : ℕ) → 2 ≤ n → (k : ℕ) → k < n → List (Fin (n - 1))
+CernyAutomata.rystsovSyncWordAux_length : ∀ (n : ℕ) (hn : 2 ≤ n) (k : ℕ) (hk : k < n),
+  (CernyAutomata.rystsovSyncWordAux n hn k hk).length = k * (k + 1) / 2
+CernyAutomata.rystsovSyncWordAux_effect : ∀ (n : ℕ) (hn : 2 ≤ n) (k : ℕ) (hk : k < n) (q : Fin n),
+  ↑(CernyAutomata.evalWord (CernyAutomata.RystsovSinkDFA n hn) q (CernyAutomata.rystsovSyncWordAux n hn k hk)) = 0 ∨
+    ↑(CernyAutomata.evalWord (CernyAutomata.RystsovSinkDFA n hn) q (CernyAutomata.rystsovSyncWordAux n hn k hk)) ≥ k + 1
+CernyAutomata.rystsovSinkDFA_exact_rt : ∀ (n : ℕ) (hn : 2 ≤ n),
+  CernyAutomata.HasExactResetThreshold (CernyAutomata.RystsovSinkDFA n hn) (n * (n - 1) / 2)
+'CernyAutomata.DFA' does not depend on any axioms
+'CernyAutomata.evalWord' does not depend on any axioms
+'CernyAutomata.evalWord_nil' does not depend on any axioms
+'CernyAutomata.evalWord_cons' does not depend on any axioms
+'CernyAutomata.evalWord_singleton' does not depend on any axioms
+'CernyAutomata.evalWord_append' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.imgSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.mem_imgSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.imgSet_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.imgSet_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.imgSet_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.card_imgSet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.imgSet_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.preimgSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.mem_preimgSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.preimgSet_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.preimgSet_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.preimgSet_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.preimgSet_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.card_preimgSet_eq_card_of_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.IsSyncWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.isSyncWord_iff_exists_unique_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.IsSynchronizing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.HasResetThresholdAtMost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.HasExactResetThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.IsAvoidWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.HasExactAvoidingThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.HasExactRankThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.IsCompWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.isCompWord_iff_exists_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.IsExtWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.IsSinkState' does not depend on any axioms
+'CernyAutomata.evalWord_sink' depends on axioms: [propext]
+'CernyAutomata.IsEulerian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.CernyDFA' does not depend on any axioms
+'CernyAutomata.cerny_eval_b_pow' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.cerny_eval_b_pred' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.cernyBlock' does not depend on any axioms
+'CernyAutomata.cernySyncWord' does not depend on any axioms
+'CernyAutomata.cernyBlock_length' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.cernySyncWord_length' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.cerny_block_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.cerny_blocks_iter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.cernySyncWord_isSyncWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.cerny_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.WielandtDFA' does not depend on any axioms
+'CernyAutomata.wielandt_eval_b_pow' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.wielandtBlock' does not depend on any axioms
+'CernyAutomata.wielandtSyncWord' does not depend on any axioms
+'CernyAutomata.wielandtBlock_length' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.wielandtSyncWord_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.wielandt_block_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.wielandt_blocks_iter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.wielandtSyncWord_isSyncWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.wielandt_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.sink_reachable_from_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.rystsov_sink_compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.rystsov_sink_reset_threshold_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.RystsovSinkDFA' depends on axioms: [propext]
+'CernyAutomata.rystsovSinkDFA_isSinkState_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.rystsovSinkDFA_potential_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.rystsovSinkDFA_potential_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.rystsovSweep' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.rystsovSweep_length' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.rystsovSweep_on_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.rystsovSyncWordAux' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.rystsovSyncWordAux_length' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.rystsovSyncWordAux_effect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.rystsovSinkDFA_exact_rt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CernyAutomata.shitovConst : ℚ
+CernyAutomata.shitovG : ℚ
+CernyAutomata.shitovX0 : ℚ
+CernyAutomata.shitovH : ℚ
+CernyAutomata.shitovConst_eq_display_B : 7 / 48 + 2 * 15625 / 1597536 = CernyAutomata.shitovConst
+CernyAutomata.shitovConst_eq_unreduced : 132112 / 798768 = CernyAutomata.shitovConst
+CernyAutomata.shitovH_eq : CernyAutomata.shitovH = 125 / 16641
+CernyAutomata.charter_typo_ne_shitovConst : 132121 / 798768 ≠ CernyAutomata.shitovConst
+CernyAutomata.shitov_gcd_unreduced : Nat.gcd 132112 798768 = 16 ∧ Nat.gcd 132121 798768 = 1
+CernyAutomata.cubicEnvelope : ℚ → ℚ → ℚ
+CernyAutomata.cubicEnvelope_sos_identity : ∀ (x : ℚ),
+  CernyAutomata.cubicEnvelope x CernyAutomata.shitovG - CernyAutomata.shitovConst =
+    -(1 / 6) * (x - CernyAutomata.shitovX0) ^ 2 * (x + 50 / 129)
+@CernyAutomata.cubicEnvelope_le_shitovConst : ∀ {x : ℚ},
+  0 ≤ x → CernyAutomata.cubicEnvelope x CernyAutomata.shitovG ≤ CernyAutomata.shitovConst
+@CernyAutomata.cubicEnvelope_eq_shitovConst_iff : ∀ {x : ℚ},
+  0 ≤ x → (CernyAutomata.cubicEnvelope x CernyAutomata.shitovG = CernyAutomata.shitovConst ↔ x = CernyAutomata.shitovX0)
+CernyAutomata.primalLam : ℚ → ℚ
+CernyAutomata.lemma3Upper : ℚ → ℚ → ℚ
+CernyAutomata.lemma3Lower : ℚ → ℚ → ℚ
+CernyAutomata.lemma3Bound : ℚ → ℚ → ℚ
+CernyAutomata.lemma3_upper_sos_identity : ∀ (y z : ℚ),
+  have u := (2 * y - CernyAutomata.shitovX0) / 4;
+  CernyAutomata.lemma3Upper y z - y ^ 2 / 2 = 2 * (z - u) ^ 2 + 2 * (CernyAutomata.shitovX0 - u) * y
+@CernyAutomata.lemma3_upper_ge_half_sq : ∀ {y z : ℚ},
+  CernyAutomata.shitovX0 ≤ y →
+    y ≤ CernyAutomata.shitovG →
+      y ^ 2 / 2 ≤ CernyAutomata.lemma3Upper y z ∧
+        (z < CernyAutomata.shitovX0 → y ^ 2 / 2 < CernyAutomata.lemma3Upper y z)
+@CernyAutomata.lemma3_lower_gt_half_sq : ∀ {y z : ℚ},
+  CernyAutomata.shitovX0 ≤ y →
+    y ≤ CernyAutomata.shitovG → z ≤ CernyAutomata.shitovX0 / 4 → y ^ 2 / 2 < CernyAutomata.lemma3Lower y z
+@CernyAutomata.lemma3_barrier_all_z : ∀ {y z : ℚ},
+  CernyAutomata.shitovX0 ≤ y →
+    y ≤ CernyAutomata.shitovG →
+      y ^ 2 / 2 ≤ CernyAutomata.lemma3Bound y z ∧
+        (z < CernyAutomata.shitovX0 → y ^ 2 / 2 < CernyAutomata.lemma3Bound y z)
+CernyAutomata.primalS : ℕ → ℕ → ℚ
+CernyAutomata.primalPrefixTS : ℕ → ℕ → ℚ
+CernyAutomata.primalPhi : ℕ → ℚ
+CernyAutomata.primalCubicRatio : ℕ → ℚ
+CernyAutomata.primalS_nonneg : ∀ (k r : ℕ), 0 ≤ CernyAutomata.primalS k r
+CernyAutomata.primalS_sum_le_rho : ∀ (k : ℕ),
+  1 ≤ k → ∑ r ∈ Finset.Ico (50 * k) (125 * k), CernyAutomata.primalS k r ≤ 50 * ↑k
+CernyAutomata.primalPrefixTS_lt_gamma : ∀ (k : ℕ),
+  1 ≤ k → ∀ (r : ℕ), 50 * k ≤ r → r < 125 * k → CernyAutomata.primalPrefixTS k r = ↑r ^ 2 / 4 + 50 * ↑k / 4
+CernyAutomata.primalPrefixTS_ge_gamma : ∀ (k : ℕ),
+  1 ≤ k → ∀ (r : ℕ), 125 * k ≤ r → CernyAutomata.primalPrefixTS k r = (125 * ↑k - 1) ^ 2 / 4 + 50 * ↑k / 4
+CernyAutomata.sum_range_sq_rat : ∀ (N : ℕ), ∑ r ∈ Finset.range N, ↑r ^ 2 = ↑N * (↑N - 1) * (2 * ↑N - 1) / 6
+CernyAutomata.primalPhi_closed_form : ∀ (k : ℕ),
+  1 ≤ k →
+    CernyAutomata.primalPhi k =
+      (125 * ↑k * (125 * ↑k - 1) * (250 * ↑k - 1) - 50 * ↑k * (50 * ↑k - 1) * (100 * ↑k - 1)) / 24 +
+        (4 * ↑k + 1) * ((125 * ↑k - 1) ^ 2 + 50 * ↑k) / 4
+CernyAutomata.primalCubicRatio_closed_form : ∀ (k : ℕ),
+  1 ≤ k →
+    CernyAutomata.primalCubicRatio k =
+      CernyAutomata.shitovConst + (49575 * ↑k ^ 2 - 1101 * ↑k + 6) / (12 * (258 * ↑k) ^ 3)
+CernyAutomata.primalCubicRatio_k20 : CernyAutomata.primalCubicRatio 20 = 45449829331 / 274776192000 ∧
+  8256 / 49923 < CernyAutomata.primalCubicRatio 20 ∧ CernyAutomata.shitovConst < CernyAutomata.primalCubicRatio 20
+CernyAutomata.primalCubicRatio_approaches_shitovConst : (∀ (k : ℕ),
+    1 ≤ k → CernyAutomata.shitovConst < CernyAutomata.primalCubicRatio k) ∧
+  ∀ (ε : ℚ), 0 < ε → ∃ k, 1 ≤ k ∧ CernyAutomata.primalCubicRatio k < CernyAutomata.shitovConst + ε
+'CernyAutomata.shitovConst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.shitovG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.shitovX0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.shitovH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.shitovConst_eq_display_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.shitovConst_eq_unreduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.shitovH_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.charter_typo_ne_shitovConst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.shitov_gcd_unreduced' does not depend on any axioms
+'CernyAutomata.cubicEnvelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.cubicEnvelope_sos_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.cubicEnvelope_le_shitovConst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.cubicEnvelope_eq_shitovConst_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.primalLam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.lemma3Upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.lemma3Lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.lemma3Bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.lemma3_upper_sos_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.lemma3_upper_ge_half_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.lemma3_lower_gt_half_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.lemma3_barrier_all_z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.primalS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.primalPrefixTS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.primalPhi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.primalCubicRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.primalS_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.primalS_sum_le_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.primalPrefixTS_lt_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.primalPrefixTS_ge_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.sum_range_sq_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.primalPhi_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.primalCubicRatio_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.primalCubicRatio_k20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.primalCubicRatio_approaches_shitovConst' depends on axioms: [propext, Classical.choice, Quot.sound]
+CernyAutomata.pinFrankl : ℕ → ℕ
+CernyAutomata.as24ClosedRat : ℕ → ℚ
+CernyAutomata.as24ClosedPoly : ℕ → ℕ
+CernyAutomata.threeRegimeClosedPoly : ℕ → ℕ
+CernyAutomata.szykulaPoly : ℕ → ℕ
+CernyAutomata.oneSixthPoly : ℕ → ℕ
+CernyAutomata.as24ClosedRat_eq_div : ∀ (n : ℕ),
+  CernyAutomata.as24ClosedRat n = ↑(41285 * n ^ 3 + 49923 * n ^ 2) / 249615
+CernyAutomata.floor_as24ClosedRat : ∀ (n : ℕ), ⌊CernyAutomata.as24ClosedRat n⌋ = ↑(CernyAutomata.as24ClosedPoly n)
+@CernyAutomata.nat_le_as24ClosedPoly_of_rat_le : ∀ {n k : ℕ},
+  ↑k ≤ CernyAutomata.as24ClosedRat n → k ≤ CernyAutomata.as24ClosedPoly n
+CernyAutomata.six_dvd_cube_sub : ∀ (n : ℕ), 6 ∣ n ^ 3 - n
+CernyAutomata.as24_crossover_158_159 : CernyAutomata.as24ClosedPoly 158 = 657361 ∧
+  CernyAutomata.pinFrankl 158 = 657358 ∧
+    CernyAutomata.as24ClosedPoly 159 = 669889 ∧ CernyAutomata.pinFrankl 159 = 669919
+CernyAutomata.as24_small_ge_pinFrankl : ∀ (n : ℕ),
+  1 ≤ n → n ≤ 158 → CernyAutomata.pinFrankl n ≤ CernyAutomata.as24ClosedPoly n
+CernyAutomata.as24_lt_pinFrankl_ge_159 : ∀ (n : ℕ), 159 ≤ n → CernyAutomata.as24ClosedPoly n < CernyAutomata.pinFrankl n
+CernyAutomata.three_regime_crossover_1101 : CernyAutomata.pinFrankl 1100 ≤ CernyAutomata.threeRegimeClosedPoly 1100 ∧
+  ∀ (n : ℕ), 1101 ≤ n → CernyAutomata.threeRegimeClosedPoly n < CernyAutomata.pinFrankl n
+CernyAutomata.szykula_crossover_724 : CernyAutomata.pinFrankl 723 ≤ CernyAutomata.szykulaPoly 723 ∧
+  ∀ (n : ℕ), 724 ≤ n → CernyAutomata.szykulaPoly n < CernyAutomata.pinFrankl n
+CernyAutomata.harmonicSum : ℕ → ℕ → ℚ
+CernyAutomata.telWeight : ℕ → ℕ → ℕ → ℕ → ℚ
+CernyAutomata.telSuffixSum : ℕ → ℕ → ℕ → ℕ → ℕ → ℚ
+CernyAutomata.sum_Ico_inv_mul_succ : ∀ (a b : ℕ),
+  1 ≤ a → a ≤ b → ∑ r ∈ Finset.Ico a b, 1 / (↑r * (↑r + 1)) = 1 / ↑a - 1 / ↑b
+CernyAutomata.telWeight_mem_Icc : ∀ (n β γ r : ℕ),
+  1 ≤ β →
+    γ * ((n - 1) / 2 - γ + 1) ≤ β * (β + 1) → 0 ≤ CernyAutomata.telWeight n β γ r ∧ CernyAutomata.telWeight n β γ r ≤ 1
+CernyAutomata.telSuffixSum_exact : ∀ (n ρ β γ t : ℕ),
+  ρ ≤ β →
+    1 ≤ β →
+      β ≤ γ →
+        γ ≤ (n - 1) / 2 →
+          1 ≤ t →
+            t ≤ (n - 1) / 2 →
+              have m := (n - 1) / 2;
+              have K := ↑(γ * (m - γ + 1));
+              (γ ≤ t → CernyAutomata.telSuffixSum n ρ β γ t = ↑(m - t + 1)) ∧
+                (β ≤ t → t ≤ γ → CernyAutomata.telSuffixSum n ρ β γ t = K / ↑t) ∧
+                  (t < β → CernyAutomata.telSuffixSum n ρ β γ t = K / ↑β)
+CernyAutomata.two_t_one_add_M_le : ∀ (n ρ β γ t : ℕ),
+  ρ ≤ β →
+    1 ≤ β →
+      β ≤ γ →
+        γ ≤ (n - 1) / 2 →
+          (n - 1) / 2 + 2 ≤ 2 * γ →
+            1 ≤ t →
+              t ≤ (n - 1) / 2 →
+                have m := (n - 1) / 2;
+                have K := ↑(γ * (m - γ + 1));
+                2 * ↑t * (1 + CernyAutomata.telSuffixSum n ρ β γ t) ≤ 2 * K + 2 * ↑γ
+CernyAutomata.dualUpperBound : ℕ → ℕ → ℕ → ℕ → ℚ
+CernyAutomata.dualUpperBoundEarly4 : ℕ → ℕ → ℕ → ℕ → ℚ
+CernyAutomata.SinkFreeCorankProfile : ℕ → Type
+@CernyAutomata.SinkFreeCorankProfile.totalReset : {n : ℕ} → CernyAutomata.SinkFreeCorankProfile n → ℕ
+CernyAutomata.sum_range_triangular_rat : ∀ (N : ℕ),
+  ∑ j ∈ Finset.range N, (↑j + 1) * (↑j + 2) / 2 = ↑N * (↑N + 1) * (↑N + 2) / 6
+CernyAutomata.sum_Icc_falling_tri_rat : ∀ (a b : ℕ),
+  a ≤ b + 1 → ∑ r ∈ Finset.Ico a (b + 1), ↑r * (↑r - 1) / 2 = (↑b * (↑b ^ 2 - 1) - ↑a * (↑a - 1) * (↑a - 2)) / 6
+CernyAutomata.sum_Ico_frankl_tail : ∀ (n ρ : ℕ),
+  ρ ≤ n - 1 →
+    1 ≤ n → ∑ j ∈ Finset.Ico ρ (n - 1), (↑j + 1) * (↑j + 2) / 2 = (↑n ^ 3 - ↑n) / 6 - ↑ρ * (↑ρ + 1) * (↑ρ + 2) / 6
+@CernyAutomata.corankProfile_telescoping_core : ∀ {n : ℕ} (P : CernyAutomata.SinkFreeCorankProfile n),
+  4 ≤ n →
+    ∀ (ρ β γ : ℕ),
+      1 ≤ ρ →
+        ρ ≤ β →
+          β ≤ γ →
+            γ ≤ (n - 1) / 2 →
+              γ * ((n - 1) / 2 - γ + 1) ≤ β * (β + 1) →
+                2 * ((n - 1) / 2) < P.δ ρ →
+                  (∀ (j : ℕ), 1 ≤ j → j < ρ → P.δ j ≤ 2 * ((n - 1) / 2)) →
+                    have m := (n - 1) / 2;
+                    have K := ↑(γ * (m - γ + 1));
+                    ↑P.totalReset ≤
+                      (1 +
+                                ∑ j ∈ Finset.Ico 1 ρ,
+                                  if P.δ j = 0 then 0
+                                  else
+                                    ↑(P.δ j) +
+                                      2 * ↑((P.δ j + 1) / 2) * CernyAutomata.telSuffixSum n ρ β γ ((P.δ j + 1) / 2)) +
+                              (↑n ^ 3 - ↑n) / 6 -
+                            ↑ρ * (↑ρ + 1) * (↑ρ + 2) / 6 -
+                          (K / 2 * (↑γ - ↑β) - K * CernyAutomata.harmonicSum β γ) -
+                        (↑m * (↑m ^ 2 - 1) - ↑γ * (↑γ - 1) * (↑γ - 2)) / 6
+@CernyAutomata.corankProfile_le_dualUpperBound : ∀ {n : ℕ} (P : CernyAutomata.SinkFreeCorankProfile n),
+  4 ≤ n →
+    ∀ (ρ β γ : ℕ),
+      1 ≤ ρ →
+        ρ ≤ β →
+          β ≤ γ →
+            γ ≤ (n - 1) / 2 →
+              (n - 1) / 2 + 2 ≤ 2 * γ →
+                γ * ((n - 1) / 2 - γ + 1) ≤ β * (β + 1) →
+                  2 * ((n - 1) / 2) < P.δ ρ →
+                    (∀ (j : ℕ), 1 ≤ j → j < ρ → P.δ j ≤ 2 * ((n - 1) / 2)) →
+                      ↑P.totalReset ≤ CernyAutomata.dualUpperBound n ρ β γ
+@CernyAutomata.corankProfile_le_dualUpperBound_early4 : ∀ {n : ℕ} (P : CernyAutomata.SinkFreeCorankProfile n),
+  10 ≤ n →
+    ∀ (ρ β γ : ℕ),
+      5 ≤ ρ →
+        ρ ≤ β →
+          9 ≤ β →
+            β ≤ γ →
+              γ ≤ (n - 1) / 2 →
+                (n - 1) / 2 + 2 ≤ 2 * γ →
+                  γ * ((n - 1) / 2 - γ + 1) ≤ β * (β + 1) →
+                    2 * ((n - 1) / 2) < P.δ ρ →
+                      (∀ (j : ℕ), 1 ≤ j → j < ρ → P.δ j ≤ 2 * ((n - 1) / 2)) →
+                        ↑P.totalReset ≤ CernyAutomata.dualUpperBoundEarly4 n ρ β γ
+CernyAutomata.nine_eighths_pow_13_gt : 375 / 86 < (9 / 8) ^ 13
+CernyAutomata.harmonicSum_geometric_bound : ∀ (β γ N : ℕ),
+  β ≤ γ → ↑γ + 1 ≤ (9 / 8) ^ N * (↑β + 1) → CernyAutomata.harmonicSum β γ ≤ ↑N / 8 + 9 / (↑β + 1)
+CernyAutomata.harmonicSum_13block_bound : ∀ (n β : ℕ),
+  159 ≤ n →
+    (n + 8) / 9 + 1 ≤ β → β ≤ 125 * n / 258 → CernyAutomata.harmonicSum β (125 * n / 258) ≤ 13 / 8 + 9 / (↑β + 1)
+CernyAutomata.harmonicSum_le_323_184 : ∀ (n β : ℕ),
+  601 ≤ n → (n + 8) / 9 + 1 ≤ β → β ≤ 125 * n / 258 → CernyAutomata.harmonicSum β (125 * n / 258) ≤ 323 / 184
+@CernyAutomata.no_large_gap_bound : ∀ {n : ℕ} (P : CernyAutomata.SinkFreeCorankProfile n),
+  159 ≤ n →
+    (∀ (j : ℕ), 1 ≤ j → j ≤ (n - 1) / 2 → P.δ j ≤ 2 * ((n - 1) / 2)) →
+      ↑P.totalReset < CernyAutomata.shitovConst * ↑n ^ 3
+@CernyAutomata.regimeA_bound : ∀ {n : ℕ} (P : CernyAutomata.SinkFreeCorankProfile n),
+  159 ≤ n →
+    ∀ (ρ : ℕ),
+      125 * n / 258 < ρ →
+        ρ ≤ (n - 1) / 2 →
+          (∀ (j : ℕ), 1 ≤ j → j < ρ → P.δ j ≤ 2 * ((n - 1) / 2)) →
+            ↑P.totalReset < 15220387 / 103041072 * ↑n ^ 3 + 1 / 2 * ↑n ^ 2 ∧
+              15220387 / 103041072 * ↑n ^ 3 + 1 / 2 * ↑n ^ 2 < CernyAutomata.shitovConst * ↑n ^ 3
+CernyAutomata.regimeB_analytic_bound : ∀ (n ρ : ℕ),
+  601 ≤ n →
+    1 ≤ ρ →
+      ρ < (n + 8) / 9 + 1 →
+        have β₀ := (n + 8) / 9 + 1;
+        have γ := 125 * n / 258;
+        CernyAutomata.dualUpperBound n ρ β₀ γ ≤
+            2125931 / 12880134 * ↑n ^ 3 + 9072139 / 55114992 * ↑n ^ 2 + 1797901 / 854496 * ↑n + 1 / 6 ∧
+          2125931 / 12880134 * ↑n ^ 3 + 9072139 / 55114992 * ↑n ^ 2 + 1797901 / 854496 * ↑n + 1 / 6 <
+              CernyAutomata.as24ClosedRat n ∧
+            CernyAutomata.shitovConst - 2125931 / 12880134 = 4375 / 12880134 ∧ 1 / 3000 < 4375 / 12880134
+CernyAutomata.regimeC_analytic_bound : ∀ (n ρ : ℕ),
+  843 ≤ n →
+    (n + 8) / 9 + 1 ≤ ρ →
+      ρ ≤ 125 * n / 258 →
+        have γ := 125 * n / 258;
+        CernyAutomata.dualUpperBound n ρ ρ γ ≤
+            CernyAutomata.shitovConst * ↑n ^ 3 + 535243 / 3061944 * ↑n ^ 2 + 14004274475 / 659670912 * ↑n + 6 ∧
+          CernyAutomata.shitovConst * ↑n ^ 3 + 535243 / 3061944 * ↑n ^ 2 + 14004274475 / 659670912 * ↑n + 6 <
+            CernyAutomata.as24ClosedRat n
+CernyAutomata.binSearchTri : ℕ → ℕ → ℕ → ℕ → ℕ
+CernyAutomata.unimodalR0 : ℕ → ℕ
+CernyAutomata.unimodalRhoStar : ℕ → ℕ
+CernyAutomata.checkBridgePair : ℕ → ℕ → ℕ → Bool
+CernyAutomata.checkBridgeN : ℕ → Bool
+CernyAutomata.allGrid : ℕ → ℕ → (ℕ → Bool) → Bool
+CernyAutomata.bridge_all_684_pass : (CernyAutomata.allGrid 22 32 fun k =>
+    if k < 684 then CernyAutomata.checkBridgeN (159 + k) else true) =
+  true
+CernyAutomata.finite_bridge_159_to_842 : ∀ (n ρ : ℕ),
+  159 ≤ n →
+    n ≤ 842 →
+      5 ≤ ρ →
+        ρ ≤ 125 * n / 258 →
+          have β₀ := (n + 8) / 9 + 1;
+          have γ := 125 * n / 258;
+          γ * ((n - 1) / 2 - γ + 1) ≤ β₀ * (β₀ + 1) ∧
+            CernyAutomata.dualUpperBoundEarly4 n ρ (max ρ β₀) γ ≤ CernyAutomata.as24ClosedRat n
+@CernyAutomata.as24_theorem_1_2_sinkfree_ge_159 : ∀ {n : ℕ} (P : CernyAutomata.SinkFreeCorankProfile n),
+  159 ≤ n → P.totalReset ≤ CernyAutomata.as24ClosedPoly n
+CernyAutomata.rystsov_le_as24ClosedPoly : ∀ (n : ℕ), 2 ≤ n → n * (n - 1) / 2 ≤ CernyAutomata.as24ClosedPoly n
+CernyAutomata.as24_theorem_1_2_all_n : (∀ (n : ℕ),
+    1 ≤ n → n ≤ 158 → CernyAutomata.pinFrankl n ≤ CernyAutomata.as24ClosedPoly n) ∧
+  (∀ (n : ℕ), 2 ≤ n → n * (n - 1) / 2 ≤ CernyAutomata.as24ClosedPoly n) ∧
+    (∀ (n : ℕ) (P : CernyAutomata.SinkFreeCorankProfile n), 159 ≤ n → P.totalReset ≤ CernyAutomata.as24ClosedPoly n) ∧
+      ∀ (n : ℕ), 159 ≤ n → CernyAutomata.as24ClosedPoly n < CernyAutomata.pinFrankl n
+CernyAutomata.sumRangeChunked : (ℕ → ℕ) → ℕ → ℕ
+CernyAutomata.harmonicScaledLo : ℕ → ℕ → ℕ
+CernyAutomata.harmonicScaledHi : ℕ → ℕ → ℕ
+CernyAutomata.harmonicSum_sandwich : ∀ (β γ : ℕ),
+  β ≤ γ →
+    ↑(CernyAutomata.harmonicScaledLo β γ) / 1000000000 ≤ CernyAutomata.harmonicSum β γ ∧
+      CernyAutomata.harmonicSum β γ ≤ ↑(CernyAutomata.harmonicScaledHi β γ) / 1000000000
+CernyAutomata.harmonic_200_484_bounds : CernyAutomata.harmonicScaledLo 200 484 = 882302187 ∧
+  CernyAutomata.harmonicScaledHi 200 484 = 882302467
+CernyAutomata.as24_refute_one_sixth_at_1000 : 125 * 1000 / 258 = 484 ∧
+  ⌊CernyAutomata.dualUpperBound 1000 200 200 484⌋ = 165566213 ∧
+    CernyAutomata.oneSixthPoly 1000 = 165561374 ∧
+      ↑(CernyAutomata.oneSixthPoly 1000) < ⌊CernyAutomata.dualUpperBound 1000 200 200 484⌋
+'CernyAutomata.pinFrankl' depends on axioms: [propext]
+'CernyAutomata.as24ClosedRat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.as24ClosedPoly' depends on axioms: [propext]
+'CernyAutomata.threeRegimeClosedPoly' depends on axioms: [propext]
+'CernyAutomata.szykulaPoly' depends on axioms: [propext]
+'CernyAutomata.oneSixthPoly' depends on axioms: [propext]
+'CernyAutomata.as24ClosedRat_eq_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.floor_as24ClosedRat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.nat_le_as24ClosedPoly_of_rat_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.six_dvd_cube_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.as24_crossover_158_159' depends on axioms: [propext]
+'CernyAutomata.as24_small_ge_pinFrankl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.as24_lt_pinFrankl_ge_159' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.three_regime_crossover_1101' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.szykula_crossover_724' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.harmonicSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.telWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.telSuffixSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.sum_Ico_inv_mul_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.telWeight_mem_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.telSuffixSum_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.two_t_one_add_M_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.dualUpperBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.dualUpperBoundEarly4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.SinkFreeCorankProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.SinkFreeCorankProfile.totalReset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.sum_range_triangular_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.sum_Icc_falling_tri_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.sum_Ico_frankl_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.corankProfile_telescoping_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.corankProfile_le_dualUpperBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.corankProfile_le_dualUpperBound_early4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.nine_eighths_pow_13_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.harmonicSum_geometric_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.harmonicSum_13block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.harmonicSum_le_323_184' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.no_large_gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.regimeA_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.regimeB_analytic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.regimeC_analytic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.binSearchTri' does not depend on any axioms
+'CernyAutomata.unimodalR0' does not depend on any axioms
+'CernyAutomata.unimodalRhoStar' does not depend on any axioms
+'CernyAutomata.checkBridgePair' does not depend on any axioms
+'CernyAutomata.checkBridgeN' does not depend on any axioms
+'CernyAutomata.allGrid' does not depend on any axioms
+'CernyAutomata.bridge_all_684_pass' does not depend on any axioms
+'CernyAutomata.finite_bridge_159_to_842' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.as24_theorem_1_2_sinkfree_ge_159' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.rystsov_le_as24ClosedPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.as24_theorem_1_2_all_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.sumRangeChunked' does not depend on any axioms
+'CernyAutomata.harmonicScaledLo' does not depend on any axioms
+'CernyAutomata.harmonicScaledHi' does not depend on any axioms
+'CernyAutomata.harmonicSum_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.harmonic_200_484_bounds' does not depend on any axioms
+'CernyAutomata.as24_refute_one_sixth_at_1000' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CernyAutomata.charVec : {n : ℕ} → Finset (Fin n) → Fin n → ℚ
+CernyAutomata.onesVec : (n : ℕ) → Fin n → ℚ
+@CernyAutomata.IsZeroOne : {n : ℕ} → (Fin n → ℚ) → Prop
+@CernyAutomata.charVec_isZeroOne : ∀ {n : ℕ} (S : Finset (Fin n)), CernyAutomata.IsZeroOne (CernyAutomata.charVec S)
+CernyAutomata.onesVec_isZeroOne : ∀ (n : ℕ), CernyAutomata.IsZeroOne (CernyAutomata.onesVec n)
+CernyAutomata.charVec_injective : ∀ (n : ℕ), Function.Injective CernyAutomata.charVec
+@CernyAutomata.charVec_ne_zero_of_nonempty : ∀ {n : ℕ} {S : Finset (Fin n)}, S.Nonempty → CernyAutomata.charVec S ≠ 0
+@CernyAutomata.charVec_ne_onesVec_of_ne_univ : ∀ {n : ℕ} {S : Finset (Fin n)},
+  S ≠ Finset.univ → CernyAutomata.charVec S ≠ CernyAutomata.onesVec n
+@CernyAutomata.onesVec_ne_zero : ∀ {n : ℕ}, 1 ≤ n → CernyAutomata.onesVec n ≠ 0
+@CernyAutomata.charVec_compl : ∀ {n : ℕ} (S : Finset (Fin n)),
+  CernyAutomata.charVec Sᶜ = CernyAutomata.onesVec n - CernyAutomata.charVec S
+CernyAutomata.sumFunctional : (n : ℕ) → (Fin n → ℚ) →ₗ[ℚ] ℚ
+CernyAutomata.zeroSumSubspace : (n : ℕ) → Submodule ℚ (Fin n → ℚ)
+@CernyAutomata.zeroAtSubspace : {n : ℕ} → Fin n → Submodule ℚ (Fin n → ℚ)
+@CernyAutomata.coordEval : {n : ℕ} → (V : Submodule ℚ (Fin n → ℚ)) → Fin n → Module.Dual ℚ ↥V
+@CernyAutomata.restrictCoords : {n : ℕ} → (V : Submodule ℚ (Fin n → ℚ)) → (I : Finset (Fin n)) → ↥V →ₗ[ℚ] ↥I → ℚ
+@CernyAutomata.finrank_inf_ker_add_one : ∀ {n : ℕ} (V : Submodule ℚ (Fin n → ℚ)) (Φ : (Fin n → ℚ) →ₗ[ℚ] ℚ),
+  (∃ v ∈ V, Φ v ≠ 0) → Module.finrank ℚ ↥(V ⊓ Φ.ker) + 1 = Module.finrank ℚ ↥V
+@CernyAutomata.exists_pivot_coords : ∀ {n : ℕ} (V : Submodule ℚ (Fin n → ℚ)) (P : Finset (Fin n)),
+  (LinearIndependent ℚ fun i => CernyAutomata.coordEval V ↑i) →
+    ∃ I, P ⊆ I ∧ I.card = Module.finrank ℚ ↥V ∧ Function.Injective ⇑(CernyAutomata.restrictCoords V I)
+@CernyAutomata.zeroOneToBool : {n : ℕ} → (I : Finset (Fin n)) → (Fin n → ℚ) → ↥I → Bool
+@CernyAutomata.zeroOneToBool_inj_on : ∀ {n : ℕ} (V : Submodule ℚ (Fin n → ℚ)) (I : Finset (Fin n)),
+  Function.Injective ⇑(CernyAutomata.restrictCoords V I) →
+    ∀ {u v : Fin n → ℚ},
+      u ∈ V →
+        v ∈ V →
+          CernyAutomata.IsZeroOne u →
+            CernyAutomata.IsZeroOne v → CernyAutomata.zeroOneToBool I u = CernyAutomata.zeroOneToBool I v → u = v
+@CernyAutomata.card_zeroOne_in_submodule_le : ∀ {n : ℕ} (V : Submodule ℚ (Fin n → ℚ)) (X : Finset (Fin n → ℚ)),
+  (∀ v ∈ X, v ∈ V) → (∀ v ∈ X, CernyAutomata.IsZeroOne v) → X.card ≤ 2 ^ Module.finrank ℚ ↥V
+@CernyAutomata.card_nonzero_zeroOne_in_submodule_le : ∀ {n : ℕ} (V : Submodule ℚ (Fin n → ℚ)) (X : Finset (Fin n → ℚ)),
+  (∀ v ∈ X, v ∈ V) → (∀ v ∈ X, CernyAutomata.IsZeroOne v) → (∀ v ∈ X, v ≠ 0) → X.card ≤ 2 ^ Module.finrank ℚ ↥V - 1
+@CernyAutomata.cor2A_dim_norm0_ge : ∀ {n : ℕ},
+  1 ≤ n →
+    ∀ (ℱ : Finset (Finset (Fin n))),
+      (∀ S ∈ ℱ, S.Nonempty ∧ S ≠ Finset.univ) →
+        Nat.log 2 (ℱ.card + 1) ≤
+          Module.finrank ℚ
+            ↥(Submodule.span ℚ ↑(insert (CernyAutomata.onesVec n) (Finset.image CernyAutomata.charVec ℱ)) ⊓
+                CernyAutomata.zeroSumSubspace n)
+@CernyAutomata.cor2B_dim_zeroAt_ge : ∀ {n : ℕ} (q : Fin n) (ℱ : Finset (Finset (Fin n))),
+  ℱ.Nonempty →
+    (∀ S ∈ ℱ, q ∈ S) →
+      Nat.clog 2 ℱ.card ≤
+        Module.finrank ℚ ↥(Submodule.span ℚ ↑(Finset.image CernyAutomata.charVec ℱ) ⊓ CernyAutomata.zeroAtSubspace q)
+CernyAutomata.pow2_distinct_sizes_sum : ∀ (m : ℕ),
+  2 ≤ m →
+    ∑ s ∈ Finset.Ico 2 (2 ^ m), s = (2 ^ (m - 1) - 1) * 2 ^ m + (2 ^ (m - 1) - 1) ∧
+      (2 ^ (m - 1) - 1) * 2 ^ m < ∑ s ∈ Finset.Ico 2 (2 ^ m), s
+CernyAutomata.pow2_complement_sum_parity_sharpening : ∀ (m : ℕ),
+  2 ≤ m →
+    ∀ (ℱ : Finset (Finset (Fin (2 ^ m)))),
+      ℱ.card = 2 ^ m - 2 →
+        (∀ S ∈ ℱ, 2 ≤ S.card ∧ S.card < 2 ^ m) →
+          Set.InjOn Finset.card ↑ℱ →
+            m ≤
+              Module.finrank ℚ
+                ↥(Submodule.span ℚ ↑(insert (CernyAutomata.onesVec (2 ^ m)) (Finset.image CernyAutomata.charVec ℱ)) ⊓
+                    CernyAutomata.zeroSumSubspace (2 ^ m))
+CernyAutomata.c5CollisionS1 : Finset (Fin 5)
+CernyAutomata.c5CollisionS2 : Finset (Fin 5)
+CernyAutomata.c5_forward_induction_collision : CernyAutomata.imgSet (CernyAutomata.CernyDFA 5 ⋯) [false]
+      CernyAutomata.c5CollisionS1 =
+    CernyAutomata.c5CollisionS2 ∧
+  ∀ (c : Bool),
+    ∀ S ∈ {CernyAutomata.c5CollisionS1, CernyAutomata.c5CollisionS2},
+      ⟨3, ⋯⟩ ∉ CernyAutomata.imgSet (CernyAutomata.CernyDFA 5 ⋯) [c] S ∨
+          (CernyAutomata.imgSet (CernyAutomata.CernyDFA 5 ⋯) [c] S).card < S.card →
+        CernyAutomata.imgSet (CernyAutomata.CernyDFA 5 ⋯) [c] S ∈
+          {CernyAutomata.c5CollisionS1, CernyAutomata.c5CollisionS2}
+CernyAutomata.sum_Ico_log2_add : ∀ (m : ℕ),
+  2 ≤ m → ∑ k ∈ Finset.Ico 1 m, Nat.log 2 k + 2 ^ (Nat.log 2 (m - 1) + 1) = m * Nat.log 2 (m - 1) + 2
+CernyAutomata.eulerianBound : ℕ → ℕ
+CernyAutomata.isPow2Ge4 : ℕ → Prop
+CernyAutomata.isPow2Ge4_iff : ∀ (n : ℕ), CernyAutomata.isPow2Ge4 n ↔ ∃ m, 2 ≤ m ∧ n = 2 ^ m
+CernyAutomata.eulerianBoundPow2 : ℕ → ℕ
+CernyAutomata.avoidingBound : ℕ → ℕ
+CernyAutomata.eulerianBound_eq_sum : ∀ (n : ℕ),
+  3 ≤ n → 1 + ∑ j ∈ Finset.Ico 1 (n - 1), (n - Nat.log 2 (j + 1)) = CernyAutomata.eulerianBound n
+CernyAutomata.avoidingBound_eq_sum : ∀ (n : ℕ),
+  4 ≤ n → 2 + (n - 1) + ∑ j ∈ Finset.Ico 2 (n - 1), (n - Nat.clog 2 j) = CernyAutomata.avoidingBound n
+CernyAutomata.eulerianBound_lt_kari : ∀ (n : ℕ), 5 ≤ n → CernyAutomata.eulerianBound n < (n - 1) * (n - 2) + 1
+CernyAutomata.avoidingBound_lt_szykula : ∀ (n : ℕ), 5 ≤ n → CernyAutomata.avoidingBound n < (n - 1) * (n - 2) + 2
+CernyAutomata.eulerianBoundPow2_values : CernyAutomata.eulerianBound 4 = 7 ∧
+  CernyAutomata.eulerianBoundPow2 4 = 6 ∧
+    CernyAutomata.eulerianBound 8 = 39 ∧
+      CernyAutomata.eulerianBoundPow2 8 = 38 ∧
+        CernyAutomata.eulerianBound 16 = 191 ∧
+          CernyAutomata.eulerianBoundPow2 16 = 190 ∧
+            CernyAutomata.eulerianBound 32 = 863 ∧ CernyAutomata.eulerianBoundPow2 32 = 862
+'CernyAutomata.charVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.onesVec' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.IsZeroOne' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.charVec_isZeroOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.onesVec_isZeroOne' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.charVec_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.charVec_ne_zero_of_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.charVec_ne_onesVec_of_ne_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.onesVec_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.charVec_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.sumFunctional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.zeroSumSubspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.zeroAtSubspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.coordEval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.restrictCoords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.finrank_inf_ker_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.exists_pivot_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.zeroOneToBool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.zeroOneToBool_inj_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.card_zeroOne_in_submodule_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.card_nonzero_zeroOne_in_submodule_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.cor2A_dim_norm0_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.cor2B_dim_zeroAt_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.pow2_distinct_sizes_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.pow2_complement_sum_parity_sharpening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.c5CollisionS1' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.c5CollisionS2' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.c5_forward_induction_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.sum_Ico_log2_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.eulerianBound' depends on axioms: [propext]
+'CernyAutomata.isPow2Ge4' depends on axioms: [propext]
+'CernyAutomata.isPow2Ge4_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.eulerianBoundPow2' depends on axioms: [propext]
+'CernyAutomata.avoidingBound' depends on axioms: [propext]
+'CernyAutomata.eulerianBound_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.avoidingBound_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.eulerianBound_lt_kari' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.avoidingBound_lt_szykula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.eulerianBoundPow2_values' depends on axioms: [propext]
+CernyAutomata.cmaxCerny : ℕ → ℕ → ℕ
+CernyAutomata.cmaxWielandt : ℕ → ℕ → ℕ
+CernyAutomata.cmaxCerny_eq_qr : ∀ (n k : ℕ),
+  1 ≤ k → k ≤ n → CernyAutomata.cmaxCerny n k = (n / k - 1) * n + (n / k + 1) * (n % k) + n / k
+CernyAutomata.cmaxWielandt_eq_qr : ∀ (n k : ℕ),
+  1 ≤ k → k ≤ n → CernyAutomata.cmaxWielandt n k = (n / k - 1) * (n - 1) + (n / k + 1) * (n % k) + n / k
+CernyAutomata.cmaxCerny_two : ∀ (n : ℕ), 2 ≤ n → CernyAutomata.cmaxCerny n 2 = n * (n - 1) / 2
+CernyAutomata.cmaxCerny_sub_cmaxWielandt : ∀ (n k : ℕ),
+  2 ≤ k → k ≤ n → CernyAutomata.cmaxCerny n k = CernyAutomata.cmaxWielandt n k + (n / k - 1)
+CernyAutomata.prefixSubset : (n : ℕ) → ℕ → Finset (Fin n)
+CernyAutomata.card_prefixSubset : ∀ (n s : ℕ), s ≤ n → (CernyAutomata.prefixSubset n s).card = s
+CernyAutomata.cerny_preimg_a_extends : ∀ (n : ℕ) (hn : 2 ≤ n) (T : Finset (Fin n)),
+  ⟨1, ⋯⟩ ∈ T → ⟨0, ⋯⟩ ∉ T → T.card < (CernyAutomata.preimgSet (CernyAutomata.CernyDFA n hn) [false] T).card
+CernyAutomata.wielandt_preimg_a_extends : ∀ (n : ℕ) (hn : 3 ≤ n) (T : Finset (Fin n)),
+  ⟨1, ⋯⟩ ∈ T → ⟨0, ⋯⟩ ∉ T → T.card < (CernyAutomata.preimgSet (CernyAutomata.WielandtDFA n hn) [false] T).card
+CernyAutomata.cerny_ext_exact : ∀ (n : ℕ) (hn : 2 ≤ n) (s : ℕ),
+  1 ≤ s →
+    s < n →
+      (∀ (S : Finset (Fin n)),
+          S.card = s → ∃ w, w.length ≤ n ∧ CernyAutomata.IsExtWord (CernyAutomata.CernyDFA n hn) S w) ∧
+        (∃ w, w.length = n ∧ CernyAutomata.IsExtWord (CernyAutomata.CernyDFA n hn) (CernyAutomata.prefixSubset n s) w) ∧
+          ∀ (w : List Bool),
+            CernyAutomata.IsExtWord (CernyAutomata.CernyDFA n hn) (CernyAutomata.prefixSubset n s) w → n ≤ w.length
+CernyAutomata.wielandt_ext_exact : ∀ (n : ℕ) (hn : 3 ≤ n) (s : ℕ),
+  1 ≤ s →
+    s < n →
+      (∀ (S : Finset (Fin n)),
+          S.card = s → ∃ w, w.length ≤ n ∧ CernyAutomata.IsExtWord (CernyAutomata.WielandtDFA n hn) S w) ∧
+        (∃ w,
+            w.length = n ∧
+              CernyAutomata.IsExtWord (CernyAutomata.WielandtDFA n hn) (CernyAutomata.prefixSubset n s) w) ∧
+          ∀ (w : List Bool),
+            CernyAutomata.IsExtWord (CernyAutomata.WielandtDFA n hn) (CernyAutomata.prefixSubset n s) w → n ≤ w.length
+CernyAutomata.wielandt_linear_run : ∀ (n : ℕ) (hn : 3 ≤ n) (w : List Bool) (x : Fin n),
+  ↑x + w.length < n → ↑(CernyAutomata.evalWord (CernyAutomata.WielandtDFA n hn) x w) = ↑x + w.length
+CernyAutomata.wielandt_avoiding_exact : ∀ (n : ℕ) (hn : 3 ≤ n) (s : Fin n),
+  CernyAutomata.HasExactAvoidingThreshold (CernyAutomata.WielandtDFA n hn) s (↑s + 1)
+CernyAutomata.frobeniusNotInSemigroup : ∀ (n : ℕ), 3 ≤ n → ∀ (u v : ℕ), u * (n - 1) + v * n ≠ n ^ 2 - 3 * n + 1
+CernyAutomata.wielandt_walk_one_to_one : ∀ (n : ℕ) (hn : 3 ≤ n) (k : ℕ) (w : List Bool),
+  w.length = k →
+    CernyAutomata.evalWord (CernyAutomata.WielandtDFA n hn) ⟨1, ⋯⟩ w = ⟨1, ⋯⟩ → ∃ u v, w.length = u * (n - 1) + v * n
+CernyAutomata.wielandt_exact_rt : ∀ (n : ℕ) (hn : 3 ≤ n),
+  CernyAutomata.HasExactResetThreshold (CernyAutomata.WielandtDFA n hn) (n ^ 2 - 3 * n + 3)
+CernyAutomata.pairDist : ℕ → ℕ → ℕ → ℕ → ℕ
+CernyAutomata.unorderedPairDist : ℕ → ℕ → ℕ → ℕ → ℕ
+CernyAutomata.unorderedPairDist_symm : ∀ (n M u v : ℕ),
+  u ≠ v → CernyAutomata.unorderedPairDist n M u v = CernyAutomata.unorderedPairDist n M v u
+CernyAutomata.exists_pair_dist_le : ∀ (n M k : ℕ),
+  2 ≤ n →
+    n - 1 ≤ M →
+      M ≤ n →
+        2 ≤ k →
+          k ≤ n →
+            ∀ (U : Finset (Fin n)),
+              U.card = k →
+                ∃ x ∈ U,
+                  ∃ y ∈ U,
+                    x ≠ y ∧ CernyAutomata.unorderedPairDist n M ↑x ↑y ≤ (n / k - 1) * M + (n / k + 1) * (n % k) + n / k
+CernyAutomata.optCoord : ℕ → (k : ℕ) → Fin k → ℕ
+CernyAutomata.optCoord_lt : ∀ (n k : ℕ), 2 ≤ k → k ≤ n → ∀ (j : Fin k), CernyAutomata.optCoord n k j < n
+CernyAutomata.optCoord_strictMono : ∀ (n k : ℕ), 2 ≤ k → k ≤ n → StrictMono (CernyAutomata.optCoord n k)
+CernyAutomata.optUSet : (n k : ℕ) → 2 ≤ k → k ≤ n → Finset (Fin n)
+CernyAutomata.card_optUSet : ∀ (n k : ℕ) (hk : 2 ≤ k) (hkn : k ≤ n), (CernyAutomata.optUSet n k hk hkn).card = k
+CernyAutomata.optUSet_pair_dist_ge : ∀ (n M k : ℕ),
+  2 ≤ n →
+    n - 1 ≤ M →
+      M ≤ n →
+        ∀ (hk : 2 ≤ k) (hkn : k ≤ n),
+          ∀ x ∈ CernyAutomata.optUSet n k hk hkn,
+            ∀ y ∈ CernyAutomata.optUSet n k hk hkn,
+              x ≠ y → (n / k - 1) * M + (n / k + 1) * (n % k) + n / k ≤ CernyAutomata.unorderedPairDist n M ↑x ↑y
+CernyAutomata.uC : (n : ℕ) → Fin n → ℕ
+CernyAutomata.uC_lt : ∀ (n : ℕ), 2 ≤ n → ∀ (x : Fin n), CernyAutomata.uC n x < n
+CernyAutomata.uC_injective : ∀ (n : ℕ), 2 ≤ n → Function.Injective (CernyAutomata.uC n)
+CernyAutomata.uC_zero_iff : ∀ (n : ℕ), 2 ≤ n → ∀ (x : Fin n), CernyAutomata.uC n x = 0 ↔ ↑x = 0
+CernyAutomata.uC_b : ∀ (n : ℕ) (hn : 2 ≤ n) (x : Fin n),
+  CernyAutomata.uC n ((CernyAutomata.CernyDFA n hn).δ x true) =
+    if CernyAutomata.uC n x = 0 then n - 1 else CernyAutomata.uC n x - 1
+CernyAutomata.uC_a : ∀ (n : ℕ) (hn : 2 ≤ n) (x : Fin n),
+  CernyAutomata.uC n ((CernyAutomata.CernyDFA n hn).δ x false) =
+    if CernyAutomata.uC n x = 0 then n - 1 else CernyAutomata.uC n x
+CernyAutomata.cerny_pairDist_step : ∀ (n : ℕ) (hn : 2 ≤ n) (x y : Fin n),
+  x ≠ y →
+    ∀ (c : Bool),
+      (CernyAutomata.CernyDFA n hn).δ x c = (CernyAutomata.CernyDFA n hn).δ y c →
+        CernyAutomata.unorderedPairDist n n (CernyAutomata.uC n x) (CernyAutomata.uC n y) = 1
+CernyAutomata.cerny_pairDist_lipschitz : ∀ (n : ℕ) (hn : 2 ≤ n) (x y : Fin n),
+  x ≠ y →
+    ∀ (c : Bool),
+      (CernyAutomata.CernyDFA n hn).δ x c ≠ (CernyAutomata.CernyDFA n hn).δ y c →
+        CernyAutomata.unorderedPairDist n n (CernyAutomata.uC n x) (CernyAutomata.uC n y) ≤
+          CernyAutomata.unorderedPairDist n n (CernyAutomata.uC n ((CernyAutomata.CernyDFA n hn).δ x c))
+              (CernyAutomata.uC n ((CernyAutomata.CernyDFA n hn).δ y c)) +
+            1
+CernyAutomata.cerny_pair_merge_lower : ∀ (n : ℕ) (hn : 2 ≤ n) (w : List Bool) (x y : Fin n),
+  x ≠ y →
+    CernyAutomata.evalWord (CernyAutomata.CernyDFA n hn) x w =
+        CernyAutomata.evalWord (CernyAutomata.CernyDFA n hn) y w →
+      CernyAutomata.unorderedPairDist n n (CernyAutomata.uC n x) (CernyAutomata.uC n y) ≤ w.length
+CernyAutomata.cernyGapWord : ℕ → ℕ → ℕ → List Bool
+CernyAutomata.cernyGapWord_length : ∀ (n t d : ℕ),
+  2 ≤ n → 1 ≤ d → (CernyAutomata.cernyGapWord n t d).length = t + (d - 1) * n + 1
+CernyAutomata.cerny_gap_iter : ∀ (n : ℕ) (hn : 2 ≤ n) (r d : ℕ),
+  1 ≤ d →
+    ∀ (hdr : d + r < n),
+      CernyAutomata.evalWord (CernyAutomata.CernyDFA n hn) ⟨0, ⋯⟩
+            (List.replicate r (false :: List.replicate (n - 1) true)).flatten =
+          ⟨0, ⋯⟩ ∧
+        CernyAutomata.evalWord (CernyAutomata.CernyDFA n hn) ⟨d + r, hdr⟩
+            (List.replicate r (false :: List.replicate (n - 1) true)).flatten =
+          ⟨d, ⋯⟩
+CernyAutomata.cerny_pair_merge_upper : ∀ (n : ℕ) (hn : 2 ≤ n) (x y : Fin n),
+  x ≠ y →
+    ∃ w,
+      w.length = CernyAutomata.unorderedPairDist n n (CernyAutomata.uC n x) (CernyAutomata.uC n y) ∧
+        CernyAutomata.evalWord (CernyAutomata.CernyDFA n hn) x w =
+          CernyAutomata.evalWord (CernyAutomata.CernyDFA n hn) y w
+CernyAutomata.cerny_cmax_exact : ∀ (n k : ℕ) (hn : 2 ≤ n),
+  2 ≤ k →
+    k ≤ n →
+      (∀ (S : Finset (Fin n)),
+          S.card = k →
+            ∃ w, w.length ≤ CernyAutomata.cmaxCerny n k ∧ CernyAutomata.IsCompWord (CernyAutomata.CernyDFA n hn) S w) ∧
+        ∃ S,
+          S.card = k ∧
+            ∀ (w : List Bool),
+              CernyAutomata.IsCompWord (CernyAutomata.CernyDFA n hn) S w → CernyAutomata.cmaxCerny n k ≤ w.length
+CernyAutomata.uW : (n : ℕ) → Fin n → ℕ
+CernyAutomata.uW_lt : ∀ (n : ℕ), 3 ≤ n → ∀ (x : Fin n), CernyAutomata.uW n x < n
+CernyAutomata.uW_injective : ∀ (n : ℕ), 3 ≤ n → Function.Injective (CernyAutomata.uW n)
+CernyAutomata.uW_b : ∀ (n : ℕ) (hn : 3 ≤ n) (x : Fin n),
+  CernyAutomata.uW n ((CernyAutomata.WielandtDFA n hn).δ x true) =
+    if CernyAutomata.uW n x = 0 then n - 1 else CernyAutomata.uW n x - 1
+CernyAutomata.uW_a : ∀ (n : ℕ) (hn : 3 ≤ n) (x : Fin n),
+  CernyAutomata.uW n ((CernyAutomata.WielandtDFA n hn).δ x false) =
+    if CernyAutomata.uW n x = 0 then n - 2 else CernyAutomata.uW n x - 1
+CernyAutomata.wielandt_pairDist_step : ∀ (n : ℕ) (hn : 3 ≤ n) (x y : Fin n),
+  x ≠ y →
+    ∀ (c : Bool),
+      (CernyAutomata.WielandtDFA n hn).δ x c = (CernyAutomata.WielandtDFA n hn).δ y c →
+        CernyAutomata.unorderedPairDist n (n - 1) (CernyAutomata.uW n x) (CernyAutomata.uW n y) = 1
+CernyAutomata.wielandt_pairDist_lipschitz : ∀ (n : ℕ) (hn : 3 ≤ n) (x y : Fin n),
+  x ≠ y →
+    ∀ (c : Bool),
+      (CernyAutomata.WielandtDFA n hn).δ x c ≠ (CernyAutomata.WielandtDFA n hn).δ y c →
+        CernyAutomata.unorderedPairDist n (n - 1) (CernyAutomata.uW n x) (CernyAutomata.uW n y) ≤
+          CernyAutomata.unorderedPairDist n (n - 1) (CernyAutomata.uW n ((CernyAutomata.WielandtDFA n hn).δ x c))
+              (CernyAutomata.uW n ((CernyAutomata.WielandtDFA n hn).δ y c)) +
+            1
+CernyAutomata.wielandt_pair_merge_lower : ∀ (n : ℕ) (hn : 3 ≤ n) (w : List Bool) (x y : Fin n),
+  x ≠ y →
+    CernyAutomata.evalWord (CernyAutomata.WielandtDFA n hn) x w =
+        CernyAutomata.evalWord (CernyAutomata.WielandtDFA n hn) y w →
+      CernyAutomata.unorderedPairDist n (n - 1) (CernyAutomata.uW n x) (CernyAutomata.uW n y) ≤ w.length
+CernyAutomata.wielandtGapWord : ℕ → ℕ → ℕ → List Bool
+CernyAutomata.wielandtGapWord_length : ∀ (n t d : ℕ),
+  3 ≤ n → 1 ≤ d → (CernyAutomata.wielandtGapWord n t d).length = t + (d - 1) * (n - 1) + 1
+CernyAutomata.wielandt_gap_iter : ∀ (n : ℕ) (hn : 3 ≤ n) (r d : ℕ) (hd : 1 ≤ d) (hdr : d + r < n),
+  CernyAutomata.evalWord (CernyAutomata.WielandtDFA n hn) ⟨n - 1, ⋯⟩
+        (List.replicate r (false :: List.replicate (n - 2) true)).flatten =
+      ⟨n - 1, ⋯⟩ ∧
+    CernyAutomata.evalWord (CernyAutomata.WielandtDFA n hn) ⟨d + r - 1, ⋯⟩
+        (List.replicate r (false :: List.replicate (n - 2) true)).flatten =
+      ⟨d - 1, ⋯⟩
+CernyAutomata.wielandt_pair_merge_upper : ∀ (n : ℕ) (hn : 3 ≤ n) (x y : Fin n),
+  x ≠ y →
+    ∃ w,
+      w.length = CernyAutomata.unorderedPairDist n (n - 1) (CernyAutomata.uW n x) (CernyAutomata.uW n y) ∧
+        CernyAutomata.evalWord (CernyAutomata.WielandtDFA n hn) x w =
+          CernyAutomata.evalWord (CernyAutomata.WielandtDFA n hn) y w
+CernyAutomata.wielandt_cmax_exact : ∀ (n k : ℕ) (hn : 3 ≤ n),
+  2 ≤ k →
+    k ≤ n →
+      (∀ (S : Finset (Fin n)),
+          S.card = k →
+            ∃ w,
+              w.length ≤ CernyAutomata.cmaxWielandt n k ∧
+                CernyAutomata.IsCompWord (CernyAutomata.WielandtDFA n hn) S w) ∧
+        ∃ S,
+          S.card = k ∧
+            ∀ (w : List Bool),
+              CernyAutomata.IsCompWord (CernyAutomata.WielandtDFA n hn) S w → CernyAutomata.cmaxWielandt n k ≤ w.length
+CernyAutomata.cerny_rank_wall_barrier : ∀ (n : ℕ),
+  4 ≤ n → (n - 1) ^ 2 < ∑ k ∈ Finset.Icc 2 n, CernyAutomata.cmaxCerny n k
+'CernyAutomata.cmaxCerny' does not depend on any axioms
+'CernyAutomata.cmaxWielandt' does not depend on any axioms
+'CernyAutomata.cmaxCerny_eq_qr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.cmaxWielandt_eq_qr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.cmaxCerny_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.cmaxCerny_sub_cmaxWielandt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.prefixSubset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.card_prefixSubset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.cerny_preimg_a_extends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.wielandt_preimg_a_extends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.cerny_ext_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.wielandt_ext_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.wielandt_linear_run' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.wielandt_avoiding_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.frobeniusNotInSemigroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.wielandt_walk_one_to_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.wielandt_exact_rt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.pairDist' does not depend on any axioms
+'CernyAutomata.unorderedPairDist' does not depend on any axioms
+'CernyAutomata.unorderedPairDist_symm' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.exists_pair_dist_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.optCoord' does not depend on any axioms
+'CernyAutomata.optCoord_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.optCoord_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.optUSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.card_optUSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.optUSet_pair_dist_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.uC' does not depend on any axioms
+'CernyAutomata.uC_lt' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.uC_injective' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.uC_zero_iff' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.uC_b' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.uC_a' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.cerny_pairDist_step' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.cerny_pairDist_lipschitz' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.cerny_pair_merge_lower' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.cernyGapWord' does not depend on any axioms
+'CernyAutomata.cernyGapWord_length' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.cerny_gap_iter' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.cerny_pair_merge_upper' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.cerny_cmax_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.uW' does not depend on any axioms
+'CernyAutomata.uW_lt' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.uW_injective' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.uW_b' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.uW_a' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.wielandt_pairDist_step' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.wielandt_pairDist_lipschitz' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.wielandt_pair_merge_lower' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.wielandtGapWord' does not depend on any axioms
+'CernyAutomata.wielandtGapWord_length' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.wielandt_gap_iter' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.wielandt_pair_merge_upper' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.wielandt_cmax_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.cerny_rank_wall_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+CernyAutomata.maskToFinset : (n : ℕ) → ℕ → Finset (Fin n)
+CernyAutomata.fullMask : ℕ → ℕ
+@CernyAutomata.stepMask : {n : ℕ} → {α : Type u_1} → CernyAutomata.DFA (Fin n) α → ℕ → α → ℕ
+@CernyAutomata.evalMask : {n : ℕ} → {α : Type u_1} → CernyAutomata.DFA (Fin n) α → List α → ℕ
+@CernyAutomata.testBit_foldl_or : ∀ {n : ℕ} (P : Fin n → Bool) (f : Fin n → Fin n) (l : List (Fin n)) (acc j : ℕ),
+  (List.foldl (fun a i => if P i = true then a ||| 1 <<< ↑(f i) else a) acc l).testBit j =
+    (acc.testBit j || l.any fun i => P i && decide (↑(f i) = j))
+CernyAutomata.maskToFinset_fullMask : ∀ (n : ℕ), CernyAutomata.maskToFinset n (CernyAutomata.fullMask n) = Finset.univ
+@CernyAutomata.maskToFinset_stepMask : ∀ {n : ℕ} {α : Type u_1} (A : CernyAutomata.DFA (Fin n) α) (m : ℕ) (a : α),
+  CernyAutomata.maskToFinset n (CernyAutomata.stepMask A m a) =
+    CernyAutomata.imgSet A [a] (CernyAutomata.maskToFinset n m)
+@CernyAutomata.stepMask_lt_two_pow : ∀ {n : ℕ} {α : Type u_1} (A : CernyAutomata.DFA (Fin n) α) (m : ℕ) (a : α),
+  CernyAutomata.stepMask A m a < 2 ^ n
+@CernyAutomata.evalMask_lt_two_pow : ∀ {n : ℕ} {α : Type u_1} (A : CernyAutomata.DFA (Fin n) α) (w : List α),
+  CernyAutomata.evalMask A w < 2 ^ n
+@CernyAutomata.maskToFinset_evalMask : ∀ {n : ℕ} {α : Type u_1} (A : CernyAutomata.DFA (Fin n) α) (w : List α),
+  CernyAutomata.maskToFinset n (CernyAutomata.evalMask A w) = CernyAutomata.imgSet A w Finset.univ
+@CernyAutomata.eq_one_shiftLeft_of_maskToFinset_singleton : ∀ {n m : ℕ},
+  m < 2 ^ n → ∀ {q : Fin n}, CernyAutomata.maskToFinset n m = {q} → m = 1 <<< ↑q
+CernyAutomata.allRangeChunked : ℕ → (ℕ → Bool) → Bool
+CernyAutomata.allRangeChunked_sound : ∀ (bound : ℕ) (P : ℕ → Bool),
+  CernyAutomata.allRangeChunked bound P = true → ∀ m < bound, P m = true
+@CernyAutomata.checkDistCert : {n : ℕ} → {α : Type u_1} → CernyAutomata.DFA (Fin n) α → List α → (ℕ → ℕ) → Bool
+@CernyAutomata.evalMask_dist_le : ∀ {n : ℕ} {α : Type u_1} (A : CernyAutomata.DFA (Fin n) α) (letters : List α),
+  (∀ (a : α), a ∈ letters) →
+    ∀ (dist : ℕ → ℕ),
+      CernyAutomata.checkDistCert A letters dist = true → ∀ (w : List α), dist (CernyAutomata.evalMask A w) ≤ w.length
+@CernyAutomata.sync_lower_of_distCert : ∀ {n : ℕ} {α : Type u_1} (A : CernyAutomata.DFA (Fin n) α) (letters : List α),
+  (∀ (a : α), a ∈ letters) →
+    ∀ (dist : ℕ → ℕ) (k : ℕ),
+      CernyAutomata.checkDistCert A letters dist = true →
+        ((List.finRange n).all fun q => decide (k ≤ dist (1 <<< ↑q))) = true →
+          ∀ (w : List α), CernyAutomata.IsSyncWord A w → k ≤ w.length
+@CernyAutomata.avoid_lower_of_distCert : ∀ {n : ℕ} {α : Type u_1} (A : CernyAutomata.DFA (Fin n) α) (letters : List α),
+  (∀ (a : α), a ∈ letters) →
+    ∀ (dist : ℕ → ℕ) (q : Fin n) (k : ℕ),
+      CernyAutomata.checkDistCert A letters dist = true →
+        (CernyAutomata.allRangeChunked (2 ^ n) fun m => m.testBit ↑q || decide (k ≤ dist m)) = true →
+          ∀ (w : List α), CernyAutomata.IsAvoidWord A q w → k ≤ w.length
+@CernyAutomata.isSyncWord_of_evalMask : ∀ {n : ℕ} {α : Type u_1} (A : CernyAutomata.DFA (Fin n) α) (w : List α)
+  (t : Fin n), CernyAutomata.evalMask A w = 1 <<< ↑t → CernyAutomata.IsSyncWord A w
+@CernyAutomata.isAvoidWord_of_evalMask : ∀ {n : ℕ} {α : Type u_1} (A : CernyAutomata.DFA (Fin n) α) (q : Fin n)
+  (w : List α), (CernyAutomata.evalMask A w).testBit ↑q = false → CernyAutomata.IsAvoidWord A q w
+CernyAutomata.eul4Witness1 : CernyAutomata.DFA (Fin 4) Bool
+CernyAutomata.eul4Witness2 : CernyAutomata.DFA (Fin 4) Bool
+CernyAutomata.eul4Dist1 : ℕ → ℕ
+CernyAutomata.eul4Dist2 : ℕ → ℕ
+CernyAutomata.eul4Witness1_isEulerian : CernyAutomata.IsEulerian CernyAutomata.eul4Witness1
+CernyAutomata.eul4Witness1_exact_rt : CernyAutomata.HasExactResetThreshold CernyAutomata.eul4Witness1 5
+CernyAutomata.eul4Witness2_isEulerian : CernyAutomata.IsEulerian CernyAutomata.eul4Witness2
+CernyAutomata.eul4Witness2_exact_rt : CernyAutomata.HasExactResetThreshold CernyAutomata.eul4Witness2 5
+CernyAutomata.tern3AvoidWitness : CernyAutomata.DFA (Fin 3) (Fin 3)
+CernyAutomata.tern3Dist : ℕ → ℕ
+CernyAutomata.tern3AvoidWitness_exact_at_and_rt : CernyAutomata.HasExactAvoidingThreshold
+    CernyAutomata.tern3AvoidWitness 0 4 ∧
+  CernyAutomata.HasExactResetThreshold CernyAutomata.tern3AvoidWitness 3
+CernyAutomata.eul6Witness : CernyAutomata.DFA (Fin 6) Bool
+CernyAutomata.eul6SyncWord : List Bool
+CernyAutomata.eul6Dist : ℕ → ℕ
+CernyAutomata.eul6Witness_isEulerian : CernyAutomata.IsEulerian CernyAutomata.eul6Witness
+CernyAutomata.eul6Witness_exact_rt : CernyAutomata.HasExactResetThreshold CernyAutomata.eul6Witness 14
+CernyAutomata.martyugin7Witness : CernyAutomata.DFA (Fin 7) Bool
+CernyAutomata.martyugin7SyncWord : List Bool
+CernyAutomata.martyugin7Dist : ℕ → ℕ
+CernyAutomata.martyugin7Witness_isEulerian : CernyAutomata.IsEulerian CernyAutomata.martyugin7Witness
+CernyAutomata.martyugin7Witness_exact_rt : CernyAutomata.HasExactResetThreshold CernyAutomata.martyugin7Witness 22
+CernyAutomata.sink5Witness : CernyAutomata.DFA (Fin 5) Bool
+CernyAutomata.sink5Dist : ℕ → ℕ
+CernyAutomata.sink6Witness : CernyAutomata.DFA (Fin 6) Bool
+CernyAutomata.sink6Dist : ℕ → ℕ
+CernyAutomata.sink5Witness_sink_and_exact_rt : CernyAutomata.IsSinkState CernyAutomata.sink5Witness 0 ∧
+  CernyAutomata.HasExactResetThreshold CernyAutomata.sink5Witness 9
+CernyAutomata.sink6Witness_sink_and_exact_rt : CernyAutomata.IsSinkState CernyAutomata.sink6Witness 0 ∧
+  CernyAutomata.HasExactResetThreshold CernyAutomata.sink6Witness 13
+'CernyAutomata.maskToFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.fullMask' depends on axioms: [propext]
+'CernyAutomata.stepMask' depends on axioms: [propext]
+'CernyAutomata.evalMask' depends on axioms: [propext]
+'CernyAutomata.testBit_foldl_or' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.maskToFinset_fullMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.maskToFinset_stepMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.stepMask_lt_two_pow' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.evalMask_lt_two_pow' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.maskToFinset_evalMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.eq_one_shiftLeft_of_maskToFinset_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.allRangeChunked' does not depend on any axioms
+'CernyAutomata.allRangeChunked_sound' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.checkDistCert' depends on axioms: [propext]
+'CernyAutomata.evalMask_dist_le' depends on axioms: [propext, Quot.sound]
+'CernyAutomata.sync_lower_of_distCert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.avoid_lower_of_distCert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.isSyncWord_of_evalMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.isAvoidWord_of_evalMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.eul4Witness1' depends on axioms: [propext]
+'CernyAutomata.eul4Witness2' depends on axioms: [propext]
+'CernyAutomata.eul4Dist1' does not depend on any axioms
+'CernyAutomata.eul4Dist2' does not depend on any axioms
+'CernyAutomata.eul4Witness1_isEulerian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.eul4Witness1_exact_rt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.eul4Witness2_isEulerian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.eul4Witness2_exact_rt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.tern3AvoidWitness' depends on axioms: [propext]
+'CernyAutomata.tern3Dist' does not depend on any axioms
+'CernyAutomata.tern3AvoidWitness_exact_at_and_rt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.eul6Witness' depends on axioms: [propext]
+'CernyAutomata.eul6SyncWord' does not depend on any axioms
+'CernyAutomata.eul6Dist' does not depend on any axioms
+'CernyAutomata.eul6Witness_isEulerian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.eul6Witness_exact_rt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.martyugin7Witness' depends on axioms: [propext]
+'CernyAutomata.martyugin7SyncWord' does not depend on any axioms
+'CernyAutomata.martyugin7Dist' does not depend on any axioms
+'CernyAutomata.martyugin7Witness_isEulerian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.martyugin7Witness_exact_rt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.sink5Witness' depends on axioms: [propext]
+'CernyAutomata.sink5Dist' does not depend on any axioms
+'CernyAutomata.sink6Witness' depends on axioms: [propext]
+'CernyAutomata.sink6Dist' does not depend on any axioms
+'CernyAutomata.sink5Witness_sink_and_exact_rt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.sink6Witness_sink_and_exact_rt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CernyAutomata.IsPseudoEulerian : {Q : Type u_1} →
+  {α : Type u_2} → [Fintype Q] → [Fintype α] → [DecidableEq Q] → CernyAutomata.DFA Q α → Prop
+@CernyAutomata.IsStronglyConnected : {Q : Type u_1} → {α : Type u_2} → CernyAutomata.DFA Q α → Prop
+@CernyAutomata.HasAvoidingThresholdAtMost : {Q : Type u_1} →
+  {α : Type u_2} → [Fintype Q] → [DecidableEq Q] → CernyAutomata.DFA Q α → Q → ℕ → Prop
+@CernyAutomata.isPseudoEulerian_of_isEulerian : ∀ {Q : Type u_1} {α : Type u_2} [inst : Fintype Q] [inst_1 : Fintype α]
+  [Nonempty α] [inst_3 : DecidableEq Q] (A : CernyAutomata.DFA Q α),
+  CernyAutomata.IsEulerian A → CernyAutomata.IsPseudoEulerian A
+@CernyAutomata.pseudo_eulerian_reset_threshold_le : ∀ {n : ℕ} {α : Type u_1} [inst : Fintype α],
+  3 ≤ n →
+    ∀ (A : CernyAutomata.DFA (Fin n) α),
+      CernyAutomata.IsPseudoEulerian A →
+        CernyAutomata.IsSynchronizing A → CernyAutomata.HasResetThresholdAtMost A (CernyAutomata.eulerianBoundPow2 n)
+@CernyAutomata.eulerian_reset_threshold_le : ∀ {n : ℕ} {α : Type u_1} [inst : Fintype α] [Nonempty α],
+  3 ≤ n →
+    ∀ (A : CernyAutomata.DFA (Fin n) α),
+      CernyAutomata.IsEulerian A →
+        CernyAutomata.IsSynchronizing A → CernyAutomata.HasResetThresholdAtMost A (CernyAutomata.eulerianBoundPow2 n)
+@CernyAutomata.strongly_connected_avoiding_threshold_le : ∀ {n : ℕ} {α : Type u_1},
+  4 ≤ n →
+    ∀ (A : CernyAutomata.DFA (Fin n) α),
+      CernyAutomata.IsStronglyConnected A →
+        CernyAutomata.IsSynchronizing A →
+          ∀ (q : Fin n), CernyAutomata.HasAvoidingThresholdAtMost A q (CernyAutomata.avoidingBound n)
+'CernyAutomata.IsPseudoEulerian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.IsStronglyConnected' does not depend on any axioms
+'CernyAutomata.HasAvoidingThresholdAtMost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.isPseudoEulerian_of_isEulerian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.pseudo_eulerian_reset_threshold_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.eulerian_reset_threshold_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.strongly_connected_avoiding_threshold_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CernyAutomata.kari6DFA : CernyAutomata.DFA (Fin 6) Bool
+CernyAutomata.maskCard : ℕ → ℕ → ℕ
+CernyAutomata.maskCard_eq_sum_range : ∀ (n m : ℕ),
+  CernyAutomata.maskCard n m = ∑ i ∈ Finset.range n, if m.testBit i = true then 1 else 0
+CernyAutomata.maskCard_eq_card_maskToFinset : ∀ (n m : ℕ),
+  CernyAutomata.maskCard n m = (CernyAutomata.maskToFinset n m).card
+@CernyAutomata.card_imgSet_le_of_evalMask : ∀ {n : ℕ} {α : Type u_1} (A : CernyAutomata.DFA (Fin n) α) (w : List α)
+  (r : ℕ), CernyAutomata.maskCard n (CernyAutomata.evalMask A w) ≤ r → (CernyAutomata.imgSet A w Finset.univ).card ≤ r
+@CernyAutomata.rank_lower_of_distCert : ∀ {n : ℕ} {α : Type u_1} (A : CernyAutomata.DFA (Fin n) α) (letters : List α),
+  (∀ (a : α), a ∈ letters) →
+    ∀ (dist : ℕ → ℕ) (r k : ℕ),
+      CernyAutomata.checkDistCert A letters dist = true →
+        (CernyAutomata.allRangeChunked (2 ^ n) fun m =>
+              decide (r < CernyAutomata.maskCard n m) || decide (k ≤ dist m)) =
+            true →
+          ∀ (w : List α), (CernyAutomata.imgSet A w Finset.univ).card ≤ r → k ≤ w.length
+CernyAutomata.kari6Corank4Word : List Bool
+CernyAutomata.kari6SyncWord : List Bool
+CernyAutomata.kari6Dist : ℕ → ℕ
+CernyAutomata.kari6_corank4_threshold_eq_17 : CernyAutomata.HasExactRankThreshold CernyAutomata.kari6DFA 2 17
+CernyAutomata.kari6_exact_rt : CernyAutomata.HasExactResetThreshold CernyAutomata.kari6DFA 25
+CernyAutomata.kari6_corank_profile : CernyAutomata.HasExactRankThreshold CernyAutomata.kari6DFA 6 0 ∧
+  CernyAutomata.HasExactRankThreshold CernyAutomata.kari6DFA 5 1 ∧
+    CernyAutomata.HasExactRankThreshold CernyAutomata.kari6DFA 4 4 ∧
+      CernyAutomata.HasExactRankThreshold CernyAutomata.kari6DFA 3 9 ∧
+        CernyAutomata.HasExactRankThreshold CernyAutomata.kari6DFA 2 17 ∧
+          CernyAutomata.HasExactRankThreshold CernyAutomata.kari6DFA 1 25
+'CernyAutomata.kari6DFA' depends on axioms: [propext]
+'CernyAutomata.maskCard' depends on axioms: [propext]
+'CernyAutomata.maskCard_eq_sum_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.maskCard_eq_card_maskToFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.card_imgSet_le_of_evalMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.rank_lower_of_distCert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.kari6Corank4Word' does not depend on any axioms
+'CernyAutomata.kari6SyncWord' does not depend on any axioms
+'CernyAutomata.kari6Dist' does not depend on any axioms
+'CernyAutomata.kari6_corank4_threshold_eq_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.kari6_exact_rt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.kari6_corank_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+CernyAutomata.binary_sink2_max_reset_threshold_eq_1 : (∀ (A : CernyAutomata.DFA (Fin 2) Bool) (z : Fin 2),
+    CernyAutomata.IsSinkState A z → CernyAutomata.IsSynchronizing A → CernyAutomata.HasResetThresholdAtMost A 1) ∧
+  ∃ A z, CernyAutomata.IsSinkState A z ∧ CernyAutomata.HasExactResetThreshold A 1
+CernyAutomata.binary_sink3_max_reset_threshold_eq_3 : (∀ (A : CernyAutomata.DFA (Fin 3) Bool) (z : Fin 3),
+    CernyAutomata.IsSinkState A z → CernyAutomata.IsSynchronizing A → CernyAutomata.HasResetThresholdAtMost A 3) ∧
+  ∃ A z, CernyAutomata.IsSinkState A z ∧ CernyAutomata.HasExactResetThreshold A 3
+CernyAutomata.binary_sink4_max_reset_threshold_eq_6 : (∀ (A : CernyAutomata.DFA (Fin 4) Bool) (z : Fin 4),
+    CernyAutomata.IsSinkState A z → CernyAutomata.IsSynchronizing A → CernyAutomata.HasResetThresholdAtMost A 6) ∧
+  ∃ A z, CernyAutomata.IsSinkState A z ∧ CernyAutomata.HasExactResetThreshold A 6
+CernyAutomata.binary_sink5_reset_threshold_le_9 : ∀ (A : CernyAutomata.DFA (Fin 5) Bool) (z : Fin 5),
+  CernyAutomata.IsSinkState A z → CernyAutomata.IsSynchronizing A → CernyAutomata.HasResetThresholdAtMost A 9
+CernyAutomata.binary_sink5_max_reset_threshold_eq_9 : (∀ (A : CernyAutomata.DFA (Fin 5) Bool) (z : Fin 5),
+    CernyAutomata.IsSinkState A z → CernyAutomata.IsSynchronizing A → CernyAutomata.HasResetThresholdAtMost A 9) ∧
+  ∃ A z, CernyAutomata.IsSinkState A z ∧ CernyAutomata.HasExactResetThreshold A 9
+'CernyAutomata.binary_sink2_max_reset_threshold_eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.binary_sink3_max_reset_threshold_eq_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.binary_sink4_max_reset_threshold_eq_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.binary_sink5_reset_threshold_le_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.binary_sink5_max_reset_threshold_eq_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CernyAutomata.IsSinkFree : {Q : Type u_1} → {α : Type u_2} → CernyAutomata.DFA Q α → Prop
+@CernyAutomata.FranklSubsetCompBound : {Q : Type u_1} →
+  {α : Type u_2} → [Fintype Q] → [DecidableEq Q] → CernyAutomata.DFA Q α → Prop
+@CernyAutomata.PinRank3Bound : {Q : Type u_1} →
+  {α : Type u_2} → [Fintype Q] → [DecidableEq Q] → CernyAutomata.DFA Q α → Prop
+@CernyAutomata.szykula_lemma2 : ∀ {Q : Type u_1} {α : Type u_2} [inst : Fintype Q] [inst_1 : DecidableEq Q]
+  (A : CernyAutomata.DFA Q α) (S T : Finset Q),
+  T.Nonempty →
+    T ⊂ S →
+      (∃ w, ¬T ⊆ CernyAutomata.imgSet A w S) →
+        ∃ w', w'.length ≤ Fintype.card Q - T.card ∧ (¬T ⊆ CernyAutomata.imgSet A w' S ∨ CernyAutomata.IsCompWord A S w')
+@CernyAutomata.pin_frankl_dfa_bound : ∀ {Q : Type u_1} {α : Type u_2} [inst : Fintype Q] [inst_1 : DecidableEq Q]
+  (A : CernyAutomata.DFA Q α),
+  1 ≤ Fintype.card Q →
+    CernyAutomata.IsSynchronizing A →
+      CernyAutomata.FranklSubsetCompBound A →
+        CernyAutomata.PinRank3Bound A →
+          CernyAutomata.HasResetThresholdAtMost A (CernyAutomata.pinFrankl (Fintype.card Q))
+@CernyAutomata.as24_sinkfree_dfa_bound_ge_159 : ∀ {Q : Type u_1} {α : Type u_2} [inst : Fintype Q]
+  [inst_1 : DecidableEq Q] (A : CernyAutomata.DFA Q α),
+  159 ≤ Fintype.card Q →
+    CernyAutomata.IsSynchronizing A →
+      CernyAutomata.IsSinkFree A →
+        CernyAutomata.FranklSubsetCompBound A →
+          CernyAutomata.HasResetThresholdAtMost A (CernyAutomata.as24ClosedPoly (Fintype.card Q))
+@CernyAutomata.as24_dfa_bound_all_n : ∀ {Q : Type u_1} {α : Type u_2} [inst : Fintype Q] [inst_1 : DecidableEq Q]
+  (A : CernyAutomata.DFA Q α),
+  1 ≤ Fintype.card Q →
+    CernyAutomata.IsSynchronizing A →
+      CernyAutomata.FranklSubsetCompBound A →
+        CernyAutomata.HasResetThresholdAtMost A (CernyAutomata.as24ClosedPoly (Fintype.card Q))
+'CernyAutomata.IsSinkFree' does not depend on any axioms
+'CernyAutomata.FranklSubsetCompBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.PinRank3Bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.szykula_lemma2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.pin_frankl_dfa_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.as24_sinkfree_dfa_bound_ge_159' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.as24_dfa_bound_all_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CernyAutomata.HasExactCompThreshold : {Q : Type u_1} →
+  {α : Type u_2} → [DecidableEq Q] → CernyAutomata.DFA Q α → ℕ → ℕ → Prop
+@CernyAutomata.HasExactExtThreshold : {Q : Type u_1} →
+  {α : Type u_2} → [Fintype Q] → [DecidableEq Q] → CernyAutomata.DFA Q α → ℕ → ℕ → Prop
+CernyAutomata.b3DFA : CernyAutomata.DFA (Fin 3) Bool
+CernyAutomata.t31DFA : CernyAutomata.DFA (Fin 3) (Fin 3)
+CernyAutomata.t32DFA : CernyAutomata.DFA (Fin 3) (Fin 3)
+CernyAutomata.cpr4DFA : CernyAutomata.DFA (Fin 4) Bool
+CernyAutomata.t41DFA : CernyAutomata.DFA (Fin 4) (Fin 3)
+CernyAutomata.t42DFA : CernyAutomata.DFA (Fin 4) (Fin 3)
+CernyAutomata.roman5DFA : CernyAutomata.DFA (Fin 5) (Fin 3)
+CernyAutomata.b3_full_profile : CernyAutomata.HasExactResetThreshold CernyAutomata.b3DFA 4 ∧
+  (CernyAutomata.HasExactRankThreshold CernyAutomata.b3DFA 3 0 ∧
+      CernyAutomata.HasExactRankThreshold CernyAutomata.b3DFA 2 1 ∧
+        CernyAutomata.HasExactRankThreshold CernyAutomata.b3DFA 1 4) ∧
+    (CernyAutomata.HasExactCompThreshold CernyAutomata.b3DFA 2 3 ∧
+        CernyAutomata.HasExactCompThreshold CernyAutomata.b3DFA 3 1) ∧
+      (CernyAutomata.HasExactExtThreshold CernyAutomata.b3DFA 1 2 ∧
+          CernyAutomata.HasExactExtThreshold CernyAutomata.b3DFA 2 3) ∧
+        CernyAutomata.HasExactAvoidingThreshold CernyAutomata.b3DFA 0 3 ∧
+          CernyAutomata.HasExactAvoidingThreshold CernyAutomata.b3DFA 1 2 ∧
+            CernyAutomata.HasExactAvoidingThreshold CernyAutomata.b3DFA 2 1
+CernyAutomata.t31_full_profile : CernyAutomata.HasExactResetThreshold CernyAutomata.t31DFA 4 ∧
+  (CernyAutomata.HasExactRankThreshold CernyAutomata.t31DFA 3 0 ∧
+      CernyAutomata.HasExactRankThreshold CernyAutomata.t31DFA 2 1 ∧
+        CernyAutomata.HasExactRankThreshold CernyAutomata.t31DFA 1 4) ∧
+    (CernyAutomata.HasExactCompThreshold CernyAutomata.t31DFA 2 3 ∧
+        CernyAutomata.HasExactCompThreshold CernyAutomata.t31DFA 3 1) ∧
+      (CernyAutomata.HasExactExtThreshold CernyAutomata.t31DFA 1 2 ∧
+          CernyAutomata.HasExactExtThreshold CernyAutomata.t31DFA 2 3) ∧
+        CernyAutomata.HasExactAvoidingThreshold CernyAutomata.t31DFA 0 2 ∧
+          CernyAutomata.HasExactAvoidingThreshold CernyAutomata.t31DFA 1 1 ∧
+            CernyAutomata.HasExactAvoidingThreshold CernyAutomata.t31DFA 2 3
+CernyAutomata.t32_full_profile : CernyAutomata.HasExactResetThreshold CernyAutomata.t32DFA 4 ∧
+  (CernyAutomata.HasExactRankThreshold CernyAutomata.t32DFA 3 0 ∧
+      CernyAutomata.HasExactRankThreshold CernyAutomata.t32DFA 2 1 ∧
+        CernyAutomata.HasExactRankThreshold CernyAutomata.t32DFA 1 4) ∧
+    (CernyAutomata.HasExactCompThreshold CernyAutomata.t32DFA 2 3 ∧
+        CernyAutomata.HasExactCompThreshold CernyAutomata.t32DFA 3 1) ∧
+      (CernyAutomata.HasExactExtThreshold CernyAutomata.t32DFA 1 3 ∧
+          CernyAutomata.HasExactExtThreshold CernyAutomata.t32DFA 2 3) ∧
+        CernyAutomata.HasExactAvoidingThreshold CernyAutomata.t32DFA 0 3 ∧
+          CernyAutomata.HasExactAvoidingThreshold CernyAutomata.t32DFA 1 2 ∧
+            CernyAutomata.HasExactAvoidingThreshold CernyAutomata.t32DFA 2 1
+CernyAutomata.cpr4_full_profile : CernyAutomata.HasExactResetThreshold CernyAutomata.cpr4DFA 9 ∧
+  (CernyAutomata.HasExactRankThreshold CernyAutomata.cpr4DFA 4 0 ∧
+      CernyAutomata.HasExactRankThreshold CernyAutomata.cpr4DFA 3 1 ∧
+        CernyAutomata.HasExactRankThreshold CernyAutomata.cpr4DFA 2 4 ∧
+          CernyAutomata.HasExactRankThreshold CernyAutomata.cpr4DFA 1 9) ∧
+    (CernyAutomata.HasExactCompThreshold CernyAutomata.cpr4DFA 2 6 ∧
+        CernyAutomata.HasExactCompThreshold CernyAutomata.cpr4DFA 3 3 ∧
+          CernyAutomata.HasExactCompThreshold CernyAutomata.cpr4DFA 4 1) ∧
+      (CernyAutomata.HasExactExtThreshold CernyAutomata.cpr4DFA 1 4 ∧
+          CernyAutomata.HasExactExtThreshold CernyAutomata.cpr4DFA 2 4 ∧
+            CernyAutomata.HasExactExtThreshold CernyAutomata.cpr4DFA 3 6) ∧
+        CernyAutomata.HasExactAvoidingThreshold CernyAutomata.cpr4DFA 0 6 ∧
+          CernyAutomata.HasExactAvoidingThreshold CernyAutomata.cpr4DFA 1 2 ∧
+            CernyAutomata.HasExactAvoidingThreshold CernyAutomata.cpr4DFA 2 3 ∧
+              CernyAutomata.HasExactAvoidingThreshold CernyAutomata.cpr4DFA 3 1
+CernyAutomata.t41_full_profile : CernyAutomata.HasExactResetThreshold CernyAutomata.t41DFA 9 ∧
+  (CernyAutomata.HasExactRankThreshold CernyAutomata.t41DFA 4 0 ∧
+      CernyAutomata.HasExactRankThreshold CernyAutomata.t41DFA 3 1 ∧
+        CernyAutomata.HasExactRankThreshold CernyAutomata.t41DFA 2 4 ∧
+          CernyAutomata.HasExactRankThreshold CernyAutomata.t41DFA 1 9) ∧
+    (CernyAutomata.HasExactCompThreshold CernyAutomata.t41DFA 2 6 ∧
+        CernyAutomata.HasExactCompThreshold CernyAutomata.t41DFA 3 3 ∧
+          CernyAutomata.HasExactCompThreshold CernyAutomata.t41DFA 4 1) ∧
+      (CernyAutomata.HasExactExtThreshold CernyAutomata.t41DFA 1 3 ∧
+          CernyAutomata.HasExactExtThreshold CernyAutomata.t41DFA 2 4 ∧
+            CernyAutomata.HasExactExtThreshold CernyAutomata.t41DFA 3 6) ∧
+        CernyAutomata.HasExactAvoidingThreshold CernyAutomata.t41DFA 0 3 ∧
+          CernyAutomata.HasExactAvoidingThreshold CernyAutomata.t41DFA 1 6 ∧
+            CernyAutomata.HasExactAvoidingThreshold CernyAutomata.t41DFA 2 2 ∧
+              CernyAutomata.HasExactAvoidingThreshold CernyAutomata.t41DFA 3 1
+CernyAutomata.t42_full_profile : CernyAutomata.HasExactResetThreshold CernyAutomata.t42DFA 9 ∧
+  (CernyAutomata.HasExactRankThreshold CernyAutomata.t42DFA 4 0 ∧
+      CernyAutomata.HasExactRankThreshold CernyAutomata.t42DFA 3 1 ∧
+        CernyAutomata.HasExactRankThreshold CernyAutomata.t42DFA 2 4 ∧
+          CernyAutomata.HasExactRankThreshold CernyAutomata.t42DFA 1 9) ∧
+    (CernyAutomata.HasExactCompThreshold CernyAutomata.t42DFA 2 6 ∧
+        CernyAutomata.HasExactCompThreshold CernyAutomata.t42DFA 3 3 ∧
+          CernyAutomata.HasExactCompThreshold CernyAutomata.t42DFA 4 1) ∧
+      (CernyAutomata.HasExactExtThreshold CernyAutomata.t42DFA 1 3 ∧
+          CernyAutomata.HasExactExtThreshold CernyAutomata.t42DFA 2 4 ∧
+            CernyAutomata.HasExactExtThreshold CernyAutomata.t42DFA 3 4) ∧
+        CernyAutomata.HasExactAvoidingThreshold CernyAutomata.t42DFA 0 4 ∧
+          CernyAutomata.HasExactAvoidingThreshold CernyAutomata.t42DFA 1 1 ∧
+            CernyAutomata.HasExactAvoidingThreshold CernyAutomata.t42DFA 2 3 ∧
+              CernyAutomata.HasExactAvoidingThreshold CernyAutomata.t42DFA 3 2
+CernyAutomata.roman5_full_profile : CernyAutomata.HasExactResetThreshold CernyAutomata.roman5DFA 16 ∧
+  (CernyAutomata.HasExactRankThreshold CernyAutomata.roman5DFA 5 0 ∧
+      CernyAutomata.HasExactRankThreshold CernyAutomata.roman5DFA 4 1 ∧
+        CernyAutomata.HasExactRankThreshold CernyAutomata.roman5DFA 3 4 ∧
+          CernyAutomata.HasExactRankThreshold CernyAutomata.roman5DFA 2 9 ∧
+            CernyAutomata.HasExactRankThreshold CernyAutomata.roman5DFA 1 16) ∧
+    (CernyAutomata.HasExactCompThreshold CernyAutomata.roman5DFA 2 9 ∧
+        CernyAutomata.HasExactCompThreshold CernyAutomata.roman5DFA 3 6 ∧
+          CernyAutomata.HasExactCompThreshold CernyAutomata.roman5DFA 4 3 ∧
+            CernyAutomata.HasExactCompThreshold CernyAutomata.roman5DFA 5 1) ∧
+      (CernyAutomata.HasExactExtThreshold CernyAutomata.roman5DFA 1 3 ∧
+          CernyAutomata.HasExactExtThreshold CernyAutomata.roman5DFA 2 4 ∧
+            CernyAutomata.HasExactExtThreshold CernyAutomata.roman5DFA 3 7 ∧
+              CernyAutomata.HasExactExtThreshold CernyAutomata.roman5DFA 4 7) ∧
+        CernyAutomata.HasExactAvoidingThreshold CernyAutomata.roman5DFA 0 2 ∧
+          CernyAutomata.HasExactAvoidingThreshold CernyAutomata.roman5DFA 1 1 ∧
+            CernyAutomata.HasExactAvoidingThreshold CernyAutomata.roman5DFA 2 6 ∧
+              CernyAutomata.HasExactAvoidingThreshold CernyAutomata.roman5DFA 3 3 ∧
+                CernyAutomata.HasExactAvoidingThreshold CernyAutomata.roman5DFA 4 7
+CernyAutomata.kari6_comp_ext_avoid_profile : (CernyAutomata.HasExactCompThreshold CernyAutomata.kari6DFA 2 11 ∧
+    CernyAutomata.HasExactCompThreshold CernyAutomata.kari6DFA 3 8 ∧
+      CernyAutomata.HasExactCompThreshold CernyAutomata.kari6DFA 4 6 ∧
+        CernyAutomata.HasExactCompThreshold CernyAutomata.kari6DFA 5 3 ∧
+          CernyAutomata.HasExactCompThreshold CernyAutomata.kari6DFA 6 1) ∧
+  (CernyAutomata.HasExactExtThreshold CernyAutomata.kari6DFA 1 4 ∧
+      CernyAutomata.HasExactExtThreshold CernyAutomata.kari6DFA 2 4 ∧
+        CernyAutomata.HasExactExtThreshold CernyAutomata.kari6DFA 3 7 ∧
+          CernyAutomata.HasExactExtThreshold CernyAutomata.kari6DFA 4 8 ∧
+            CernyAutomata.HasExactExtThreshold CernyAutomata.kari6DFA 5 8) ∧
+    CernyAutomata.HasExactAvoidingThreshold CernyAutomata.kari6DFA 0 7 ∧
+      CernyAutomata.HasExactAvoidingThreshold CernyAutomata.kari6DFA 1 8 ∧
+        CernyAutomata.HasExactAvoidingThreshold CernyAutomata.kari6DFA 2 6 ∧
+          CernyAutomata.HasExactAvoidingThreshold CernyAutomata.kari6DFA 3 3 ∧
+            CernyAutomata.HasExactAvoidingThreshold CernyAutomata.kari6DFA 4 1 ∧
+              CernyAutomata.HasExactAvoidingThreshold CernyAutomata.kari6DFA 5 2
+'CernyAutomata.HasExactCompThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.HasExactExtThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.b3DFA' depends on axioms: [propext]
+'CernyAutomata.t31DFA' depends on axioms: [propext]
+'CernyAutomata.t32DFA' depends on axioms: [propext]
+'CernyAutomata.cpr4DFA' depends on axioms: [propext]
+'CernyAutomata.t41DFA' depends on axioms: [propext]
+'CernyAutomata.t42DFA' depends on axioms: [propext]
+'CernyAutomata.roman5DFA' depends on axioms: [propext]
+'CernyAutomata.b3_full_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.t31_full_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.t32_full_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.cpr4_full_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.t41_full_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.t42_full_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.roman5_full_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.kari6_comp_ext_avoid_profile' depends on axioms: [propext, Classical.choice, Quot.sound]

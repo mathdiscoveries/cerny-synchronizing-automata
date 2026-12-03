@@ -1,0 +1,46 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "files": [
+    {
+      "path": "CernyAutomata/fidelity-packet.json",
+      "source_sha256": "333669865519a243e72f2157ec86669b8fe97bbcf5f03a9c9a0282addaa2d8ad",
+      "source_lines": 1778,
+      "reader_sha256": "44455a4f7cf4367b13de6ba49ed0131957933f2022b20cd17aea04e7d9493973",
+      "reader_lines": 1778,
+      "summary": "1 internal workflow field removed"
+    },
+    {
+      "path": "CernyAutomata/fidelity.json",
+      "source_sha256": "5749a01114ea8b9af57b6c45ba46853ef75139fad7c977ea2a503a8a7d9d775c",
+      "source_lines": 1579,
+      "reader_sha256": "a74abcfe9c7aab06544a129176dbfa5478ae4605752d1bd344d61006f54b2734",
+      "reader_lines": 1571,
+      "summary": "5 internal workflow fields removed"
+    },
+    {
+      "path": "CernyAutomata/receipt.json",
+      "source_sha256": "e48b3fc145a8c86cc867591633f74687d90bcff30e22db6138dab1694de5be6e",
+      "source_lines": 8121,
+      "reader_sha256": "74ca0668b8c3be21f2d8fc441adaada1714f510212dc5fe649c1e9f4812815ad",
+      "reader_lines": 8117,
+      "summary": "4 internal workflow fields removed"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "ad85260fa9db716a32514c5b47fb27ab3a5375efa9aacf6550cb6be4c5907427",
+      "source_lines": 24,
+      "reader_sha256": "3d1a2dfbc307af35518a6a89ede6d6dcbf0f5155b6c78b187c5bcff2376726db",
+      "reader_lines": 26,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "swh-archive.json",
+      "source_sha256": "e770fb5256ffb0d19573241ff1d12142b9d8b96beb7352c86b1d56b7b1ad1597",
+      "source_lines": 8,
+      "reader_sha256": "33dde873cbd4cea61265ce2c86084b7920c7480558d892ae3b4a8fe69b797414",
+      "reader_lines": 8,
+      "summary": "1 internal workflow field removed"
+    }
+  ]
+}

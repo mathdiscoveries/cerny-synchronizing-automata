@@ -1,0 +1,297 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Explicit Finite-State Bounds, Linear-Algebraic Parity Sharpenings, and Exact Compression Laws for Synchronizing Automata"
+  description: >-
+    This Lean 4 + Mathlib formalization establishes explicit finite-state bounds,
+    linear-algebraic parity sharpenings, and exact threshold laws for synchronizing
+    deterministic finite automata (DFAs). First, sum-of-squares identities bound
+    Shitov's cubic envelope at 8257/49923 (unique optimum x = 25/129) and the p-step
+    Lemma 3 barrier, paired with a feasible rational primal family approaching
+    8257/49923. An unconditional proof of Szykula's (2018) Lemma 2, a DFA-to-profile
+    bridge, and a logarithm-free three-regime proof with a 684-integer bridge establish
+    rt(A) <= floor((8257/49923) n^3 + (1/5) n^2) for all synchronizing DFAs (n >= 1)
+    conditional solely on atomic Frankl (1982), beating Pin-Frankl for n >= 159
+    while refuting +(1/6) n^2 for the un-capped dual at n = 1000. Second, Q-RREF
+    pivots, a power-of-two parity theorem, and Krylov elimination prove
+    pseudo-Eulerian reset (n >= 3) and strongly connected avoiding (n >= 4) bounds.
+    Third, exact C_n/W_n laws, Rystsov sink sharpness, universal binary sink maxima
+    for n = 2..5 (1, 3, 6, 9), all eight sporadic extremal profiles (n = 3..6), and
+    seven extremal witnesses are proved directly on DFAs.
+    Companion archive: https://mathdiscoveries.org/results/cerny-synchronizing-automata
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["cs.FL", "math.CO"]
+  msc2020: ["68Q45", "68R10", "05C20", "68V20"]
+
+sources:
+  - title: "Explicit Finite-State Bounds, Linear-Algebraic Parity Sharpenings, Exact Compression Laws, and Pure-Kernel Lean 4 Proofs for Synchronizing Automata"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/cerny-synchronizing-automata"
+    type: paper
+    location: "https://mathdiscoveries.org/results/cerny-synchronizing-automata"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion paper states and proves the core written claims formalized here (including automaton-level Krylov bounds, unconditional Szykula Lemma 2 and de-bundled DFA-to-profile bridge, universal binary sink maxima for n = 2..5, and exact profiles for all eight sporadic extremals n = 3..6). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "An extremal problem for two families of sets"
+    authors:
+      - "Peter Frankl"
+    id: "https://doi.org/10.1016/S0195-6698(82)80025-5"
+    type: paper
+    location: "Eur. J. Comb. 3(2) (1982), 125-127"
+    relationship: background
+    note: "Abstract and survey accounts consulted; full text not read locally. Establishes the skew set-pair theorem yielding the quadratic subset-compression bound abstracted as the atomic hypothesis FranklSubsetCompBound."
+  - title: "On two combinatorial problems arising from automata theory"
+    authors:
+      - "Jean-Eric Pin"
+    id: "https://doi.org/10.1016/S0304-0208(08)73432-7"
+    type: paper
+    location: "Ann. Discrete Math. 17 (1983), 535-548"
+    relationship: background
+    note: "Abstract and survey accounts consulted; full text not read locally. Establishes the rank-3 compression bound (n >= 4, length <= 9) abstracted as the atomic hypothesis PinRank3Bound (used solely in pin_frankl_dfa_bound)."
+  - title: "Reset words for commutative and solvable automata"
+    authors:
+      - "Igor K. Rystsov"
+    id: "https://doi.org/10.1016/S0304-3975(96)00136-3"
+    type: paper
+    location: "Theor. Comput. Sci. 172(1-2) (1997), 273-279"
+    relationship: background
+    note: "Abstract and survey accounts consulted; full text not read locally. Establishes the sharp n(n - 1)/2 reset threshold and (n - 1)-letter extremal witness for synchronizing automata with a sink state formalized here."
+  - title: "Improving the upper bound on the length of the shortest reset word"
+    authors:
+      - "Marek Szykula"
+    id: "https://doi.org/10.4230/LIPIcs.STACS.2018.56"
+    type: paper
+    location: "STACS 2018, LIPIcs 96, 56:1-56:13 (arXiv:1702.05455v5)"
+    relationship: background
+    note: "Full text consulted. Introduces Lemma 2 (proved unconditionally here), the Lemma 3 inequality, Theorem 11 closed-form cubic bound, and Corollary 5 avoiding bound sharpened here."
+  - title: "An improvement to a recent upper bound for synchronizing words of finite automata"
+    authors:
+      - "Yaroslav Shitov"
+    id: "https://doi.org/10.25596/jalc-2019-367"
+    type: paper
+    location: "J. Autom. Lang. Comb. 24(2-4) (2019), 367-373 (arXiv:1901.06542v1)"
+    relationship: background
+    note: "Full text consulted. Establishes the leading asymptotic cubic constant 8257/49923 whose primal-dual SOS barrier and explicit +(1/5) n^2 remainder are proved here."
+  - title: "Synchronizing Automata: Open Problems"
+    authors:
+      - "Marek Szykula"
+    id: "https://doi.org/10.4204/EPTCS.451.3"
+    type: paper
+    location: "EPTCS 451 (2026), 33-47 (arXiv:2608.24245v2)"
+    relationship: background
+    note: "Full text consulted. Presents multi-subset initialization and backward tournament elimination sharpened by the Q-RREF pivot and power-of-two parity theorems here."
+
+related_formalizations: []
+
+status:
+  scope: "12 of 16 revised headline claims closed unconditionally in pure-kernel Lean 4 + Mathlib (including universal binary sink maxima 1, 3, 6, 9 for n = 2..5, unconditional Szykula 2018 Lemma 2, and all eight sporadic extremal DFA profiles n = 3..6), 1 of 16 conditional Lean 4 on arbitrary synchronizing DFAs (as24_dfa_bound_all_n depending solely on atomic Frankl 1982 for all n >= 1, with Pin 1983 used only in pin_frankl_dfa_bound), and 3 of 16 deterministic zero-float Python certificates (86 compared theorems, 348 audited public declarations, 0 sorry, 0 native_decide, standard axioms only; itemized in sources/claims.md)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "Taking the DFA-level universal cubic bound (as24_dfa_bound_all_n) as the headline universal bound in the revised 16-claim ledger (sources/claims.md §3), 12 of 16 are closed unconditionally in pure-kernel Lean 4 + Mathlib (including all automaton-level pseudo-Eulerian and avoiding bounds, all C_n/W_n compression/extension/Frobenius laws, Rystsov sink bounds, universal binary sink maxima 1, 3, 6, 9 for n = 2..5, and 7 finite extremal witnesses, plus unconditional Szykula 2018 Lemma 2 and exact reset/rank/compression/extension/avoiding profiles for all eight sporadic extremals B_3, T_{3,1}, T_{3,2}, CPR_4, T_{4,1}, T_{4,2}, R_5, K_6 for n = 3..6), 1 of 16 is proved directly on arbitrary synchronizing DFA Q alpha in Lean 4 conditional solely on the single atomic external published theorem FranklSubsetCompBound (Frankl 1982, not yet in Mathlib v4.35.0; both as24_dfa_bound_all_n for all n >= 1 and as24_sinkfree_dfa_bound_ge_159 for n >= 159 depend solely on FranklSubsetCompBound, the intermediate SinkFreeCorankProfile theorem as24_theorem_1_2_all_n is closed, and PinRank3Bound from Pin 1983 is used solely in the sharper comparison theorem pin_frankl_dfa_bound), and 3 of 16 remain deterministic zero-float Python certificates outside Lean (discrete finite-n LP/telescoping scans, arbitrary-alphabet full n = 3 reset-threshold distribution over all 11,193,343 orbits and exhaustive n = 4 upper tail rt >= 8 in m1_verify.py/m1_receipt.json, and exhaustive small-n canonical orbit censuses for avoiding n <= 5, Eulerian n <= 6, and general binary n <= 5 in paper/recompute.py; binary sink orbit multiplicities remain outside both Lean and paper/recompute.py, and circular/orientable/monotonic curves are finite evaluations of published bounds; documented in BARRIERS.md and sources/claims.md)."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review systems"
+  notes: "Checked via CernyAutomata/Verify.lean (348 audited public declarations across 28 .lean files / 16,342 lines) and CernyAutomata/Sanity.lean (215 Sanity declarations: 49 non-vacuity witnesses matching all 50/50 binder-bearing compared theorems, 86 positive tests covering all 80/80 affirmative def tests plus 6 helper lemmas, and 80 negative definition tests covering all 80/80 named public defs/structures; 86 compared theorems in Challenge.lean/Solution.lean/comparator.json; zero sorry, zero native_decide, standard axioms only). Pure-kernel Lean 4 build and Palomar Comparator verification (86/86 compared theorems, errors=[]) passed; blind cross-model semantic audit artifacts live in CernyAutomata/audit.md and CernyAutomata/fidelity.json (bound via receipt.json); this package has not yet been submitted to the external Palomar Registry. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "CernyAutomata"
+  theorems:
+    - name: "shitovConst_eq_display_B"
+      informal: "C1.1: 7/48 + 2*15625/1597536 = 8257/49923."
+    - name: "shitovConst_eq_unreduced"
+      informal: "C1.1: 132112/798768 = 8257/49923."
+    - name: "shitovH_eq"
+      informal: "C1.1: h = g*(1/2 - g) = 125/16641 for g = 125/258."
+    - name: "charter_typo_ne_shitovConst"
+      informal: "C1.1: Transposed fraction 132121/798768 differs from 8257/49923."
+    - name: "shitov_gcd_unreduced"
+      informal: "C1.1: gcd(132112, 798768) = 16 and gcd(132121, 798768) = 1."
+    - name: "cubicEnvelope_sos_identity"
+      informal: "C1.2: Exact cubic SOS identity F(x, 125/258) - 8257/49923 = -(1/6)(x - 25/129)^2(x + 50/129)."
+    - name: "cubicEnvelope_le_shitovConst"
+      informal: "C1.2: For all x >= 0, cubicEnvelope x (125/258) <= 8257/49923."
+    - name: "cubicEnvelope_eq_shitovConst_iff"
+      informal: "C1.2: For x >= 0, cubicEnvelope x (125/258) = 8257/49923 iff x = 25/129."
+    - name: "lemma3_upper_sos_identity"
+      informal: "C1.3: Exact SOS identity on the upper branch of the p-step Lemma 3 bound."
+    - name: "lemma3_barrier_all_z"
+      informal: "C1.3: For all y in [25/129, 125/258] and all z, y^2/2 <= lemma3Bound y z (strict for z < 25/129)."
+    - name: "primalS_sum_le_rho"
+      informal: "C1.4: Primal weight vector primalS k is feasible (sum <= 50k) for all k >= 1."
+    - name: "primalCubicRatio_closed_form"
+      informal: "C1.4: Exact closed form of primalCubicRatio k for all k >= 1."
+    - name: "primalCubicRatio_k20"
+      informal: "C1.4: At k = 20 (n = 5160), primalCubicRatio 20 = 45449829331/274776192000 > 8257/49923 > 8256/49923."
+    - name: "primalCubicRatio_approaches_shitovConst"
+      informal: "C1.4: primalCubicRatio k > 8257/49923 for all k >= 1 and for every rational eps > 0 some k >= 1 satisfies primalCubicRatio k < 8257/49923 + eps (tail convergence follows with primalCubicRatio_closed_form)."
+    - name: "floor_as24ClosedRat"
+      informal: "C2.1: floor((8257/49923) n^3 + (1/5) n^2) = (41285 n^3 + 49923 n^2) / 249615."
+    - name: "as24_crossover_158_159"
+      informal: "C2.1: Exact values at n = 158 (657361 > 657358) and n = 159 (669889 < 669919)."
+    - name: "as24_small_ge_pinFrankl"
+      informal: "C2.1: pinFrankl n <= as24ClosedPoly n for all 1 <= n <= 158."
+    - name: "as24_lt_pinFrankl_ge_159"
+      informal: "C2.1: as24ClosedPoly n < pinFrankl n for all n >= 159."
+    - name: "three_regime_crossover_1101"
+      informal: "C2.1: Coarse +(7/5) n^2 polynomial crosses Pin-Frankl permanently at n = 1101."
+    - name: "szykula_crossover_724"
+      informal: "C2.1: Szykula Theorem 11 polynomial crosses Pin-Frankl permanently at n = 724."
+    - name: "as24_theorem_1_2_sinkfree_ge_159"
+      informal: "C2.2: Every SinkFreeCorankProfile n (n >= 159) satisfies P.totalReset <= as24ClosedPoly n."
+    - name: "rystsov_le_as24ClosedPoly"
+      informal: "C2.2: For all n >= 2, n(n - 1)/2 <= as24ClosedPoly n."
+    - name: "as24_theorem_1_2_all_n"
+      informal: "C2.2: Combined 3-regime cubic bound summary across small n, sink DFAs, SinkFreeCorankProfile (n >= 159), and Pin-Frankl crossover."
+    - name: "as24_refute_one_sixth_at_1000"
+      informal: "C2.3: At n = 1000, floor(dualUpperBound 1000 200 200 484) = 165566213 > 165561374 = oneSixthPoly 1000."
+    - name: "exists_pivot_coords"
+      informal: "C3.1: Every subspace V <= Q^n extends any independent pivot set P to a pivot set I of size finrank V with injective coordinate restriction."
+    - name: "card_zeroOne_in_submodule_le"
+      informal: "C3.1: Odlyzko bound |V cap {0,1}^n| <= 2^(finrank V)."
+    - name: "card_nonzero_zeroOne_in_submodule_le"
+      informal: "C3.1: Nonzero pivot bound |V cap ({0,1}^n \\ {0})| <= 2^(finrank V) - 1."
+    - name: "cor2A_dim_norm0_ge"
+      informal: "C3.1: Any j distinct proper nonempty subsets of Fin n satisfy floor(log2(j + 1)) <= finrank(norm0)."
+    - name: "cor2B_dim_zeroAt_ge"
+      informal: "C3.1: Any j >= 1 distinct subsets containing q satisfy ceil(log2 j) <= finrank(span cap {x_q = 0})."
+    - name: "pow2_distinct_sizes_sum"
+      informal: "C3.2: Exact size sum of {2, ..., 2^m - 1} exceeds (2^(m-1) - 1) 2^m for all m >= 2."
+    - name: "pow2_complement_sum_parity_sharpening"
+      informal: "C3.2: For m >= 2, any 2^m - 2 proper subsets of Fin (2^m) with pairwise distinct sizes in {2, ..., 2^m - 1} satisfy m <= finrank(norm0)."
+    - name: "c5_forward_induction_collision"
+      informal: "C3.3: On C_5, false maps {0,1,2,3} to {1,2,3}, and {{0,1,2,3}, {1,2,3}} is closed under any 1-letter step whose image omits state 3 or shrinks cardinality."
+    - name: "eulerianBound_eq_sum"
+      informal: "C3.3: Exact closed-form sum identity for eulerianBound n (n >= 3)."
+    - name: "avoidingBound_eq_sum"
+      informal: "C3.3: Exact closed-form sum identity for avoidingBound n (n >= 4)."
+    - name: "eulerianBound_lt_kari"
+      informal: "C3.3: eulerianBound n < (n - 1)(n - 2) + 1 for all n >= 5."
+    - name: "avoidingBound_lt_szykula"
+      informal: "C3.3: avoidingBound n < (n - 1)(n - 2) + 2 for all n >= 5."
+    - name: "eulerianBoundPow2_values"
+      informal: "C3.3: Exact power-of-two table values at n = 4, 8, 16, 32 (6, 38, 190, 862)."
+    - name: "isPseudoEulerian_of_isEulerian"
+      informal: "C3.4: Every Eulerian DFA over a nonempty finite alphabet is pseudo-Eulerian."
+    - name: "pseudo_eulerian_reset_threshold_le"
+      informal: "C3.4: Every synchronizing pseudo-Eulerian n-state DFA (n >= 3) satisfies rt(A) <= eulerianBoundPow2 n."
+    - name: "eulerian_reset_threshold_le"
+      informal: "C3.4: Every synchronizing Eulerian n-state DFA (n >= 3, nonempty alphabet) satisfies rt(A) <= eulerianBoundPow2 n."
+    - name: "strongly_connected_avoiding_threshold_le"
+      informal: "C3.4: Every strongly connected synchronizing n-state DFA (n >= 4) and state q satisfy at(A, q) <= avoidingBound n."
+    - name: "cerny_upper_bound"
+      informal: "C4.1: rt(C_n) <= (n - 1)^2 for all n >= 2."
+    - name: "wielandt_upper_bound"
+      informal: "C4.1: rt(W_n) <= n^2 - 3n + 3 for all n >= 3."
+    - name: "rystsov_sink_reset_threshold_le"
+      informal: "C5.1: Every synchronizing n-state DFA (n >= 2) with a sink state satisfies rt(A) <= n(n - 1)/2."
+    - name: "rystsovSinkDFA_exact_rt"
+      informal: "C5.1: Rystsov's (n - 1)-letter sink witness achieves exact rt = n(n - 1)/2 for all n >= 2."
+    - name: "cmaxCerny_two"
+      informal: "C4.3: cmaxCerny n 2 = n(n - 1)/2 for all n >= 2."
+    - name: "cmaxCerny_sub_cmaxWielandt"
+      informal: "C4.3: cmaxCerny n k = cmaxWielandt n k + (n / k - 1) for all 2 <= k <= n."
+    - name: "cerny_ext_exact"
+      informal: "C4.1: Exact extension threshold e_max(C_n, s) = n for all n >= 2 and 1 <= s < n."
+    - name: "wielandt_ext_exact"
+      informal: "C4.1: Exact extension threshold e_max(W_n, s) = n for all n >= 3 and 1 <= s < n."
+    - name: "wielandt_avoiding_exact"
+      informal: "C4.1: Exact avoiding threshold at(W_n, s) = s + 1 for all n >= 3 and s : Fin n."
+    - name: "frobeniusNotInSemigroup"
+      informal: "C4.2: Sylvester-Frobenius number n^2 - 3n + 1 is not in <n - 1, n> for all n >= 3."
+    - name: "wielandt_exact_rt"
+      informal: "C4.2: Exact reset threshold rt(W_n) = n^2 - 3n + 3 for all n >= 3."
+    - name: "cerny_cmax_exact"
+      informal: "C4.3: Exact all-(n, k) compression threshold c_max(C_n, k) = cmaxCerny n k for n >= 2, 2 <= k <= n."
+    - name: "wielandt_cmax_exact"
+      informal: "C4.3: Exact all-(n, k) compression threshold c_max(W_n, k) = cmaxWielandt n k for n >= 3, 2 <= k <= n."
+    - name: "cerny_rank_wall_barrier"
+      informal: "C4.3: Rank-wall barrier (n - 1)^2 < sum_{k=2}^n cmaxCerny n k for all n >= 4."
+    - name: "eul4Witness1_isEulerian"
+      informal: "C5.2: eul4Witness1 is Eulerian."
+    - name: "eul4Witness1_exact_rt"
+      informal: "C5.2: eul4Witness1 has exact reset threshold 5."
+    - name: "eul4Witness2_isEulerian"
+      informal: "C5.2: eul4Witness2 is Eulerian."
+    - name: "eul4Witness2_exact_rt"
+      informal: "C5.2: eul4Witness2 has exact reset threshold 5."
+    - name: "tern3AvoidWitness_exact_at_and_rt"
+      informal: "C5.2: tern3AvoidWitness has exact avoiding threshold 4 at state 0 and exact reset threshold 3."
+    - name: "eul6Witness_isEulerian"
+      informal: "C5.2: eul6Witness is Eulerian."
+    - name: "eul6Witness_exact_rt"
+      informal: "C5.2: eul6Witness has exact reset threshold 14."
+    - name: "martyugin7Witness_isEulerian"
+      informal: "C5.2: martyugin7Witness is Eulerian."
+    - name: "martyugin7Witness_exact_rt"
+      informal: "C5.2: martyugin7Witness has exact reset threshold 22."
+    - name: "sink5Witness_sink_and_exact_rt"
+      informal: "C5.2: sink5Witness has sink state 0 and exact reset threshold 9."
+    - name: "sink6Witness_sink_and_exact_rt"
+      informal: "C5.2: sink6Witness has sink state 0 and exact reset threshold 13."
+    - name: "kari6_corank4_threshold_eq_17"
+      informal: "C5.3: Kari's 6-state automaton K_6 has exact corank-4 (rank <= 2) threshold lambda_4(K_6) = 17."
+    - name: "kari6_exact_rt"
+      informal: "C5.3: Kari's 6-state automaton K_6 has exact reset threshold rt(K_6) = 25."
+    - name: "kari6_corank_profile"
+      informal: "C5.3: Kari's 6-state automaton K_6 has exact corank threshold profile (0, 1, 4, 9, 17, 25)."
+    - name: "binary_sink2_max_reset_threshold_eq_1"
+      informal: "C5.4: Every synchronizing 2-state binary sink DFA has reset threshold <= 1, and some 2-state binary sink DFA attains exact reset threshold 1."
+    - name: "binary_sink3_max_reset_threshold_eq_3"
+      informal: "C5.4: Every synchronizing 3-state binary sink DFA has reset threshold <= 3, and some 3-state binary sink DFA attains exact reset threshold 3."
+    - name: "binary_sink4_max_reset_threshold_eq_6"
+      informal: "C5.4: Every synchronizing 4-state binary sink DFA has reset threshold <= 6, and some 4-state binary sink DFA attains exact reset threshold 6."
+    - name: "binary_sink5_reset_threshold_le_9"
+      informal: "C5.4: Every synchronizing 5-state binary DFA with a sink state has reset threshold at most 9."
+    - name: "binary_sink5_max_reset_threshold_eq_9"
+      informal: "C5.4: Every synchronizing 5-state binary sink DFA has reset threshold <= 9, and some 5-state binary sink DFA attains exact reset threshold 9."
+    - name: "szykula_lemma2"
+      informal: "C6.1: Unconditional Szykula (2018) Lemma 2 on arbitrary finite DFAs via pushforward Krylov subspace chain."
+    - name: "pin_frankl_dfa_bound"
+      informal: "C6.1: DFA-level Pin-Frankl bound rt(A) <= pinFrankl n for all n >= 1, conditional solely on atomic FranklSubsetCompBound and PinRank3Bound."
+    - name: "as24_sinkfree_dfa_bound_ge_159"
+      informal: "C6.1: DFA-level explicit cubic bound rt(A) <= as24ClosedPoly n for synchronizing sink-free DFAs (n >= 159), conditional solely on atomic FranklSubsetCompBound."
+    - name: "as24_dfa_bound_all_n"
+      informal: "C6.1: Unified DFA-level explicit cubic bound rt(A) <= as24ClosedPoly n across all synchronizing DFAs (n >= 1), conditional solely on atomic FranklSubsetCompBound."
+    - name: "b3_full_profile"
+      informal: "C6.2: Exact B_3 profile (n = 3, binary): rt = 4, rank = (0, 1, 4), c_max = (3, 1), e_max = (2, 3), at = (3, 2, 1)."
+    - name: "t31_full_profile"
+      informal: "C6.2: Exact T_{3,1} profile (n = 3, ternary): rt = 4, rank = (0, 1, 4), c_max = (3, 1), e_max = (2, 3), at = (2, 1, 3)."
+    - name: "t32_full_profile"
+      informal: "C6.2: Exact T_{3,2} profile (n = 3, ternary): rt = 4, rank = (0, 1, 4), c_max = (3, 1), e_max = (3, 3), at = (3, 2, 1)."
+    - name: "cpr4_full_profile"
+      informal: "C6.2: Exact CPR_4 profile (n = 4, binary): rt = 9, rank = (0, 1, 4, 9), c_max = (6, 3, 1), e_max = (4, 4, 6), at = (6, 2, 3, 1)."
+    - name: "t41_full_profile"
+      informal: "C6.2: Exact T_{4,1} profile (n = 4, ternary): rt = 9, rank = (0, 1, 4, 9), c_max = (6, 3, 1), e_max = (3, 4, 6), at = (3, 6, 2, 1)."
+    - name: "t42_full_profile"
+      informal: "C6.2: Exact T_{4,2} profile (n = 4, ternary): rt = 9, rank = (0, 1, 4, 9), c_max = (6, 3, 1), e_max = (3, 4, 4), at = (4, 1, 3, 2)."
+    - name: "roman5_full_profile"
+      informal: "C6.2: Exact R_5 profile (n = 5, ternary): rt = 16, rank = (0, 1, 4, 9, 16), c_max = (9, 6, 3, 1), e_max = (3, 4, 7, 7), at = (2, 1, 6, 3, 7)."
+    - name: "kari6_comp_ext_avoid_profile"
+      informal: "C6.2: Exact K_6 compression/extension/avoiding profile (n = 6, binary): c_max = (11, 8, 6, 3, 1), e_max = (4, 4, 7, 8, 8), at = (7, 8, 6, 3, 1, 2)."

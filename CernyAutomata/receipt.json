@@ -1325,7 +1325,6 @@
       }
     ]
   },
-  "fidelity_evidence_sha256": "d73c9935c44a3c5b528f60bde04181261f41b6d96060090c1898015392443be6",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -6065,13 +6064,11 @@
         "statement": "∃ (n : ℕ) (q : Fin n) (ℱ : Finset (Finset (Fin n))) (_ : ℱ.Nonempty) (_ : ∀ S ∈ ℱ, q ∈ S), True"
       }
     ],
-    "bridges": [],
-    "packet_sha256": "5b746808b9ac94eeefbd5ee65a83c50be7c32e64450d69fa5392b783d01b3d06"
+    "bridges": []
   },
   "target": "CernyAutomata",
   "spec_file": "Challenge.lean",
   "sanity_file": "CernyAutomata/Sanity.lean",
-  "source_doc": "lean/sources/claims.md",
   "source_files": 26,
   "sources_sha256": "b8abadf9f64bfed06935662a751dcdde510c9968a1f30aac2180169701d0b768",
   "per_file_sha256": {
@@ -7885,8 +7882,7 @@
   "fidelity_mode": true,
   "fidelity_graded": true,
   "audit": {
-    "ok": true,
-    "file": "audit.md"
+    "ok": true
   },
   "sanity": {
     "ok": true,

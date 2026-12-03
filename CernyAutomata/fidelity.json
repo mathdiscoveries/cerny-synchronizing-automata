@@ -2,17 +2,11 @@
   "schema_version": 2,
   "target": "CernyAutomata",
   "spec_module": "Challenge",
-  "source_doc": "sources/claims.md",
   "sources_sha256": "b8abadf9f64bfed06935662a751dcdde510c9968a1f30aac2180169701d0b768",
-  "packet_sha256": "5b746808b9ac94eeefbd5ee65a83c50be7c32e64450d69fa5392b783d01b3d06",
-  "first_reading_sha256": "15a84b862e1c5436906ab3f5d5fe080d2c0e3963a8473223db4d20f1833119d2",
-  "backtranslation_sha256": "a38336cbcc5064b20363f99f97c57a538b43fc807276eec221bfcaeaf532791e",
   "auditors": [
     {
       "verdict": "PASS",
-      "blocking_reds": 0,
-      "first_reading_sha256": "15a84b862e1c5436906ab3f5d5fe080d2c0e3963a8473223db4d20f1833119d2",
-      "backtranslation_sha256": "a38336cbcc5064b20363f99f97c57a538b43fc807276eec221bfcaeaf532791e"
+      "blocking_reds": 0
     }
   ],
   "scope": "All 86 compared theorem statements are exact. E1–E5 track five unformalized barriers. The six audited documents accurately attribute the binary sink replay, subclass bound evaluations and arbitrary-alphabet classifications.",
@@ -27,8 +21,7 @@
       "lean_statement_sha256": "b1ef60aa77bdf0a7d93ad35d39e623d11357babae6bdf9e777d431f50c348c00",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Both terms use rational division. The factor 2 multiplies 15625 in the numerator."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C02",
@@ -39,8 +32,7 @@
       "lean_statement_sha256": "08ca69f848fab97815e5837213e1031ae95c94bca678aae1d3377bd122c5b869",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The unreduced numerator is 132112 and the denominator is 798768."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C03",
@@ -51,8 +43,7 @@
       "lean_statement_sha256": "fbae2e3c2064e2ab13512cdc5a6db65d422b9254e38436f2f3a0a15286a1d34b",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The equality evaluates the defined product g(1/2−g) at the fixed rational g."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C04",
@@ -63,8 +54,7 @@
       "lean_statement_sha256": "b2baaca7acbdc1ffe09e893086c9b7effc6f7f0cb7ebea04eff377ec45cc4e5b",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The transposed numerator 132121 occurs in a disequality on ℚ."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C05",
@@ -75,8 +65,7 @@
       "lean_statement_sha256": "f63073d1e9477d94fe2e490f2519860c090e26dda4e2d4ba45defdab05a5a0e8",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Both natural gcd evaluations appear, in the order 16 and 1."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C06",
@@ -87,8 +76,7 @@
       "lean_statement_sha256": "481d34abc1a468d075fc73131a3ed5ac9a94089bf3d00a509c8407b75b6ad776",
       "nonvacuous_witness": "CernyAutomata.cubicEnvelope_sos_identity_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The factorization uses a signed difference and holds for every rational x."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C07",
@@ -99,8 +87,7 @@
       "lean_statement_sha256": "ecaf7649653498687baa7b7350c4ec6e87fa978689794a21b49f6685ec899c67",
       "nonvacuous_witness": "CernyAutomata.cubicEnvelope_le_shitovConst_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The upper bound includes x = 0 and fixes g at shitovG."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C08",
@@ -111,8 +98,7 @@
       "lean_statement_sha256": "978be8617eeba9b1e898fea590477bb722767d1a8dc7e92994b84e32b07efeec",
       "nonvacuous_witness": "CernyAutomata.cubicEnvelope_eq_shitovConst_iff_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The equality characterization is bidirectional on the nonnegative rational half-line."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C09",
@@ -123,8 +109,7 @@
       "lean_statement_sha256": "977c992e023c660cd9990b7417e144c6d3016d5b40df372ae1d74f5f1a7da2f8",
       "nonvacuous_witness": "CernyAutomata.lemma3_upper_sos_identity_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The local u is (2y−x₀)/4. The identity has no sign restriction on y or z."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C10",
@@ -135,8 +120,7 @@
       "lean_statement_sha256": "3f4acbce4cf698832f7972a01f06770547579bec2ad006a9627c4e778d2213d2",
       "nonvacuous_witness": "CernyAutomata.lemma3_barrier_all_z_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Both y endpoints are included. The extra strict inequality requires z < x₀."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C11",
@@ -147,8 +131,7 @@
       "lean_statement_sha256": "2b157069bfe17e56ea022ce98b83b99358ee7a4d5dff874faaea29dac0e8a169",
       "nonvacuous_witness": "CernyAutomata.primalS_sum_le_rho_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The sum includes 50k and excludes 125k, with k ≥ 1 and rational weights."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C12",
@@ -159,8 +142,7 @@
       "lean_statement_sha256": "6ee136d846a9d4df9ff4b433fa62df315d6ead109908e5074a79a09cfd5ee94c",
       "nonvacuous_witness": "CernyAutomata.primalCubicRatio_closed_form_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "All occurrences of k in the correction term are rational casts and k ≥ 1."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C13",
@@ -171,8 +153,7 @@
       "lean_statement_sha256": "6fe9a6f3498e5dc5bff56556e805145d956c4ba83caf661fbadd7f92018c3cfc",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "At k = 20 the exact rational value and both strict lower comparisons appear."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C14",
@@ -183,8 +164,7 @@
       "lean_statement_sha256": "b07136078ba8d5844cb0f05a8ecf15637791da3b1529bf89239c78befb5ad67b",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Every positive k gives strict excess. The second clause chooses one k for each positive rational ε."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C15",
@@ -195,8 +175,7 @@
       "lean_statement_sha256": "4562803bc33d7af4d70603bb38109cd0379390bbfb53ea72102bcaa95dc180fe",
       "nonvacuous_witness": "CernyAutomata.floor_as24ClosedRat_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The floor is integer-valued and the natural polynomial quotient is cast to ℤ, including at zero."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C16",
@@ -207,8 +186,7 @@
       "lean_statement_sha256": "3449a8661710e489029864b8bce98d002685870a1111a397d26ce6151cfcf8ba",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The two pairs of values agree in polynomial-then-Pin order at 158 and 159."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C17",
@@ -219,8 +197,7 @@
       "lean_statement_sha256": "bb66c35ad7a94644119caf32807a5c406ef9cc2e588aeb2ac0b708bae6a26926",
       "nonvacuous_witness": "CernyAutomata.as24_small_ge_pinFrankl_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The full interval is 1 through 158 inclusive and equality is permitted."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C18",
@@ -231,8 +208,7 @@
       "lean_statement_sha256": "105bcc72daa6db1e7086cb3acbae9a830f8b8e9c4a26ecbdb4a6815d6c45aa99",
       "nonvacuous_witness": "CernyAutomata.as24_lt_pinFrankl_ge_159_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Strict improvement extends to every n from 159 upward."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C19",
@@ -243,8 +219,7 @@
       "lean_statement_sha256": "f575524927832f1066ec577ced178225ca2c7a1706f9da45d6cac544625cde7d",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The isolated non-strict comparison at 1100 precedes universal strict improvement from 1101."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C20",
@@ -255,8 +230,7 @@
       "lean_statement_sha256": "63cbc5e987c929596af3cb7a653961ec1b5ef55beae8aa5264e9a6c70bcee438",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The isolated non-strict comparison at 723 precedes universal strict improvement from 724."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C21",
@@ -267,8 +241,7 @@
       "lean_statement_sha256": "cbf2137e75a1a23ca7f7ad717704a4fa2321e7baa9ccb730b005b060de3a034a",
       "nonvacuous_witness": "CernyAutomata.as24_theorem_1_2_sinkfree_ge_159_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The bound applies to every profile at n ≥ 159 and sums its gaps through index n−2."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C22",
@@ -279,8 +252,7 @@
       "lean_statement_sha256": "d80c3b5b475cb1ee0c04419d2c54ee22baf2bc66a98b7b5ca8c7a1eb4bb024f3",
       "nonvacuous_witness": "CernyAutomata.rystsov_le_as24ClosedPoly_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The triangular number comparison starts at n = 2."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C23",
@@ -291,8 +263,7 @@
       "lean_statement_sha256": "43cdad2eed37e179919a8964eec13c86a02dd2c959da92688a4f31df60b81eb4",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "All four conjuncts agree, including the sink arithmetic and the profile premise in the large-n clause."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C24",
@@ -303,8 +274,7 @@
       "lean_statement_sha256": "930141591bbd6bfc889ec0b305cadb368b6607410f435ec912441365eb11d71e",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The natural quotient is 484. Both integer floor comparisons concern the uncapped dual at (1000,200,200,484)."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C25",
@@ -315,8 +285,7 @@
       "lean_statement_sha256": "b7a83eae0382f5e989199dda054b21980617fb82c257f0a69ab49caa8d1c2931",
       "nonvacuous_witness": "CernyAutomata.exists_pivot_coords_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The independent prescribed coordinates lie in I. Restriction is injective on V and the size of I is exactly its rational dimension."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C26",
@@ -327,8 +296,7 @@
       "lean_statement_sha256": "01b8c59c17dc599ea86f3f677a0614127cc0efe04162e3871e1655a911e12578",
       "nonvacuous_witness": "CernyAutomata.card_zeroOne_in_submodule_le_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The finite family consists of distinct binary-valued vectors in V, with zero allowed."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C27",
@@ -339,8 +307,7 @@
       "lean_statement_sha256": "0c69f063d6a0fe0e456961189970a53162026ff95b4dcbfd79429bf40878a643",
       "nonvacuous_witness": "CernyAutomata.card_nonzero_zeroOne_in_submodule_le_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Removing the zero vector gives 2^dim(V)−1, including dimension zero."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C28",
@@ -351,8 +318,7 @@
       "lean_statement_sha256": "64db727f9ef8e65cbb604d41abaf0f1527449d483ede450204e55fa20cf5842e",
       "nonvacuous_witness": "CernyAutomata.cor2A_dim_norm0_ge_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The all-ones vector is inserted before the span and the floor log takes |ℱ|+1. The family itself may be empty."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C29",
@@ -363,8 +329,7 @@
       "lean_statement_sha256": "235819dd0f26327999c666300652bbbc071eafac97551fea59212fe5a958d7d3",
       "nonvacuous_witness": "CernyAutomata.cor2B_dim_zeroAt_ge_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "A nonempty family of sets containing q supplies the ceiling log of its size. The intersection imposes zero at q."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C30",
@@ -375,8 +340,7 @@
       "lean_statement_sha256": "2b891a6e4e33eceb0e09a3c7025df3a5201005bea9011c5893e07269a3fce895",
       "nonvacuous_witness": "CernyAutomata.pow2_distinct_sizes_sum_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The half-open size interval and both the exact sum and its strict excess agree."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C31",
@@ -387,8 +351,7 @@
       "lean_statement_sha256": "e294715215e5d7712341848b3a658ea26b791602e361fcac50754ad870539875",
       "nonvacuous_witness": "CernyAutomata.pow2_complement_sum_parity_sharpening_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The family has N−2 members with injective sizes in [2,N). The claimed lower bound on dimension is m."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C32",
@@ -399,8 +362,7 @@
       "lean_statement_sha256": "f98d0b0657a9e8339eb5f5167ad6e45e5faf65fe60ca7dc64976c3ce54d888ba",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The closure clause applies to either letter from either of the two named subsets, with the omission-or-shrink antecedent."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C33",
@@ -411,8 +373,7 @@
       "lean_statement_sha256": "ebab1d9cbc27133e849c83bd532fa5bfd0e97d40a78a724d24e291148d31455c",
       "nonvacuous_witness": "CernyAutomata.eulerianBound_eq_sum_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The floor-log summands use j+1 for 1 ≤ j < n−1 and the initial term is 1."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C34",
@@ -423,8 +384,7 @@
       "lean_statement_sha256": "19b2ce85398c28cb02302a5cbea94ef1eb66042891b0b537771f3b5462d2646c",
       "nonvacuous_witness": "CernyAutomata.avoidingBound_eq_sum_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The ceiling-log summands use j for 2 ≤ j < n−1 and the initial terms are 2+(n−1)."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C35",
@@ -435,8 +395,7 @@
       "lean_statement_sha256": "4d04f7742e0a1042ad76a979e60d924f576ec1c4e9c4758dc30cc197ed43ff7b",
       "nonvacuous_witness": "CernyAutomata.eulerianBound_lt_kari_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The strict comparison uses the unsharpened Eulerian bound and additive constant 1 for n ≥ 5."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C36",
@@ -447,8 +406,7 @@
       "lean_statement_sha256": "33664da7e09c34626e4cfab3b40856251674905b5092bac42df603dc1ffd0a3f",
       "nonvacuous_witness": "CernyAutomata.avoidingBound_lt_szykula_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The strict comparison uses the avoiding bound and additive constant 2 for n ≥ 5."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C37",
@@ -459,8 +417,7 @@
       "lean_statement_sha256": "7fb7fdff0c1dabf99f27b37b5ccd1ada13925862c70bbdd22b89e67e1c0276a8",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The unsharpened/sharpened pairs agree at all four arguments 4, 8, 16 and 32."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C38",
@@ -471,8 +428,7 @@
       "lean_statement_sha256": "e675bd31a08bd3aa8ef2a21f2b78f549146d15129119b4977113beba336cdf91",
       "nonvacuous_witness": "CernyAutomata.isPseudoEulerian_of_isEulerian_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Finite nonempty letters allow the positive normalized weights. There is no synchronizing premise."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C39",
@@ -483,8 +439,7 @@
       "lean_statement_sha256": "ee65347e06b617ac4f43678ffbfcc1b4f985b7d39ba9bbdd7e2a8525413c2ad0",
       "nonvacuous_witness": "CernyAutomata.pseudo_eulerian_reset_threshold_le_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The n ≥ 3 reset bound assumes a finite alphabet, rational pseudo-Eulerian weights and synchronization."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C40",
@@ -495,8 +450,7 @@
       "lean_statement_sha256": "d2d69d58a14a94d98ed2e2a636216050463c6bdae6101076423d097cf86809b6",
       "nonvacuous_witness": "CernyAutomata.eulerian_reset_threshold_le_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The ordinary Eulerian version explicitly assumes a finite nonempty alphabet, n ≥ 3 and synchronization."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C41",
@@ -507,8 +461,7 @@
       "lean_statement_sha256": "cc8755d7fc54fae08c560a4ae3d81217eb76fad38a2e31ef68dfa9ef348bb3ef",
       "nonvacuous_witness": "CernyAutomata.strongly_connected_avoiding_threshold_le_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "For n ≥ 4, each target q has its own avoiding word. Strong connectivity and synchronization are both required."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C42",
@@ -519,8 +472,7 @@
       "lean_statement_sha256": "4cb6e9c488fa5e479d0dbabad0303fe7743deb8279c520f595fdd7bce56fc69d",
       "nonvacuous_witness": "CernyAutomata.cerny_upper_bound_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The quadratic upper bound concerns the specified Černý family for all n ≥ 2."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C43",
@@ -531,8 +483,7 @@
       "lean_statement_sha256": "b79233e403ec03cb8b2358cb5d4414aa036c3c61e74071989ad7be4bc8a29199",
       "nonvacuous_witness": "CernyAutomata.wielandt_upper_bound_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The Wielandt upper bound starts at n = 3, where the length ceiling equals 3."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C44",
@@ -543,8 +494,7 @@
       "lean_statement_sha256": "fb4a773dd028c6c7df7e0f82227af1d15489138fd33b044767d6fd1f5adcb6d7",
       "nonvacuous_witness": "CernyAutomata.rystsov_sink_reset_threshold_le_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The fixed sink and synchronizing hypotheses allow any alphabet and any finite Q of size at least two."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C45",
@@ -555,8 +505,7 @@
       "lean_statement_sha256": "346f760083438bd77a52811ac807424a8f44a5f7534d993bcfacf22fb5ca30aa",
       "nonvacuous_witness": "CernyAutomata.rystsovSinkDFA_exact_rt_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The concrete Rystsov family attains the triangular threshold and excludes every shorter reset word."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C46",
@@ -567,8 +516,7 @@
       "lean_statement_sha256": "e9145cd2a3cd9e4b4e5512b5faa3aa55d7a2e3ac1f80fb7618ef40bec13fd47e",
       "nonvacuous_witness": "CernyAutomata.cmaxCerny_two_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The pair-compression formula specializes k to 2 and allows n = 2."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C47",
@@ -579,8 +527,7 @@
       "lean_statement_sha256": "2e346c4736a374bfe5f93cc0b6d9ca1ca161c6a84be8b78955d9bc7c15cb3845",
       "nonvacuous_witness": "CernyAutomata.cmaxCerny_sub_cmaxWielandt_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "On 2 ≤ k ≤ n the difference is floor(n/k)−1, including zero when k=n."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C48",
@@ -591,8 +538,7 @@
       "lean_statement_sha256": "53695cabfff5e7a5f669b7a106068cf713046db94233f335e215f6f2a6cc3c2e",
       "nonvacuous_witness": "CernyAutomata.cerny_ext_exact_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The universal extension bound is attained on the prefix of each size 1 ≤ s < n, with a matching lower bound."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C49",
@@ -603,8 +549,7 @@
       "lean_statement_sha256": "bfb35e921f634573c257b342fb997faf5479b92e0c55c5abdfe4132f09fdf2bf",
       "nonvacuous_witness": "CernyAutomata.wielandt_ext_exact_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "For Wielandt the same three extension clauses cover each proper nonempty size for n ≥ 3."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C50",
@@ -615,8 +560,7 @@
       "lean_statement_sha256": "10060238cc5acc165c0f9504941a60b6ecdf6f3f85bc47cfc6b3d6c0d7835058",
       "nonvacuous_witness": "CernyAutomata.wielandt_avoiding_exact_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The target index is cast to ℕ before adding one, so the last state's shortest avoiding word has length n."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C51",
@@ -627,8 +571,7 @@
       "lean_statement_sha256": "13489cc076e2cbac1de08c10c0c4763d611ead4ca2b013e10b65fcbd72071f51",
       "nonvacuous_witness": "CernyAutomata.frobeniusNotInSemigroup_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Every pair of nonnegative coefficients is excluded, including zero coefficients and n = 3."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C52",
@@ -639,8 +582,7 @@
       "lean_statement_sha256": "1a0897bc6536924ee88460cd2c25ba37b0b10267dfa95a7b9749930253048cd3",
       "nonvacuous_witness": "CernyAutomata.wielandt_exact_rt_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The exact Wielandt reset length includes both attainment and minimality for each n ≥ 3."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C53",
@@ -651,8 +593,7 @@
       "lean_statement_sha256": "c40b741380d897f0b7b5906fe865d75f2d3694ae5503f5316c32e525db1ecc73",
       "nonvacuous_witness": "CernyAutomata.cerny_cmax_exact_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "For each admissible size, every subset can be compressed within the formula and some subset needs that many letters."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C54",
@@ -663,8 +604,7 @@
       "lean_statement_sha256": "9c8fb882e5ecf7bd7fe84f78fb1f77c5711f3f43056597772cc87d568d29e333",
       "nonvacuous_witness": "CernyAutomata.wielandt_cmax_exact_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Both max–min directions apply to Wielandt, including the full set at k = n and the endpoint n = 3."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C55",
@@ -675,8 +615,7 @@
       "lean_statement_sha256": "ff22a15a6f16728ae0a46682471b8f26f41fe878278612483c6c2632f3feadcf",
       "nonvacuous_witness": "CernyAutomata.cerny_rank_wall_barrier_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The inclusive sum over sizes 2 through n strictly exceeds (n−1)² for n ≥ 4."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C56",
@@ -687,8 +626,7 @@
       "lean_statement_sha256": "81f2c2ae04b764e7ed1176aee8d11a7289d172764643a7a43fb705aaa42e5f6f",
       "nonvacuous_witness": "CernyAutomata.eul4Witness1_isEulerian_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Expanding the Eulerian predicate counts both incoming letters at each target of the first four-state table."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C57",
@@ -699,8 +637,7 @@
       "lean_statement_sha256": "755abaf0e11a88a357fcc55858c272f49a5d9b10d0cc5418539cb52983f59049",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The first four-state table has a reset word of length 5 and excludes all shorter words."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C58",
@@ -711,8 +648,7 @@
       "lean_statement_sha256": "7c5b6f02920fb30f246728cfdca99b508de1b8ab4b6b02f24ad34cb7ea8b68ca",
       "nonvacuous_witness": "CernyAutomata.eul4Witness1_isEulerian_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The test ranges over the targets of the second four-state table. C56 supplies its shared witness type."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C59",
@@ -723,8 +659,7 @@
       "lean_statement_sha256": "d3e739933470239691ab3e35a307ef6dd4fcc867e74644417c2456e3765df007",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The second four-state table has the same attained minimum of 5."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C60",
@@ -735,8 +670,7 @@
       "lean_statement_sha256": "0599cb71a344120a6d434bcf01990b9396549c4e00e10bb83dec2ead42538026",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Avoiding state 0 takes four letters and resetting takes three, both on the specified ternary table."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C61",
@@ -747,8 +681,7 @@
       "lean_statement_sha256": "44c2e6a80f926fbf90940b8b0eacf5f41e130578a1e7682bb0e39acbcaf86a5e",
       "nonvacuous_witness": "CernyAutomata.eul6Witness_isEulerian_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Indegrees are summed over both letters at each of the six targets."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C62",
@@ -759,8 +692,7 @@
       "lean_statement_sha256": "cf2b28fe826548d739b530248c38d9733151263a8432efebd198bbc13d30ad38",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Fourteen is the least full-state singleton-image length for the six-state Eulerian example."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C63",
@@ -771,8 +703,7 @@
       "lean_statement_sha256": "e49273901ba379f16f0fa56f338a6108a0af7904e04e635f27705a9533a7a3fa",
       "nonvacuous_witness": "CernyAutomata.martyugin7Witness_isEulerian_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The Eulerian condition is checked for the named seven-state binary table."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C64",
@@ -783,8 +714,7 @@
       "lean_statement_sha256": "5fe33aa391e6979a3fe68e8a52285c77a6e72f6f1f7a534ac174f73106918282",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Twenty-two is the least reset length for this individual seven-state table."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C65",
@@ -795,8 +725,7 @@
       "lean_statement_sha256": "cb03f46a9fa6f4d5c9849c2f32f8650fd26699090c284f447565eb367cb802f6",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Both letters fix state zero in the same five-state automaton whose exact threshold is nine."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C66",
@@ -807,8 +736,7 @@
       "lean_statement_sha256": "a54eb363c1cc03f5fa9a9904ec547b5facd6658a3b1e6b8f128ea4ee3de9026c",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The six-state example has sink zero and shortest reset length thirteen. It proves attainment on one automaton."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C67",
@@ -819,8 +747,7 @@
       "lean_statement_sha256": "8045c9453fc5f4cffecf5f1619555e9cca3e66a07643dbc5672b3bd0166dd954",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Rank at most two on six states means corank at least four. The shortest length 17 exceeds 16."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C68",
@@ -831,8 +758,7 @@
       "lean_statement_sha256": "c2a0dfef28a0bfb0d544560ae91d1a2124ad24779b22aa36e68250e0f63c28e5",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The Kari reset word exists at length 25 and every shorter word misses the reset condition."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C69",
@@ -843,8 +769,7 @@
       "lean_statement_sha256": "cbbcf33fb4020ba50da8662291ec7349613ac471e539b2e837359fdedec5a486",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The six rank limits descend from 6 to 1 while the corresponding shortest lengths are 0, 1, 4, 9, 17 and 25."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C70",
@@ -855,8 +780,7 @@
       "lean_statement_sha256": "f3e66af9e4046c408e77ed43389508f575eac70307ed8815ff8145b0b9dfd629",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The outer conjunction has zero leading binders. Its universal bound and existential exact maximizer both use Fin 2 and Bool. The displayed tables attain 1."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C71",
@@ -867,8 +791,7 @@
       "lean_statement_sha256": "c83ed189ce9e1e2f5f5664c6062e3336f02255db637f2be4df5124afc07b1151",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The universal upper bound and a three-state exact maximizer are separate conjuncts. The displayed tables attain 3."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C72",
@@ -879,8 +802,7 @@
       "lean_statement_sha256": "469caf1ead0732554685e81450a5bd766370225347f1652ff4fdf1428d33bffd",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The upper bound covers all four-state binary synchronizing sink automata. The existential clause attains 6, as do the displayed tables."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C73",
@@ -891,8 +813,7 @@
       "lean_statement_sha256": "e24063610b8b584c96281e46bdb90e44e475b784055ba743ab692d2d13565051",
       "nonvacuous_witness": "CernyAutomata.binary_sink5_reset_threshold_le_9_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Here A and z are leading binders and the statement proves an upper bound under both sink and synchronization hypotheses."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C74",
@@ -903,8 +824,7 @@
       "lean_statement_sha256": "196e43f8c34fe657215c34b014e60e86dc8336ce3e68b44eace1f57d18a7c457",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The binder-free conjunction adds attainment to the universal five-state upper bound. C65 supplies the concrete extremizer."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C75",
@@ -915,8 +835,7 @@
       "lean_statement_sha256": "3e4ebcb809848c0e0d74798cced286db09da8c2adbfe1e6dffdbe1e2884e4737",
       "nonvacuous_witness": "CernyAutomata.szykula_lemma2_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The premise is existence of an omission word. The short word can omit some member of T or strictly compress S, with T nonempty and proper."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C76",
@@ -927,8 +846,7 @@
       "lean_statement_sha256": "2a2b6fbb7db229ff42b5947159b2824d48ff37245b136939e96887224f09b364",
       "nonvacuous_witness": "CernyAutomata.pin_frankl_dfa_bound_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Nine leading binders include both named atomic propositions. The conclusion uses the sharper piecewise pinFrankl bound at every positive state count."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C77",
@@ -939,8 +857,7 @@
       "lean_statement_sha256": "fc79b153ed2e2772f439388454de038f5af20aa425f56ee3f834d1a1840a1e4f",
       "nonvacuous_witness": "CernyAutomata.as24_sinkfree_dfa_bound_ge_159_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The sink-free and n ≥ 159 restrictions are explicit. Only the Frankl compression premise enters from the literature."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C78",
@@ -951,8 +868,7 @@
       "lean_statement_sha256": "641b0c368cdfd58aaa3f06009a9f1f184ad9306d079523f9f7b88392f8b35f38",
       "nonvacuous_witness": "CernyAutomata.as24_dfa_bound_all_n_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Eight leading binders retain synchronization and Frankl for n ≥ 1. No sink restriction or Pin premise occurs."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C79",
@@ -963,8 +879,7 @@
       "lean_statement_sha256": "8df8e0ee39d40c30d40ac5bfbcc1f19c82aa99cde1b0edd20ed1f750457b491b",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The binary three-state profile matches every indexed value, including extension (2,3) and avoidance (3,2,1)."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C80",
@@ -975,8 +890,7 @@
       "lean_statement_sha256": "bbaf916994c95de1560fe31a999778abf07c5274fb4637ef73aba3ccbd7f6cfb",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The first ternary three-state table has avoidance (2,1,3). All reset, rank, compression and extension entries match."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C81",
@@ -987,8 +901,7 @@
       "lean_statement_sha256": "e73985fe6e05cf89e23b20e4502c1804175503b5cae6ade7f38f76df8f8ec4ee",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The second ternary three-state table has extension (3,3) and state-ordered avoidance (3,2,1). The other entries also match."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C82",
@@ -999,8 +912,7 @@
       "lean_statement_sha256": "715522cda8a6e9c4fc9712586fd3dae2e29ceb1f8b6f58381434985cf204f7d7",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The binary four-state profile has extension (4,4,6) and avoidance (6,2,3,1). Rank and compression use their stated size orders."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C83",
@@ -1011,8 +923,7 @@
       "lean_statement_sha256": "1a92249c82312911e0db9688a6c5076337351fac1008399e0cfcb5d949c04552",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The first ternary four-state table has extension (3,4,6), avoidance (3,6,2,1) and precisely the listed reset, rank and compression values."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C84",
@@ -1023,8 +934,7 @@
       "lean_statement_sha256": "2e8478b53156f48104f9d7ee91e85e91d2d4b43069d9364797f5d7ec128734c8",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The second ternary four-state table has extension (3,4,4), avoidance (4,1,3,2) and precisely the listed reset, rank and compression values."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C85",
@@ -1035,8 +945,7 @@
       "lean_statement_sha256": "e7e0c993ae800221e6c055750df300249f882983e225e582a7c5b7c329039fe6",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The Roman table has the five rank limits in descending order, four compression and extension sizes, and avoidance (2,1,6,3,7)."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C86",
@@ -1047,8 +956,7 @@
       "lean_statement_sha256": "e10f68a2c80b180a895ebbe08c871411e997f8419b4e049fcfa7fbbacff57c78",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "All five compression entries, five extension entries and six state-ordered avoiding lengths match. C68 and C69 separately supply reset and rank."
+      "counts_as_lean": true
     },
     {
       "claim_id": "E1",
@@ -1061,8 +969,7 @@
       "fidelity": "unformalized",
       "counts_as_lean": false,
       "outside_lean_class": "external_literature_not_in_mathlib",
-      "outside_lean_barrier": "The DFA bounds use the external Frankl subset compression proposition. The sharper Pin–Frankl comparison also uses the external short corank-three word proposition.",
-      "notes": "C77 assumes Frankl on a synchronizing sink-free DFA with at least 159 states. C78 assumes Frankl on any synchronizing DFA with at least one state. C76 alone also assumes Pin. C75 and the DFA-to-profile construction under its stated premises are proved."
+      "outside_lean_barrier": "The DFA bounds use the external Frankl subset compression proposition. The sharper Pin–Frankl comparison also uses the external short corank-three word proposition."
     },
     {
       "claim_id": "E2",
@@ -1075,8 +982,7 @@
       "fidelity": "unformalized",
       "counts_as_lean": false,
       "outside_lean_class": "external_compute_scale",
-      "outside_lean_barrier": "Exact rational LP certificates through 40 and discrete telescoping and Lemma 10 scans through 1101 remain outside the kernel.",
-      "notes": "Revised headline row 5 concerns the discrete computations. C16–C20 and C24 cover closed-form comparisons and the un-capped dual counterexample at 1000."
+      "outside_lean_barrier": "Exact rational LP certificates through 40 and discrete telescoping and Lemma 10 scans through 1101 remain outside the kernel."
     },
     {
       "claim_id": "E3",
@@ -1089,8 +995,7 @@
       "fidelity": "unformalized",
       "counts_as_lean": false,
       "outside_lean_class": "external_compute_scale",
-      "outside_lean_barrier": "Canonical orbit enumeration and subset BFS for strongly connected avoiding and general binary synchronizing classes through five states, and binary Eulerian synchronizing classes through six.",
-      "notes": "The replay checks 10,180 strongly connected synchronizing classes and 34,265 general synchronizing classes at five, and 4,129 Eulerian synchronizing classes at six. The cumulative Eulerian count of 4,549 includes the two smaller sizes preceding the replay range 3–6. The seven-state count of 59,273 is reported in the manuscript. C63/C64 certify the individual seven-state Eulerian witness."
+      "outside_lean_barrier": "Canonical orbit enumeration and subset BFS for strongly connected avoiding and general binary synchronizing classes through five states, and binary Eulerian synchronizing classes through six."
     },
     {
       "claim_id": "E4",
@@ -1103,8 +1008,7 @@
       "fidelity": "unformalized",
       "counts_as_lean": false,
       "outside_lean_class": "external_compute_scale",
-      "outside_lean_barrier": "The arbitrary-alphabet classifier and its receipt give the full three-state reset-threshold distribution and the exhaustive four-state upper tail at rt ≥ 8. The four-state receipt has no histogram below 8.",
-      "notes": "At three states, the four threshold bins and 44 nonsynchronizing classes account for all 11,193,343 orbits. Four irreducible cores occur at rt = 4. At four states, 12 classes at rt = 9 include 4 irreducible cores, and 447 at rt = 8 include 26. For these arbitrary-alphabet counts, paper/recompute.py checks the three-state orbit total and the two four-state class counts. All eight named sporadic profiles have separate Lean proofs."
+      "outside_lean_barrier": "The arbitrary-alphabet classifier and its receipt give the full three-state reset-threshold distribution and the exhaustive four-state upper tail at rt ≥ 8. The four-state receipt has no histogram below 8."
     },
     {
       "claim_id": "E5",
@@ -1117,8 +1021,7 @@
       "fidelity": "unformalized",
       "counts_as_lean": false,
       "outside_lean_class": "external_compute_scale",
-      "outside_lean_barrier": "Full binary sink orbit-class multiplicities through six states remain outside both pure-kernel Lean 4 and paper/recompute.py. The circular, orientable and order-monotonic comparison curves use published upper bounds.",
-      "notes": "For binary sink automata, paper/recompute.py checks maxima 1, 3, 6, 9 for n = 2..5 and the six-state sink6Witness at rt = 13. C70–C74 establish the maxima and C66 establishes the witness unconditionally. For n = 2..10, paper/figures/make_figures.py plots (n - 1)^2 for circular and orientable automata and n - 1 for order-monotonic automata."
+      "outside_lean_barrier": "Full binary sink orbit-class multiplicities through six states remain outside both pure-kernel Lean 4 and paper/recompute.py. The circular, orientable and order-monotonic comparison curves use published upper bounds."
     }
   ],
   "footgun_signoffs": [

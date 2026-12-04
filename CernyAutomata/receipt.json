@@ -35,7 +35,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 436,
+      "line": 413,
       "kind": "division_operator",
       "declaration": "CernyAutomata.FranklSubsetCompBound",
       "snippet": "w.length ≤ (Fintype.card Q - S.card + 1) * (Fintype.card Q - S.card + 2) / 2 ∧",
@@ -278,7 +278,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 681,
+      "line": 609,
       "kind": "division_operator",
       "declaration": "CernyAutomata.as24_refute_one_sixth_at_1000",
       "snippet": "(125 * 1000) / 258 = 484 ∧",
@@ -293,7 +293,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 675,
+      "line": 604,
       "kind": "division_operator",
       "declaration": "CernyAutomata.as24_theorem_1_2_all_n",
       "snippet": "(∀ n : ℕ, 2 ≤ n → n * (n - 1) / 2 ≤ as24ClosedPoly n) ∧",
@@ -308,7 +308,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 675,
+      "line": 604,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.as24_theorem_1_2_all_n",
       "snippet": "(∀ n : ℕ, 2 ≤ n → n * (n - 1) / 2 ≤ as24ClosedPoly n) ∧",
@@ -322,7 +322,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 276,
+      "line": 274,
       "kind": "junk_value_api",
       "declaration": "CernyAutomata.avoidingBound",
       "api": "Nat.log",
@@ -337,7 +337,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 276,
+      "line": 274,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.avoidingBound",
       "snippet": "(n - 2) * (n - 1 - Nat.log 2 (n - 3)) + 2 ^ (Nat.log 2 (n - 3) + 1)",
@@ -351,7 +351,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 758,
+      "line": 675,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.avoidingBound_eq_sum",
       "snippet": "2 + (n - 1) + ∑ j ∈ Finset.Ico 2 (n - 1), (n - Nat.clog 2 j) = avoidingBound n",
@@ -365,7 +365,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 766,
+      "line": 681,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.avoidingBound_lt_szykula",
       "snippet": "avoidingBound n < (n - 1) * (n - 2) + 2",
@@ -379,7 +379,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 704,
+      "line": 628,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.card_nonzero_zeroOne_in_submodule_le",
       "snippet": "X.card ≤ 2 ^ Module.finrank ℚ V - 1",
@@ -393,7 +393,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 870,
+      "line": 763,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.cerny_rank_wall_barrier",
       "snippet": "(n - 1) ^ 2 < ∑ k ∈ Finset.Icc 2 n, cmaxCerny n k",
@@ -407,7 +407,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 802,
+      "line": 709,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.cerny_upper_bound",
       "snippet": "HasResetThresholdAtMost (CernyDFA n hn) ((n - 1) ^ 2)",
@@ -421,22 +421,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 585,
-      "kind": "division_operator",
-      "declaration": "CernyAutomata.charter_typo_ne_shitovConst",
-      "snippet": "(132121 : ℚ) / 798768 ≠ shitovConst",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Rat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Challenge.lean",
-      "line": 295,
+      "line": 287,
       "kind": "division_operator",
       "declaration": "CernyAutomata.cmaxCerny",
       "snippet": "(n / k) * (2 * n + 1 - k * (n / k + 1))",
@@ -451,7 +436,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 295,
+      "line": 287,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.cmaxCerny",
       "snippet": "(n / k) * (2 * n + 1 - k * (n / k + 1))",
@@ -465,7 +450,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 826,
+      "line": 727,
       "kind": "division_operator",
       "declaration": "CernyAutomata.cmaxCerny_sub_cmaxWielandt",
       "snippet": "cmaxCerny n k = cmaxWielandt n k + (n / k - 1)",
@@ -480,7 +465,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 826,
+      "line": 727,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.cmaxCerny_sub_cmaxWielandt",
       "snippet": "cmaxCerny n k = cmaxWielandt n k + (n / k - 1)",
@@ -494,7 +479,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 822,
+      "line": 724,
       "kind": "division_operator",
       "declaration": "CernyAutomata.cmaxCerny_two",
       "snippet": "cmaxCerny n 2 = n * (n - 1) / 2",
@@ -509,7 +494,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 822,
+      "line": 724,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.cmaxCerny_two",
       "snippet": "cmaxCerny n 2 = n * (n - 1) / 2",
@@ -523,7 +508,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 298,
+      "line": 289,
       "kind": "division_operator",
       "declaration": "CernyAutomata.cmaxWielandt",
       "snippet": "(n / k) * (2 * n - k * (n / k + 1)) + 1",
@@ -538,7 +523,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 298,
+      "line": 289,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.cmaxWielandt",
       "snippet": "(n / k) * (2 * n - k * (n / k + 1)) + 1",
@@ -552,7 +537,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 710,
+      "line": 633,
       "kind": "junk_value_api",
       "declaration": "CernyAutomata.cor2A_dim_norm0_ge",
       "api": "Nat.log",
@@ -582,7 +567,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 594,
+      "line": 541,
       "kind": "division_operator",
       "declaration": "CernyAutomata.cubicEnvelope_sos_identity",
       "snippet": "-(1 / 6) * (x - shitovX0) ^ 2 * (x + 50 / 129)",
@@ -656,7 +641,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 273,
+      "line": 272,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.eulerianBoundPow2",
       "snippet": "if isPow2Ge4 n then eulerianBound n - 1 else eulerianBound n",
@@ -670,7 +655,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 754,
+      "line": 672,
       "kind": "junk_value_api",
       "declaration": "CernyAutomata.eulerianBound_eq_sum",
       "api": "Nat.log",
@@ -685,7 +670,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 754,
+      "line": 672,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.eulerianBound_eq_sum",
       "snippet": "1 + ∑ j ∈ Finset.Ico 1 (n - 1), (n - Nat.log 2 (j + 1)) = eulerianBound n",
@@ -699,7 +684,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 762,
+      "line": 678,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.eulerianBound_lt_kari",
       "snippet": "eulerianBound n < (n - 1) * (n - 2) + 1",
@@ -713,7 +698,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 848,
+      "line": 745,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.frobeniusNotInSemigroup",
       "snippet": "∀ u v : ℕ, u * (n - 1) + v * n ≠ n ^ 2 - 3 * n + 1",
@@ -785,7 +770,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 612,
+      "line": 555,
       "kind": "division_operator",
       "declaration": "CernyAutomata.lemma3_barrier_all_z",
       "snippet": "y ^ 2 / 2 ≤ lemma3Bound y z ∧ (z < shitovX0 → y ^ 2 / 2 < lemma3Bound y z)",
@@ -800,7 +785,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 606,
+      "line": 550,
       "kind": "division_operator",
       "declaration": "CernyAutomata.lemma3_upper_sos_identity",
       "snippet": "let u := (2 * y - shitovX0) / 4",
@@ -859,7 +844,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 731,
+      "line": 651,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.pow2_complement_sum_parity_sharpening",
       "snippet": "(hcard : ℱ.card = 2 ^ m - 2)",
@@ -873,7 +858,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 725,
+      "line": 646,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.pow2_distinct_sizes_sum",
       "snippet": "∑ s ∈ Finset.Ico 2 (2 ^ m), s = (2 ^ (m - 1) - 1) * 2 ^ m + (2 ^ (m - 1) - 1) ∧",
@@ -902,7 +887,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 621,
+      "line": 562,
       "kind": "division_operator",
       "declaration": "CernyAutomata.primalCubicRatio_closed_form",
       "snippet": "shitovConst + (49575 * (k : ℚ) ^ 2 - 1101 * (k : ℚ) + 6) /",
@@ -917,7 +902,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 621,
+      "line": 562,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.primalCubicRatio_closed_form",
       "snippet": "shitovConst + (49575 * (k : ℚ) ^ 2 - 1101 * (k : ℚ) + 6) /",
@@ -928,7 +913,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 626,
+      "line": 566,
       "kind": "division_operator",
       "declaration": "CernyAutomata.primalCubicRatio_k20",
       "snippet": "primalCubicRatio 20 = 45449829331 / 274776192000 ∧",
@@ -999,7 +984,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 816,
+      "line": 720,
       "kind": "division_operator",
       "declaration": "CernyAutomata.rystsovSinkDFA_exact_rt",
       "snippet": "HasExactResetThreshold (RystsovSinkDFA n hn) (n * (n - 1) / 2)",
@@ -1014,7 +999,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 816,
+      "line": 720,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.rystsovSinkDFA_exact_rt",
       "snippet": "HasExactResetThreshold (RystsovSinkDFA n hn) (n * (n - 1) / 2)",
@@ -1028,7 +1013,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 670,
+      "line": 600,
       "kind": "division_operator",
       "declaration": "CernyAutomata.rystsov_le_as24ClosedPoly",
       "snippet": "n * (n - 1) / 2 ≤ as24ClosedPoly n",
@@ -1043,7 +1028,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 670,
+      "line": 600,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.rystsov_le_as24ClosedPoly",
       "snippet": "n * (n - 1) / 2 ≤ as24ClosedPoly n",
@@ -1057,7 +1042,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 812,
+      "line": 717,
       "kind": "division_operator",
       "declaration": "CernyAutomata.rystsov_sink_reset_threshold_le",
       "snippet": "HasResetThresholdAtMost A (Fintype.card Q * (Fintype.card Q - 1) / 2)",
@@ -1100,36 +1085,6 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 573,
-      "kind": "division_operator",
-      "declaration": "CernyAutomata.shitovConst_eq_display_B",
-      "snippet": "(7 : ℚ) / 48 + 2 * 15625 / 1597536 = shitovConst",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Rat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Challenge.lean",
-      "line": 577,
-      "kind": "division_operator",
-      "declaration": "CernyAutomata.shitovConst_eq_unreduced",
-      "snippet": "(132112 : ℚ) / 798768 = shitovConst",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Rat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Challenge.lean",
       "line": 132,
       "kind": "division_operator",
       "declaration": "CernyAutomata.shitovG",
@@ -1149,21 +1104,6 @@
       "kind": "division_operator",
       "declaration": "CernyAutomata.shitovH",
       "snippet": "def shitovH : ℚ := shitovG * (1 / 2 - shitovG)",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Rat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Challenge.lean",
-      "line": 581,
-      "kind": "division_operator",
-      "declaration": "CernyAutomata.shitovH_eq",
-      "snippet": "shitovH = 125 / 16641",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -1247,7 +1187,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 852,
+      "line": 748,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.wielandt_exact_rt",
       "snippet": "HasExactResetThreshold (WielandtDFA n hn) (n ^ 2 - 3 * n + 3)",
@@ -1261,7 +1201,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 806,
+      "line": 712,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.wielandt_upper_bound",
       "snippet": "HasResetThresholdAtMost (WielandtDFA n hn) (n ^ 2 - 3 * n + 3)",
@@ -1280,11 +1220,11 @@
     "schema_version": 2,
     "strict": true,
     "kernel_bound": true,
-    "total_claims": 91,
-    "exact_lean_claims": 86,
-    "lean_coverage_pct": 94.5,
+    "total_claims": 87,
+    "exact_lean_claims": 82,
+    "lean_coverage_pct": 94.3,
     "counts_by_fidelity": {
-      "exact": 86,
+      "exact": 82,
       "weaker": 0,
       "different": 0,
       "unformalized": 5
@@ -1691,7 +1631,7 @@
       "CernyAutomata.wielandt_preimg_a_extends._proof_4 (CernyAutomata.CernyWielandtLaws)"
     ],
     "custom_definition_count": 12,
-    "spec_comparator_checked": 199,
+    "spec_comparator_checked": 194,
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -1699,10 +1639,6 @@
     "errors": [],
     "spec_module": "Challenge",
     "statements": {
-      "CernyAutomata.shitovConst_eq_display_B": "7 / 48 + 2 * 15625 / 1597536 = CernyAutomata.shitovConst",
-      "CernyAutomata.shitovConst_eq_unreduced": "132112 / 798768 = CernyAutomata.shitovConst",
-      "CernyAutomata.shitovH_eq": "CernyAutomata.shitovH = 125 / 16641",
-      "CernyAutomata.charter_typo_ne_shitovConst": "132121 / 798768 ≠ CernyAutomata.shitovConst",
       "CernyAutomata.shitov_gcd_unreduced": "Nat.gcd 132112 798768 = 16 ∧ Nat.gcd 132121 798768 = 1",
       "CernyAutomata.cubicEnvelope_sos_identity": "∀ (x : ℚ), CernyAutomata.cubicEnvelope x CernyAutomata.shitovG - CernyAutomata.shitovConst = -(1 / 6) * (x - CernyAutomata.shitovX0) ^ 2 * (x + 50 / 129)",
       "CernyAutomata.cubicEnvelope_le_shitovConst": "∀ {x : ℚ}, 0 ≤ x → CernyAutomata.cubicEnvelope x CernyAutomata.shitovG ≤ CernyAutomata.shitovConst",
@@ -1787,10 +1723,6 @@
       "CernyAutomata.kari6_comp_ext_avoid_profile": "(CernyAutomata.HasExactCompThreshold CernyAutomata.kari6DFA 2 11 ∧ CernyAutomata.HasExactCompThreshold CernyAutomata.kari6DFA 3 8 ∧ CernyAutomata.HasExactCompThreshold CernyAutomata.kari6DFA 4 6 ∧ CernyAutomata.HasExactCompThreshold CernyAutomata.kari6DFA 5 3 ∧ CernyAutomata.HasExactCompThreshold CernyAutomata.kari6DFA 6 1) ∧ (CernyAutomata.HasExactExtThreshold CernyAutomata.kari6DFA 1 4 ∧ CernyAutomata.HasExactExtThreshold CernyAutomata.kari6DFA 2 4 ∧ CernyAutomata.HasExactExtThreshold CernyAutomata.kari6DFA 3 7 ∧ CernyAutomata.HasExactExtThreshold CernyAutomata.kari6DFA 4 8 ∧ CernyAutomata.HasExactExtThreshold CernyAutomata.kari6DFA 5 8) ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.kari6DFA 0 7 ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.kari6DFA 1 8 ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.kari6DFA 2 6 ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.kari6DFA 3 3 ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.kari6DFA 4 1 ∧ CernyAutomata.HasExactAvoidingThreshold CernyAutomata.kari6DFA 5 2"
     },
     "statement_sha256": {
-      "CernyAutomata.shitovConst_eq_display_B": "b1ef60aa77bdf0a7d93ad35d39e623d11357babae6bdf9e777d431f50c348c00",
-      "CernyAutomata.shitovConst_eq_unreduced": "08ca69f848fab97815e5837213e1031ae95c94bca678aae1d3377bd122c5b869",
-      "CernyAutomata.shitovH_eq": "fbae2e3c2064e2ab13512cdc5a6db65d422b9254e38436f2f3a0a15286a1d34b",
-      "CernyAutomata.charter_typo_ne_shitovConst": "b2baaca7acbdc1ffe09e893086c9b7effc6f7f0cb7ebea04eff377ec45cc4e5b",
       "CernyAutomata.shitov_gcd_unreduced": "f63073d1e9477d94fe2e490f2519860c090e26dda4e2d4ba45defdab05a5a0e8",
       "CernyAutomata.cubicEnvelope_sos_identity": "481d34abc1a468d075fc73131a3ed5ac9a94089bf3d00a509c8407b75b6ad776",
       "CernyAutomata.cubicEnvelope_le_shitovConst": "ecaf7649653498687baa7b7350c4ec6e87fa978689794a21b49f6685ec899c67",
@@ -1875,10 +1807,6 @@
       "CernyAutomata.kari6_comp_ext_avoid_profile": "e10f68a2c80b180a895ebbe08c871411e997f8419b4e049fcfa7fbbacff57c78"
     },
     "binders": {
-      "CernyAutomata.shitovConst_eq_display_B": 0,
-      "CernyAutomata.shitovConst_eq_unreduced": 0,
-      "CernyAutomata.shitovH_eq": 0,
-      "CernyAutomata.charter_typo_ne_shitovConst": 0,
       "CernyAutomata.shitov_gcd_unreduced": 0,
       "CernyAutomata.cubicEnvelope_sos_identity": 1,
       "CernyAutomata.cubicEnvelope_le_shitovConst": 2,
@@ -1963,10 +1891,6 @@
       "CernyAutomata.kari6_comp_ext_avoid_profile": 0
     },
     "nonvacuity": {
-      "CernyAutomata.shitovConst_eq_display_B": "True",
-      "CernyAutomata.shitovConst_eq_unreduced": "True",
-      "CernyAutomata.shitovH_eq": "True",
-      "CernyAutomata.charter_typo_ne_shitovConst": "True",
       "CernyAutomata.shitov_gcd_unreduced": "True",
       "CernyAutomata.cubicEnvelope_sos_identity": "∃ (x : ℚ), True",
       "CernyAutomata.cubicEnvelope_le_shitovConst": "∃ (x : ℚ) (_ : 0 ≤ x), True",
@@ -2109,7 +2033,6 @@
         "CernyAutomata.rystsovSinkDFA_exact_rt_nonvacuous",
         "CernyAutomata.rystsov_le_as24ClosedPoly_nonvacuous"
       ],
-      "CernyAutomata.charter_typo_ne_shitovConst": [],
       "CernyAutomata.cmaxCerny_sub_cmaxWielandt": [
         "CernyAutomata.cmaxCerny_sub_cmaxWielandt_nonvacuous"
       ],
@@ -2233,9 +2156,6 @@
       "CernyAutomata.rystsov_sink_reset_threshold_le": [
         "CernyAutomata.rystsov_sink_reset_threshold_le_nonvacuous"
       ],
-      "CernyAutomata.shitovConst_eq_display_B": [],
-      "CernyAutomata.shitovConst_eq_unreduced": [],
-      "CernyAutomata.shitovH_eq": [],
       "CernyAutomata.shitov_gcd_unreduced": [],
       "CernyAutomata.sink5Witness_sink_and_exact_rt": [],
       "CernyAutomata.sink6Witness_sink_and_exact_rt": [],
@@ -2273,10 +2193,9 @@
       ]
     },
     "surface": [
-      "CernyAutomata.shitovConst",
-      "CernyAutomata.shitovH",
-      "CernyAutomata.shitovG",
       "CernyAutomata.shitovX0",
+      "CernyAutomata.shitovConst",
+      "CernyAutomata.shitovG",
       "CernyAutomata.cubicEnvelope",
       "CernyAutomata.lemma3Upper",
       "CernyAutomata.lemma3Bound",
@@ -2636,17 +2555,6 @@
         "declaration": "CernyAutomata.cerny_upper_bound",
         "details": [
           "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "CernyAutomata.charter_typo_ne_shitovConst",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Rat"
         ],
         "source": "kernel"
       },
@@ -3118,28 +3026,6 @@
         "file": "Challenge",
         "line": null,
         "kind": "division_operator",
-        "declaration": "CernyAutomata.shitovConst_eq_display_B",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Rat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "CernyAutomata.shitovConst_eq_unreduced",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Rat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "division_operator",
         "declaration": "CernyAutomata.shitovG",
         "details": [
           "HDiv.hDiv",
@@ -3152,17 +3038,6 @@
         "line": null,
         "kind": "division_operator",
         "declaration": "CernyAutomata.shitovH",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Rat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "CernyAutomata.shitovH_eq",
         "details": [
           "HDiv.hDiv",
           "HDiv.hDiv at Rat"

@@ -3,28 +3,20 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
   "files": [
     {
-      "path": "CernyAutomata/fidelity-packet.json",
-      "source_sha256": "333669865519a243e72f2157ec86669b8fe97bbcf5f03a9c9a0282addaa2d8ad",
-      "source_lines": 1778,
-      "reader_sha256": "44455a4f7cf4367b13de6ba49ed0131957933f2022b20cd17aea04e7d9493973",
-      "reader_lines": 1778,
-      "summary": "1 internal workflow field removed"
-    },
-    {
       "path": "CernyAutomata/fidelity.json",
-      "source_sha256": "5749a01114ea8b9af57b6c45ba46853ef75139fad7c977ea2a503a8a7d9d775c",
-      "source_lines": 1579,
-      "reader_sha256": "0369d1e24eef4b196922b491a22360ec1c1d145fc74e67cc529c68b24b7426ce",
-      "reader_lines": 1474,
+      "source_sha256": "c9054d67a5a932a3c33de28ff2976ce9524dc855f4ffeeeb6617cae20285b07d",
+      "source_lines": 1511,
+      "reader_sha256": "200c7f8401518fa0c49f0ac984ae8d75521ef5a35a6c3094e0a3250320cb98f1",
+      "reader_lines": 1410,
       "summary": "12 internal workflow fields removed"
     },
     {
       "path": "CernyAutomata/receipt.json",
-      "source_sha256": "e48b3fc145a8c86cc867591633f74687d90bcff30e22db6138dab1694de5be6e",
-      "source_lines": 8121,
-      "reader_sha256": "442c52b57e44dc22eb15dbf5de8ccaa238cbaad15a63643daeb4e87cf3abc670",
-      "reader_lines": 8108,
-      "summary": "13 internal workflow fields removed"
+      "source_sha256": "f479fb1e87a03b16acd6300ffcefb0c54b8818e916860ee6003d53bc13ae92fd",
+      "source_lines": 8000,
+      "reader_sha256": "04f335c6c4da64aeee9dfe0afece702bb9eb27bb8a9b522f4cede17bedb8fd23",
+      "reader_lines": 7983,
+      "summary": "14 internal workflow fields removed"
     },
     {
       "path": "README.md",

@@ -9,53 +9,9 @@
       "blocking_reds": 0
     }
   ],
-  "scope": "All 82 compared theorem statements in Challenge.lean/comparator.json (plus 4 internal constant-arithmetic helper lemmas retained in the CernyAutomata library outside comparator.json, 86 audited Lean statements total) are exact. E1–E5 track five unformalized barriers. The six audited documents accurately attribute the binary sink replay, subclass bound evaluations and arbitrary-alphabet classifications.",
+  "scope": "Class G2/G4 covers 82 compared theorem statements in Challenge.lean and comparator.json. C05–C86 match those statements exactly. Four constant-arithmetic helper lemmas remain proved in CernyAutomata/PrimalDualBarrier.lean outside Challenge.lean and comparator.json. E1–E5 track five unformalized outside-Lean barriers.",
   "external_hypotheses": [],
   "claims": [
-    {
-      "claim_id": "C01",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "Over `ℚ`, `(7 : ℚ) / 48 + 2 * 15625 / 1597536 = shitovConst` (`8257 / 49923`).",
-      "lean_theorem": "CernyAutomata.shitovConst_eq_display_B",
-      "lean_statement_sha256": "b1ef60aa77bdf0a7d93ad35d39e623d11357babae6bdf9e777d431f50c348c00",
-      "nonvacuous_witness": "",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C02",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "Over `ℚ`, `(132112 : ℚ) / 798768 = shitovConst`.",
-      "lean_theorem": "CernyAutomata.shitovConst_eq_unreduced",
-      "lean_statement_sha256": "08ca69f848fab97815e5837213e1031ae95c94bca678aae1d3377bd122c5b869",
-      "nonvacuous_witness": "",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C03",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "Over `ℚ`, `shitovH = 125 / 16641`.",
-      "lean_theorem": "CernyAutomata.shitovH_eq",
-      "lean_statement_sha256": "fbae2e3c2064e2ab13512cdc5a6db65d422b9254e38436f2f3a0a15286a1d34b",
-      "nonvacuous_witness": "",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C04",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "Over `ℚ`, `(132121 : ℚ) / 798768 ≠ shitovConst`.",
-      "lean_theorem": "CernyAutomata.charter_typo_ne_shitovConst",
-      "lean_statement_sha256": "b2baaca7acbdc1ffe09e893086c9b7effc6f7f0cb7ebea04eff377ec45cc4e5b",
-      "nonvacuous_witness": "",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
     {
       "claim_id": "C05",
       "is_main": false,
@@ -1177,11 +1133,6 @@
     },
     {
       "kind": "division_operator",
-      "declaration": "CernyAutomata.charter_typo_ne_shitovConst",
-      "justification": "The transposed rational uses nonzero denominator 798768."
-    },
-    {
-      "kind": "division_operator",
       "declaration": "CernyAutomata.cmaxCerny",
       "justification": "The compression theorems use 2 ≤ k ≤ n. The definition also gives zero at k = 0 by Lean's total natural division."
     },
@@ -1388,7 +1339,7 @@
     {
       "kind": "division_operator",
       "declaration": "CernyAutomata.rystsov_le_as24ClosedPoly",
-      "justification": "The ceiling comparison uses an even triangular numerator and positive divisor 2."
+      "justification": "For n ≥ 2 the consecutive naturals n and n−1 have even product. Division by 2 therefore gives the exact triangular number compared with as24ClosedPoly n."
     },
     {
       "kind": "nat_truncating_sub",
@@ -1412,16 +1363,6 @@
     },
     {
       "kind": "division_operator",
-      "declaration": "CernyAutomata.shitovConst_eq_display_B",
-      "justification": "Both rational terms use positive constants as denominators, 48 and 1597536."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CernyAutomata.shitovConst_eq_unreduced",
-      "justification": "The unreduced rational quotient has positive denominator 798768."
-    },
-    {
-      "kind": "division_operator",
       "declaration": "CernyAutomata.shitovG",
       "justification": "The fixed rational g has positive denominator 258."
     },
@@ -1429,11 +1370,6 @@
       "kind": "division_operator",
       "declaration": "CernyAutomata.shitovH",
       "justification": "The half in g(1/2−g) uses positive rational divisor 2."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CernyAutomata.shitovH_eq",
-      "justification": "The evaluated rational h has positive denominator 16641."
     },
     {
       "kind": "division_operator",

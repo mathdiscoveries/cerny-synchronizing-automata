@@ -583,12 +583,6 @@
     },
     {
       "kind": "def",
-      "name": "CernyAutomata.shitovH",
-      "type": "ℚ",
-      "value": "CernyAutomata.shitovG * (1 / 2 - CernyAutomata.shitovG)"
-    },
-    {
-      "kind": "def",
       "name": "CernyAutomata.shitovX0",
       "type": "ℚ",
       "value": "25 / 129"
@@ -885,14 +879,6 @@
         "HSub.hSub at Nat"
       ],
       "kind": "nat_truncating_sub"
-    },
-    {
-      "declaration": "CernyAutomata.charter_typo_ne_shitovConst",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Rat"
-      ],
-      "kind": "division_operator"
     },
     {
       "declaration": "CernyAutomata.cmaxCerny",
@@ -1227,22 +1213,6 @@
       "kind": "division_operator"
     },
     {
-      "declaration": "CernyAutomata.shitovConst_eq_display_B",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Rat"
-      ],
-      "kind": "division_operator"
-    },
-    {
-      "declaration": "CernyAutomata.shitovConst_eq_unreduced",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Rat"
-      ],
-      "kind": "division_operator"
-    },
-    {
       "declaration": "CernyAutomata.shitovG",
       "details": [
         "HDiv.hDiv",
@@ -1252,14 +1222,6 @@
     },
     {
       "declaration": "CernyAutomata.shitovH",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Rat"
-      ],
-      "kind": "division_operator"
-    },
-    {
-      "declaration": "CernyAutomata.shitovH_eq",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -1441,11 +1403,6 @@
       "name": "CernyAutomata.cerny_upper_bound",
       "statement": "∀ (n : ℕ) (hn : 2 ≤ n), CernyAutomata.HasResetThresholdAtMost (CernyAutomata.CernyDFA n hn) ((n - 1) ^ 2)",
       "statement_sha256": "4cb6e9c488fa5e479d0dbabad0303fe7743deb8279c520f595fdd7bce56fc69d"
-    },
-    {
-      "name": "CernyAutomata.charter_typo_ne_shitovConst",
-      "statement": "132121 / 798768 ≠ CernyAutomata.shitovConst",
-      "statement_sha256": "b2baaca7acbdc1ffe09e893086c9b7effc6f7f0cb7ebea04eff377ec45cc4e5b"
     },
     {
       "name": "CernyAutomata.cmaxCerny_sub_cmaxWielandt",
@@ -1672,21 +1629,6 @@
       "name": "CernyAutomata.rystsov_sink_reset_threshold_le",
       "statement": "∀ {Q : Type u_1} {α : Type u_2} [inst : Fintype Q] [inst_1 : DecidableEq Q] (A : CernyAutomata.DFA Q α) (z : Q), CernyAutomata.IsSinkState A z → CernyAutomata.IsSynchronizing A → 2 ≤ Fintype.card Q → CernyAutomata.HasResetThresholdAtMost A (Fintype.card Q * (Fintype.card Q - 1) / 2)",
       "statement_sha256": "fb4a773dd028c6c7df7e0f82227af1d15489138fd33b044767d6fd1f5adcb6d7"
-    },
-    {
-      "name": "CernyAutomata.shitovConst_eq_display_B",
-      "statement": "7 / 48 + 2 * 15625 / 1597536 = CernyAutomata.shitovConst",
-      "statement_sha256": "b1ef60aa77bdf0a7d93ad35d39e623d11357babae6bdf9e777d431f50c348c00"
-    },
-    {
-      "name": "CernyAutomata.shitovConst_eq_unreduced",
-      "statement": "132112 / 798768 = CernyAutomata.shitovConst",
-      "statement_sha256": "08ca69f848fab97815e5837213e1031ae95c94bca678aae1d3377bd122c5b869"
-    },
-    {
-      "name": "CernyAutomata.shitovH_eq",
-      "statement": "CernyAutomata.shitovH = 125 / 16641",
-      "statement_sha256": "fbae2e3c2064e2ab13512cdc5a6db65d422b9254e38436f2f3a0a15286a1d34b"
     },
     {
       "name": "CernyAutomata.shitov_gcd_unreduced",

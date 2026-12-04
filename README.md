@@ -19,6 +19,15 @@ Lean 4 + Mathlib formalization (`CernyAutomata`, `86` compared theorems, `348` a
 lake build
 ```
 
+## Prior Work and Antecedents
+
+- **Peter Frankl**, *"An extremal problem for two families of sets"* (`https://doi.org/10.1016/S0195-6698(82)80025-5`) — Abstract and survey accounts consulted; full text not read locally. Establishes the skew set-pair theorem yielding the quadratic subset-compression bound abstracted as the atomic hypothesis FranklSubsetCompBound.
+- **Jean-Eric Pin**, *"On two combinatorial problems arising from automata theory"* (`https://doi.org/10.1016/S0304-0208(08)73432-7`) — Abstract and survey accounts consulted; full text not read locally. Establishes the rank-3 compression bound (n >= 4, length <= 9) abstracted as the atomic hypothesis PinRank3Bound (used solely in pin_frankl_dfa_bound).
+- **Igor K. Rystsov**, *"Reset words for commutative and solvable automata"* (`https://doi.org/10.1016/S0304-3975(96)00136-3`) — Abstract and survey accounts consulted; full text not read locally. Establishes the sharp n(n - 1)/2 reset threshold and (n - 1)-letter extremal witness for synchronizing automata with a sink state independently proved here.
+- **Marek Szykula**, *"Improving the upper bound on the length of the shortest reset word"* (`https://doi.org/10.4230/LIPIcs.STACS.2018.56`) — Full text consulted. Introduces Lemma 2 (proved unconditionally here), the Lemma 3 inequality, Theorem 11 closed-form cubic bound, and Corollary 5 avoiding bound sharpened here.
+- **Yaroslav Shitov**, *"An improvement to a recent upper bound for synchronizing words of finite automata"* (`https://doi.org/10.25596/jalc-2019-367`) — Full text consulted. Establishes the leading asymptotic cubic constant 8257/49923 whose primal-dual SOS barrier and explicit +(1/5) n^2 remainder are proved here.
+- **Marek Szykula**, *"Synchronizing Automata: Open Problems"* (`https://doi.org/10.4204/EPTCS.451.3`) — Full text consulted. Presents multi-subset initialization and backward tournament elimination sharpened by the Q-RREF pivot and power-of-two parity theorems here.
+
 ## Provenance and Review Status
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof. Pure-kernel Lean 4 checking and Palomar Comparator verification (`86/86` compared theorems) passed; automated semantic-fidelity records are shipped in `CernyAutomata/fidelity.json` (bound via `CernyAutomata/receipt.json`), and the companion paper and external computational certificates are archived at https://mathdiscoveries.org/results/cerny-synchronizing-automata; this package has not yet been submitted to the external Palomar Registry.

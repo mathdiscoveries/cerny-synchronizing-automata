@@ -9,7 +9,7 @@
       "blocking_reds": 0
     }
   ],
-  "scope": "All 86 compared theorem statements are exact. E1–E5 track five unformalized barriers. The six audited documents accurately attribute the binary sink replay, subclass bound evaluations and arbitrary-alphabet classifications.",
+  "scope": "All 82 compared theorem statements in Challenge.lean/comparator.json (plus 4 internal constant-arithmetic helper lemmas retained in the CernyAutomata library outside comparator.json, 86 audited Lean statements total) are exact. E1–E5 track five unformalized barriers. The six audited documents accurately attribute the binary sink replay, subclass bound evaluations and arbitrary-alphabet classifications.",
   "external_hypotheses": [],
   "claims": [
     {

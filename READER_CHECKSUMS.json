@@ -14,7 +14,7 @@
       "path": "CernyAutomata/fidelity.json",
       "source_sha256": "5749a01114ea8b9af57b6c45ba46853ef75139fad7c977ea2a503a8a7d9d775c",
       "source_lines": 1579,
-      "reader_sha256": "a2ee09d45c41c04af9b96fe9b80119a06ac11eb366ada796fa97b121834262b5",
+      "reader_sha256": "0369d1e24eef4b196922b491a22360ec1c1d145fc74e67cc529c68b24b7426ce",
       "reader_lines": 1474,
       "summary": "12 internal workflow fields removed"
     },

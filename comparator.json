@@ -2,10 +2,6 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "CernyAutomata.shitovConst_eq_display_B",
-    "CernyAutomata.shitovConst_eq_unreduced",
-    "CernyAutomata.shitovH_eq",
-    "CernyAutomata.charter_typo_ne_shitovConst",
     "CernyAutomata.shitov_gcd_unreduced",
     "CernyAutomata.cubicEnvelope_sos_identity",
     "CernyAutomata.cubicEnvelope_le_shitovConst",

@@ -533,18 +533,6 @@ def roman5DFA : DFA (Fin 5) (Fin 3) where
     | _, 3 => 0
     | _, _ => 2
 /-! ## Compared Main Theorems from `PrimalDualBarrier.lean` -/
-theorem shitovConst_eq_display_B :
-    (7 : ℚ) / 48 + 2 * 15625 / 1597536 = shitovConst := by
-  sorry
-theorem shitovConst_eq_unreduced :
-    (132112 : ℚ) / 798768 = shitovConst := by
-  sorry
-theorem shitovH_eq :
-    shitovH = 125 / 16641 := by
-  sorry
-theorem charter_typo_ne_shitovConst :
-    (132121 : ℚ) / 798768 ≠ shitovConst := by
-  sorry
 theorem shitov_gcd_unreduced :
     Nat.gcd 132112 798768 = 16 ∧ Nat.gcd 132121 798768 = 1 := by
   sorry

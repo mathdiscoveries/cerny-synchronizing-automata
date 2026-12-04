@@ -6,7 +6,7 @@
     }
   ],
   "title": "Explicit Finite-State Bounds, Linear-Algebraic Parity Sharpenings, and Exact Compression Laws for Synchronizing Automata",
-  "description": "Lean 4 + Mathlib formalization (cerny-synchronizing-automata; 86 compared theorems, 348 audited public declarations, zero sorry, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "description": "Lean 4 + Mathlib formalization (cerny-synchronizing-automata; 82 compared theorems, 348 audited public declarations, zero sorry, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",

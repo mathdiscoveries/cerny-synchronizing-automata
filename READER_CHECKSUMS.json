@@ -28,9 +28,9 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "ce6776ef064027d202b496e214d582d1a1c48c6812602f4fedd6e55bfa786d08",
+      "source_sha256": "671b460fcdd94cade3091faec6a4e107c27d61b51216321fb67a882a01536c79",
       "source_lines": 33,
-      "reader_sha256": "f1a196548754fd58504c601acc2d7d3de2a219d568b666162a3019c3e1624ccb",
+      "reader_sha256": "f79bd95a8485758371a77f2da5f8ea4928156887368b4d55a9977025fcdea290",
       "reader_lines": 35,
       "summary": "reader checksum note added"
     },

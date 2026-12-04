@@ -22,9 +22,9 @@
       "path": "CernyAutomata/receipt.json",
       "source_sha256": "e48b3fc145a8c86cc867591633f74687d90bcff30e22db6138dab1694de5be6e",
       "source_lines": 8121,
-      "reader_sha256": "d3b6bc6b71e5c87ea10736a13d7f10fa46243033b3b9340b7cec908b421ab220",
-      "reader_lines": 8110,
-      "summary": "11 internal workflow fields removed"
+      "reader_sha256": "442c52b57e44dc22eb15dbf5de8ccaa238cbaad15a63643daeb4e87cf3abc670",
+      "reader_lines": 8108,
+      "summary": "13 internal workflow fields removed"
     },
     {
       "path": "README.md",

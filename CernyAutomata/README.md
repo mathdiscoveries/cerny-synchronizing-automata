@@ -28,4 +28,4 @@ Generated and checked by AI systems. No human mathematician has yet refereed the
 | `CernyAutomata/Sanity.lean` | — | Canonical non-vacuity witnesses (`∃ …, True`) for all 50 binder-bearing compared theorems and affirmative/negative definition tests for all 80 named public definitions/structures in `Challenge.lean` |
 | `CernyAutomata/Verify.lean` | — | `#check @...` and `#print axioms ...` audit of the `348` individually listed named declarations |
 
-See `../README.md` for package overview and build instructions, `../sources/claims.md` for the canonical claim ledger, and `../BARRIERS.md` for irreducible non-Lean barriers.
+See `../README.md` for package overview and build instructions, `../BARRIERS.md` for irreducible non-Lean barriers, `CernyAutomata/fidelity.json` for the claim-to-Lean alignment record, and https://mathdiscoveries.org/results/cerny-synchronizing-automata for the companion paper and external Python certificates.

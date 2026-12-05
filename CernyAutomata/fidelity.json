@@ -3,12 +3,6 @@
   "target": "CernyAutomata",
   "spec_module": "Challenge",
   "sources_sha256": "b8abadf9f64bfed06935662a751dcdde510c9968a1f30aac2180169701d0b768",
-  "auditors": [
-    {
-      "verdict": "PASS",
-      "blocking_reds": 0
-    }
-  ],
   "scope": "Class G2/G4 covers 82 compared theorem statements in Challenge.lean and comparator.json. C05–C86 match those statements exactly. Four constant-arithmetic helper lemmas remain proved in CernyAutomata/PrimalDualBarrier.lean outside Challenge.lean and comparator.json. E1–E5 track five unformalized outside-Lean barriers.",
   "external_hypotheses": [],
   "claims": [

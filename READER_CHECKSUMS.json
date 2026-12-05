@@ -6,23 +6,23 @@
       "path": "CernyAutomata/fidelity.json",
       "source_sha256": "c9054d67a5a932a3c33de28ff2976ce9524dc855f4ffeeeb6617cae20285b07d",
       "source_lines": 1511,
-      "reader_sha256": "200c7f8401518fa0c49f0ac984ae8d75521ef5a35a6c3094e0a3250320cb98f1",
-      "reader_lines": 1410,
-      "summary": "12 internal workflow fields removed"
+      "reader_sha256": "be7674366d548352232fa521c131b556c681f55300fa211b7300d8bfce0bf7f5",
+      "reader_lines": 1404,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "CernyAutomata/receipt.json",
       "source_sha256": "f479fb1e87a03b16acd6300ffcefb0c54b8818e916860ee6003d53bc13ae92fd",
       "source_lines": 8000,
-      "reader_sha256": "04f335c6c4da64aeee9dfe0afece702bb9eb27bb8a9b522f4cede17bedb8fd23",
-      "reader_lines": 7983,
-      "summary": "14 internal workflow fields removed"
+      "reader_sha256": "9ba93eabcbb37b6f86f02ee9600e84ee4a513c91211763330a3ba6617edaa916",
+      "reader_lines": 7982,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "47feac71e8953a04df08744b2db3d32bb0b75ce645e91ef21a89648388f75ea0",
+      "source_sha256": "095440deabcc919cbea51798df01df587d642387e3a4c6813fd810d3ab801632",
       "source_lines": 35,
-      "reader_sha256": "6699464de8cb95f4f92bfd7ad694ea87e026c77050123a66dcd8a5163b2aca9c",
+      "reader_sha256": "0deb473c8de649bb01d5dee6fcecb83e9225b3ac8f9be90cea6db2ba2ab44fd1",
       "reader_lines": 37,
       "summary": "reader checksum note added"
     },
@@ -32,7 +32,7 @@
       "source_lines": 96,
       "reader_sha256": "d6d3e30d545cfb8f6702e3cecb62b6fa15d2a5d2c4dad6f68b841859142f9f3f",
       "reader_lines": 117,
-      "summary": "1 internal workflow field removed"
+      "summary": "standalone reader metadata export"
     }
   ]
 }

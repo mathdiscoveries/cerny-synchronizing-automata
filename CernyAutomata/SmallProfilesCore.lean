@@ -12,12 +12,12 @@ set_option maxRecDepth 10000
 set_option maxHeartbeats 2000000
 
 /-!
-# Zero-Mathlib Pure-Kernel Certificate Core for All Eight Sporadic Extremal DFAs
+# Zero-Mathlib Pure-Kernel Certificate Core for Eight Named Sporadic Extremal Examples
 
 Pure Lean 4 (`Init`-only, zero Mathlib, zero `native_decide`) structural evaluators and
-`decide +kernel` certificates covering all eight sporadic non-Černý irreducibly synchronizing
-extremals (`B_3`, `T_{3,1}`, `T_{3,2}`, `CPR_4`, `T_{4,1}`, `T_{4,2}`, `R_5`, and `K_6`
-compression/extension/avoiding profiles):
+`decide +kernel` certificates for eight named non-Černý sporadic extremal transition
+tables (`B_3`, `T_{3,1}`, `T_{3,2}`, `CPR_4`, `T_{4,1}`, `T_{4,2}`, `R_5`, and `K_6`
+compression/extension/avoiding profiles; completeness for `n = 3..6` is not established here):
 
 - Pure `Nat` arithmetic bit extraction (`bitAt m q = (m / 2^q) % 2 == 1`) and `maskOfPred`
   avoiding bitwise well-founded recursion inside the kernel.

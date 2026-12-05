@@ -1,8 +1,7 @@
 {
   "status": "PASS",
   "verify_file": "CernyAutomata/Verify.lean",
-  "declarations_verified": 348,
-  "axioms_stdout_sha256": "e3a55aa4f493c8e2a7eff48d4e9c40417f4239779659388e1b7a7b9734c54726",
+  "print_axioms_statements": 348,
   "kernel_bound": true,
   "spec_footguns": [
     {
@@ -1263,6 +1262,2050 @@
       }
     ]
   },
+  "target": "CernyAutomata",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "CernyAutomata/Sanity.lean",
+  "source_files": 26,
+  "sources_sha256": "581b704fb81ad984e41052fe344fab5bfc793f3bc33814f9ec35e7059d255d7d",
+  "per_file_sha256": {
+    "CernyAutomata.lean": "bbe7809ab0102036a65bfc56d82ad7887e691b40a1d9bc1dc99646aa61a6432d",
+    "CernyAutomata/AutomatonBounds.lean": "68fa2c4ee7ebee394a6cbfe8e38dc0fe73a5bf43b4b21b37a4cdbe5d8de5f5a5",
+    "CernyAutomata/Basic.lean": "d16c0ac12dc0b372966d693cdef9033e96c3c033ef1736202441ad5d05a9f887",
+    "CernyAutomata/CernyWielandtLaws.lean": "6cd1db9f3d31dd7ced53e03afc382010b81ae99bb69a3e8e5b83defa04e5866e",
+    "CernyAutomata/Defs.lean": "e7bd1ce495e9fbb3bc0a0abdc152d7d4189fe5129b6bca5f7f5dc772841d9283",
+    "CernyAutomata/ExtremalWitnesses.lean": "f2174065cb79c405d1b70275e6bf93b99de3bf23ca2de5490465ec5ec70b5496",
+    "CernyAutomata/KariCorank.lean": "49761699da8435a1f9255fe4d531390e738f3026fac2ad01fc7fc852d4fe9d06",
+    "CernyAutomata/PrimalDualBarrier.lean": "975960e15f819d08532fa7eff3057bfdcebf87fabb9d4f92ab8f2c8c0cb75643",
+    "CernyAutomata/RREFAndPowerOfTwo.lean": "4b8aa6812ea03100d9267f57dc91548bac01cacc6f4bf92afeb93a52ba715ca8",
+    "CernyAutomata/Sanity.lean": "5adda11e6df46318a14cfa98f32d576614f8a18068466d8a2d6358c2ffd3bc38",
+    "CernyAutomata/Sink5Bound.lean": "1bc9c59578124ec5caef52f450f680d1f49ec339a804c0fd6142b8b9f6333b89",
+    "CernyAutomata/Sink5CertCore.lean": "61f635d0bb0d77f9bed383cec82be2ace6c1111c146ac88f7251a7d80e074950",
+    "CernyAutomata/Sink5CertS0.lean": "bdf2558504142c792ab7ffa89ef94b9c1134b839cef44700f695655d8d962654",
+    "CernyAutomata/Sink5CertS1.lean": "ca1c92ca04306de423522a4f5be58c9d3ee87bca2a16b80f843704b7a14b5d8f",
+    "CernyAutomata/Sink5CertS2.lean": "cc06d7eb7225136dab863224be1c5ea722ffbb5507f97823f7e23d129a898332",
+    "CernyAutomata/Sink5CertS3.lean": "ee7104dfefd40c1a0ffe6348356f346c75e13132f9b63a2b326d9864ac7dc165",
+    "CernyAutomata/Sink5CertS4.lean": "c24541aa44b31f17f5e8fdd3ad2607b7c53514b6cf60531c6a19cec1460f3b8a",
+    "CernyAutomata/Sink5CertS5.lean": "41ba56241e3eebf8016b128acd8b23f426c648e370cb48c1f3bde0b52d3dfbc8",
+    "CernyAutomata/Sink5CertS6.lean": "c82590eb00e7bdbebccdb2d6867c83c72f89283fc53d7dc7b9b02446922cccdf",
+    "CernyAutomata/Sink5CertS7.lean": "efbbdbdb50f60cb4565dbdd2babb58ed536d1bae1ebd1ef8a52f92f0dd6adcc2",
+    "CernyAutomata/Sink5CertS8.lean": "e4eea77ddf0467c862263aa87deb2c1a80dd544822a6351c7dbda7079fc6ca10",
+    "CernyAutomata/SinkFreeDFABridge.lean": "3102d00dddd2530760da878a7bba92f54b56b6940b987bf3f847fa153704665e",
+    "CernyAutomata/SmallProfiles.lean": "782e320df83dd4ac68dc04625dcbe1c90c8e2924587fd0eb812b01ccd4e74cb2",
+    "CernyAutomata/SmallProfilesCore.lean": "f63200a6ee098ace8a02c788e29d62550fe6bdf5de75442fe2205829adb49f4b",
+    "CernyAutomata/ThreeRegimeQuadratic.lean": "7134dc59c03a9c363d9f8c9eec29cb6c56a4eaa80519286e4ea721ab9babda70",
+    "CernyAutomata/Verify.lean": "2e3f94ad805e2e8eba344d4202cef5812b34e70ad949afa4dbdaa47fb5e2b025"
+  },
+  "inputs_sha256": {
+    "CernyAutomata/Verify.lean": "2e3f94ad805e2e8eba344d4202cef5812b34e70ad949afa4dbdaa47fb5e2b025",
+    "CernyAutomata.lean": "bbe7809ab0102036a65bfc56d82ad7887e691b40a1d9bc1dc99646aa61a6432d",
+    "CernyAutomata/AutomatonBounds.lean": "68fa2c4ee7ebee394a6cbfe8e38dc0fe73a5bf43b4b21b37a4cdbe5d8de5f5a5",
+    "CernyAutomata/Basic.lean": "d16c0ac12dc0b372966d693cdef9033e96c3c033ef1736202441ad5d05a9f887",
+    "CernyAutomata/CernyWielandtLaws.lean": "6cd1db9f3d31dd7ced53e03afc382010b81ae99bb69a3e8e5b83defa04e5866e",
+    "CernyAutomata/Defs.lean": "e7bd1ce495e9fbb3bc0a0abdc152d7d4189fe5129b6bca5f7f5dc772841d9283",
+    "CernyAutomata/ExtremalWitnesses.lean": "f2174065cb79c405d1b70275e6bf93b99de3bf23ca2de5490465ec5ec70b5496",
+    "CernyAutomata/KariCorank.lean": "49761699da8435a1f9255fe4d531390e738f3026fac2ad01fc7fc852d4fe9d06",
+    "CernyAutomata/PrimalDualBarrier.lean": "975960e15f819d08532fa7eff3057bfdcebf87fabb9d4f92ab8f2c8c0cb75643",
+    "CernyAutomata/RREFAndPowerOfTwo.lean": "4b8aa6812ea03100d9267f57dc91548bac01cacc6f4bf92afeb93a52ba715ca8",
+    "CernyAutomata/Sink5Bound.lean": "1bc9c59578124ec5caef52f450f680d1f49ec339a804c0fd6142b8b9f6333b89",
+    "CernyAutomata/Sink5CertCore.lean": "61f635d0bb0d77f9bed383cec82be2ace6c1111c146ac88f7251a7d80e074950",
+    "CernyAutomata/Sink5CertS0.lean": "bdf2558504142c792ab7ffa89ef94b9c1134b839cef44700f695655d8d962654",
+    "CernyAutomata/Sink5CertS1.lean": "ca1c92ca04306de423522a4f5be58c9d3ee87bca2a16b80f843704b7a14b5d8f",
+    "CernyAutomata/Sink5CertS2.lean": "cc06d7eb7225136dab863224be1c5ea722ffbb5507f97823f7e23d129a898332",
+    "CernyAutomata/Sink5CertS3.lean": "ee7104dfefd40c1a0ffe6348356f346c75e13132f9b63a2b326d9864ac7dc165",
+    "CernyAutomata/Sink5CertS4.lean": "c24541aa44b31f17f5e8fdd3ad2607b7c53514b6cf60531c6a19cec1460f3b8a",
+    "CernyAutomata/Sink5CertS5.lean": "41ba56241e3eebf8016b128acd8b23f426c648e370cb48c1f3bde0b52d3dfbc8",
+    "CernyAutomata/Sink5CertS6.lean": "c82590eb00e7bdbebccdb2d6867c83c72f89283fc53d7dc7b9b02446922cccdf",
+    "CernyAutomata/Sink5CertS7.lean": "efbbdbdb50f60cb4565dbdd2babb58ed536d1bae1ebd1ef8a52f92f0dd6adcc2",
+    "CernyAutomata/Sink5CertS8.lean": "e4eea77ddf0467c862263aa87deb2c1a80dd544822a6351c7dbda7079fc6ca10",
+    "CernyAutomata/SinkFreeDFABridge.lean": "3102d00dddd2530760da878a7bba92f54b56b6940b987bf3f847fa153704665e",
+    "CernyAutomata/SmallProfiles.lean": "782e320df83dd4ac68dc04625dcbe1c90c8e2924587fd0eb812b01ccd4e74cb2",
+    "CernyAutomata/SmallProfilesCore.lean": "f63200a6ee098ace8a02c788e29d62550fe6bdf5de75442fe2205829adb49f4b",
+    "CernyAutomata/ThreeRegimeQuadratic.lean": "7134dc59c03a9c363d9f8c9eec29cb6c56a4eaa80519286e4ea721ab9babda70",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8"
+  },
+  "per_file_code_signatures": {
+    "CernyAutomata.lean": {
+      "code_sha256": "a913d93997e3fc7051c315d2183559e9933ab6e3e066b64af3f26222d5db2c6c",
+      "code_lines": 13,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CernyAutomata/AutomatonBounds.lean": {
+      "code_sha256": "3701ba912bdab646a426f91457443ee2d322d3cf4b8226a810ccc1b4f14f95d8",
+      "code_lines": 1179,
+      "doc_slots": [
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "mod_doc"
+        ],
+        [
+          240,
+          false,
+          "mod_doc"
+        ],
+        [
+          570,
+          false,
+          "decl_doc"
+        ],
+        [
+          714,
+          false,
+          "decl_doc"
+        ],
+        [
+          718,
+          false,
+          "mod_doc"
+        ],
+        [
+          1072,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CernyAutomata/Basic.lean": {
+      "code_sha256": "f145f73f6948c5dd8932f50b02e73b0fe2dba97b8a72301030f74e6063ddc64b",
+      "code_lines": 729,
+      "doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "mod_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          159,
+          false,
+          "decl_doc"
+        ],
+        [
+          206,
+          false,
+          "decl_doc"
+        ],
+        [
+          225,
+          false,
+          "decl_doc"
+        ],
+        [
+          228,
+          false,
+          "mod_doc"
+        ],
+        [
+          239,
+          false,
+          "decl_doc"
+        ],
+        [
+          241,
+          false,
+          "decl_doc"
+        ],
+        [
+          298,
+          false,
+          "decl_doc"
+        ],
+        [
+          315,
+          false,
+          "decl_doc"
+        ],
+        [
+          318,
+          false,
+          "mod_doc"
+        ],
+        [
+          318,
+          false,
+          "decl_doc"
+        ],
+        [
+          329,
+          false,
+          "decl_doc"
+        ],
+        [
+          408,
+          false,
+          "decl_doc"
+        ],
+        [
+          460,
+          false,
+          "decl_doc"
+        ],
+        [
+          479,
+          false,
+          "decl_doc"
+        ],
+        [
+          548,
+          false,
+          "decl_doc"
+        ],
+        [
+          562,
+          false,
+          "decl_doc"
+        ],
+        [
+          658,
+          false,
+          "decl_doc"
+        ],
+        [
+          693,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CernyAutomata/CernyWielandtLaws.lean": {
+      "code_sha256": "23eaa0e79bf5b64e3c146b0c340fc18d4c17a2a342cdadd7b243c53111c2b6fe",
+      "code_lines": 1821,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "mod_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ],
+        [
+          230,
+          false,
+          "decl_doc"
+        ],
+        [
+          335,
+          false,
+          "decl_doc"
+        ],
+        [
+          453,
+          false,
+          "mod_doc"
+        ],
+        [
+          453,
+          false,
+          "decl_doc"
+        ],
+        [
+          466,
+          false,
+          "decl_doc"
+        ],
+        [
+          497,
+          false,
+          "decl_doc"
+        ],
+        [
+          525,
+          false,
+          "decl_doc"
+        ],
+        [
+          592,
+          false,
+          "decl_doc"
+        ],
+        [
+          687,
+          false,
+          "mod_doc"
+        ],
+        [
+          687,
+          false,
+          "decl_doc"
+        ],
+        [
+          689,
+          false,
+          "decl_doc"
+        ],
+        [
+          699,
+          false,
+          "decl_doc"
+        ],
+        [
+          873,
+          false,
+          "decl_doc"
+        ],
+        [
+          927,
+          false,
+          "decl_doc"
+        ],
+        [
+          936,
+          false,
+          "decl_doc"
+        ],
+        [
+          1048,
+          false,
+          "mod_doc"
+        ],
+        [
+          1048,
+          false,
+          "decl_doc"
+        ],
+        [
+          1092,
+          false,
+          "decl_doc"
+        ],
+        [
+          1212,
+          false,
+          "decl_doc"
+        ],
+        [
+          1229,
+          false,
+          "decl_doc"
+        ],
+        [
+          1268,
+          false,
+          "decl_doc"
+        ],
+        [
+          1349,
+          false,
+          "decl_doc"
+        ],
+        [
+          1400,
+          false,
+          "mod_doc"
+        ],
+        [
+          1400,
+          false,
+          "decl_doc"
+        ],
+        [
+          1573,
+          false,
+          "decl_doc"
+        ],
+        [
+          1699,
+          false,
+          "decl_doc"
+        ],
+        [
+          1743,
+          false,
+          "mod_doc"
+        ],
+        [
+          1743,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CernyAutomata/Defs.lean": {
+      "code_sha256": "f47eb6b32d0567d51c1c338305d5f603048e9ebd7d69517c4e61c63d522f1e50",
+      "code_lines": 422,
+      "doc_slots": [
+        [
+          23,
+          false,
+          "mod_doc"
+        ],
+        [
+          25,
+          false,
+          "mod_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "mod_doc"
+        ],
+        [
+          116,
+          false,
+          "mod_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          140,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "mod_doc"
+        ],
+        [
+          187,
+          false,
+          "mod_doc"
+        ],
+        [
+          196,
+          false,
+          "mod_doc"
+        ],
+        [
+          202,
+          false,
+          "mod_doc"
+        ],
+        [
+          296,
+          false,
+          "mod_doc"
+        ],
+        [
+          311,
+          false,
+          "mod_doc"
+        ],
+        [
+          311,
+          false,
+          "decl_doc"
+        ],
+        [
+          313,
+          false,
+          "decl_doc"
+        ],
+        [
+          318,
+          false,
+          "decl_doc"
+        ],
+        [
+          321,
+          false,
+          "mod_doc"
+        ],
+        [
+          321,
+          false,
+          "decl_doc"
+        ],
+        [
+          325,
+          false,
+          "decl_doc"
+        ],
+        [
+          329,
+          false,
+          "decl_doc"
+        ],
+        [
+          338,
+          false,
+          "decl_doc"
+        ],
+        [
+          350,
+          false,
+          "decl_doc"
+        ],
+        [
+          362,
+          false,
+          "decl_doc"
+        ],
+        [
+          373,
+          false,
+          "decl_doc"
+        ],
+        [
+          388,
+          false,
+          "decl_doc"
+        ],
+        [
+          403,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CernyAutomata/ExtremalWitnesses.lean": {
+      "code_sha256": "49e110d6e30e9815ecb3cd87c41af58ef90bad059ff47203f6b062003be96ca7",
+      "code_lines": 325,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          123,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          183,
+          false,
+          "decl_doc"
+        ],
+        [
+          202,
+          false,
+          "decl_doc"
+        ],
+        [
+          213,
+          false,
+          "decl_doc"
+        ],
+        [
+          224,
+          false,
+          "mod_doc"
+        ],
+        [
+          230,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          244,
+          false,
+          "mod_doc"
+        ],
+        [
+          246,
+          false,
+          "decl_doc"
+        ],
+        [
+          256,
+          false,
+          "mod_doc"
+        ],
+        [
+          256,
+          false,
+          "decl_doc"
+        ],
+        [
+          267,
+          false,
+          "decl_doc"
+        ],
+        [
+          272,
+          false,
+          "decl_doc"
+        ],
+        [
+          292,
+          false,
+          "decl_doc"
+        ],
+        [
+          300,
+          false,
+          "mod_doc"
+        ],
+        [
+          310,
+          false,
+          "decl_doc"
+        ],
+        [
+          317,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CernyAutomata/KariCorank.lean": {
+      "code_sha256": "243e06d7be7cd138a533ec03415ba990472a16c8748748fcaf0892494f8b6759",
+      "code_lines": 118,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CernyAutomata/PrimalDualBarrier.lean": {
+      "code_sha256": "54a89f561d49cc1a22721ab9c0c9aaf1a2caa08fbfc4c41c9b5d831b8207e368",
+      "code_lines": 319,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "mod_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "mod_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "mod_doc"
+        ],
+        [
+          123,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ],
+        [
+          203,
+          false,
+          "decl_doc"
+        ],
+        [
+          212,
+          false,
+          "decl_doc"
+        ],
+        [
+          275,
+          false,
+          "decl_doc"
+        ],
+        [
+          284,
+          false,
+          "decl_doc"
+        ],
+        [
+          291,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CernyAutomata/RREFAndPowerOfTwo.lean": {
+      "code_sha256": "c39114443c8541de246815525ec6980559278b9287a80a38602f20d9f9443c0b",
+      "code_lines": 803,
+      "doc_slots": [
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          175,
+          false,
+          "decl_doc"
+        ],
+        [
+          193,
+          false,
+          "decl_doc"
+        ],
+        [
+          210,
+          false,
+          "decl_doc"
+        ],
+        [
+          241,
+          false,
+          "decl_doc"
+        ],
+        [
+          286,
+          false,
+          "decl_doc"
+        ],
+        [
+          340,
+          false,
+          "mod_doc"
+        ],
+        [
+          340,
+          false,
+          "decl_doc"
+        ],
+        [
+          368,
+          false,
+          "decl_doc"
+        ],
+        [
+          541,
+          false,
+          "mod_doc"
+        ],
+        [
+          541,
+          false,
+          "decl_doc"
+        ],
+        [
+          552,
+          false,
+          "mod_doc"
+        ],
+        [
+          552,
+          false,
+          "decl_doc"
+        ],
+        [
+          605,
+          false,
+          "decl_doc"
+        ],
+        [
+          653,
+          false,
+          "decl_doc"
+        ],
+        [
+          704,
+          false,
+          "decl_doc"
+        ],
+        [
+          750,
+          false,
+          "decl_doc"
+        ],
+        [
+          796,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CernyAutomata/Sanity.lean": {
+      "code_sha256": "6acdc11faf33ee48b8480c2518f236bf125619c3807354bc9c408305b9274a97",
+      "code_lines": 793,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          80,
+          false,
+          "mod_doc"
+        ],
+        [
+          284,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CernyAutomata/Sink5Bound.lean": {
+      "code_sha256": "8d559b6cb8989bbc0162cc319680bbd142dc6ca0d9c131fadc68d03aa7d99927",
+      "code_lines": 497,
+      "doc_slots": [
+        [
+          17,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "mod_doc"
+        ],
+        [
+          205,
+          false,
+          "mod_doc"
+        ],
+        [
+          392,
+          false,
+          "mod_doc"
+        ],
+        [
+          450,
+          false,
+          "decl_doc"
+        ],
+        [
+          460,
+          false,
+          "decl_doc"
+        ],
+        [
+          470,
+          false,
+          "decl_doc"
+        ],
+        [
+          480,
+          false,
+          "decl_doc"
+        ],
+        [
+          490,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CernyAutomata/Sink5CertCore.lean": {
+      "code_sha256": "cd9be4380af793752414b6db80033318a8a04fe8c01fc7f9e1b0a3bb8b9c54f9",
+      "code_lines": 94,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CernyAutomata/Sink5CertS0.lean": {
+      "code_sha256": "386f2f102a5e9bc1b114e5079869f9e88f444ea0d3b437d33b6e8c471a6ef5e7",
+      "code_lines": 32,
+      "doc_slots": [
+        [
+          22,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CernyAutomata/Sink5CertS1.lean": {
+      "code_sha256": "a5ffa9eced4389408e36b6f536fa2b02ccb49a6ffe234aae1c86963fcc1889bb",
+      "code_lines": 32,
+      "doc_slots": [
+        [
+          22,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CernyAutomata/Sink5CertS2.lean": {
+      "code_sha256": "b9b6fb7dd56391f3800f61bf61fd9a12ec5ed8eabae8f19aacf350b5984b4ccc",
+      "code_lines": 32,
+      "doc_slots": [
+        [
+          22,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CernyAutomata/Sink5CertS3.lean": {
+      "code_sha256": "0392556ca81bd12b2e49c9b01ef2a9eeca09d25b64b639a65de50ee61e0beaf4",
+      "code_lines": 32,
+      "doc_slots": [
+        [
+          22,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CernyAutomata/Sink5CertS4.lean": {
+      "code_sha256": "90677b3d1b7b3e29c89003df16411e70b9dc1b64706d041e91dff359f8b8c3e3",
+      "code_lines": 32,
+      "doc_slots": [
+        [
+          22,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CernyAutomata/Sink5CertS5.lean": {
+      "code_sha256": "9d1ef389e46539fa99e49cc458ff2126c9177c1a5aa9f5f17f8070680d8958ac",
+      "code_lines": 32,
+      "doc_slots": [
+        [
+          22,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CernyAutomata/Sink5CertS6.lean": {
+      "code_sha256": "e9ebaf30b3ada432bfab9e4f6bf27f59f968525b6c5c4cdbbac89fc5571b66a8",
+      "code_lines": 32,
+      "doc_slots": [
+        [
+          22,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CernyAutomata/Sink5CertS7.lean": {
+      "code_sha256": "6be2add9b8e2a76e74befed87c78392a929e6ec0b7b4e58ecdb628aa0a034c9e",
+      "code_lines": 32,
+      "doc_slots": [
+        [
+          22,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CernyAutomata/Sink5CertS8.lean": {
+      "code_sha256": "9415c3f4d286a3ff70fad7b9dc4212aa96502f872f713078045954ec8b16a78d",
+      "code_lines": 32,
+      "doc_slots": [
+        [
+          22,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CernyAutomata/SinkFreeDFABridge.lean": {
+      "code_sha256": "d32bec106afe9026d06098c1eaa79642340308a82e77bf1ebc5865b907944fd9",
+      "code_lines": 927,
+      "doc_slots": [
+        [
+          17,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "mod_doc"
+        ],
+        [
+          337,
+          false,
+          "mod_doc"
+        ],
+        [
+          613,
+          false,
+          "mod_doc"
+        ],
+        [
+          890,
+          false,
+          "decl_doc"
+        ],
+        [
+          896,
+          false,
+          "decl_doc"
+        ],
+        [
+          901,
+          false,
+          "decl_doc"
+        ],
+        [
+          911,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CernyAutomata/SmallProfiles.lean": {
+      "code_sha256": "4cdd96f8573b4b4338d79565e922cba064f3931d35c5198880fe2729d176af71",
+      "code_lines": 941,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          190,
+          false,
+          "mod_doc"
+        ],
+        [
+          396,
+          false,
+          "mod_doc"
+        ],
+        [
+          624,
+          false,
+          "mod_doc"
+        ],
+        [
+          856,
+          false,
+          "decl_doc"
+        ],
+        [
+          865,
+          false,
+          "decl_doc"
+        ],
+        [
+          874,
+          false,
+          "decl_doc"
+        ],
+        [
+          883,
+          false,
+          "decl_doc"
+        ],
+        [
+          894,
+          false,
+          "decl_doc"
+        ],
+        [
+          905,
+          false,
+          "decl_doc"
+        ],
+        [
+          916,
+          false,
+          "decl_doc"
+        ],
+        [
+          929,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CernyAutomata/SmallProfilesCore.lean": {
+      "code_sha256": "3120bbe8cdade3476adb36c19473fd3074d8f972e2d9674f266ba15b44825033",
+      "code_lines": 941,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          124,
+          false,
+          "mod_doc"
+        ],
+        [
+          195,
+          false,
+          "mod_doc"
+        ],
+        [
+          267,
+          false,
+          "mod_doc"
+        ],
+        [
+          339,
+          false,
+          "mod_doc"
+        ],
+        [
+          437,
+          false,
+          "mod_doc"
+        ],
+        [
+          536,
+          false,
+          "mod_doc"
+        ],
+        [
+          635,
+          false,
+          "mod_doc"
+        ],
+        [
+          771,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CernyAutomata/ThreeRegimeQuadratic.lean": {
+      "code_sha256": "846de44a09eada654ba089ec7c71fea5b2784542e21a1a134b452245380aa75d",
+      "code_lines": 1910,
+      "doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          158,
+          false,
+          "mod_doc"
+        ],
+        [
+          158,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ],
+        [
+          183,
+          false,
+          "decl_doc"
+        ],
+        [
+          201,
+          false,
+          "decl_doc"
+        ],
+        [
+          277,
+          false,
+          "decl_doc"
+        ],
+        [
+          322,
+          false,
+          "decl_doc"
+        ],
+        [
+          330,
+          false,
+          "decl_doc"
+        ],
+        [
+          339,
+          false,
+          "decl_doc"
+        ],
+        [
+          357,
+          false,
+          "decl_doc"
+        ],
+        [
+          370,
+          false,
+          "decl_doc"
+        ],
+        [
+          596,
+          false,
+          "decl_doc"
+        ],
+        [
+          638,
+          false,
+          "decl_doc"
+        ],
+        [
+          725,
+          false,
+          "mod_doc"
+        ],
+        [
+          728,
+          false,
+          "decl_doc"
+        ],
+        [
+          843,
+          false,
+          "decl_doc"
+        ],
+        [
+          861,
+          false,
+          "decl_doc"
+        ],
+        [
+          871,
+          false,
+          "mod_doc"
+        ],
+        [
+          871,
+          false,
+          "decl_doc"
+        ],
+        [
+          943,
+          false,
+          "decl_doc"
+        ],
+        [
+          1031,
+          false,
+          "decl_doc"
+        ],
+        [
+          1072,
+          false,
+          "decl_doc"
+        ],
+        [
+          1225,
+          false,
+          "decl_doc"
+        ],
+        [
+          1405,
+          false,
+          "mod_doc"
+        ],
+        [
+          1405,
+          false,
+          "decl_doc"
+        ],
+        [
+          1411,
+          false,
+          "decl_doc"
+        ],
+        [
+          1416,
+          false,
+          "decl_doc"
+        ],
+        [
+          1420,
+          false,
+          "decl_doc"
+        ],
+        [
+          1433,
+          false,
+          "decl_doc"
+        ],
+        [
+          1447,
+          false,
+          "decl_doc"
+        ],
+        [
+          1482,
+          false,
+          "decl_doc"
+        ],
+        [
+          1625,
+          false,
+          "decl_doc"
+        ],
+        [
+          1721,
+          false,
+          "mod_doc"
+        ],
+        [
+          1721,
+          false,
+          "decl_doc"
+        ],
+        [
+          1795,
+          false,
+          "decl_doc"
+        ],
+        [
+          1809,
+          false,
+          "decl_doc"
+        ],
+        [
+          1816,
+          false,
+          "mod_doc"
+        ],
+        [
+          1816,
+          false,
+          "decl_doc"
+        ],
+        [
+          1820,
+          false,
+          "decl_doc"
+        ],
+        [
+          1822,
+          false,
+          "decl_doc"
+        ],
+        [
+          1891,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CernyAutomata/Verify.lean": {
+      "code_sha256": "c65b886fdc9b2fc720d2273eade02e166eaad513cc4b714656ded513226fead9",
+      "code_lines": 698,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          140,
+          false,
+          "mod_doc"
+        ],
+        [
+          208,
+          false,
+          "mod_doc"
+        ],
+        [
+          322,
+          false,
+          "mod_doc"
+        ],
+        [
+          400,
+          false,
+          "mod_doc"
+        ],
+        [
+          510,
+          false,
+          "mod_doc"
+        ],
+        [
+          602,
+          false,
+          "mod_doc"
+        ],
+        [
+          616,
+          false,
+          "mod_doc"
+        ],
+        [
+          640,
+          false,
+          "mod_doc"
+        ],
+        [
+          650,
+          false,
+          "mod_doc"
+        ],
+        [
+          664,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+    "lakefile.toml": "c01798d3eb4a504c40f8456ff08d681d0188b3de0dc9e3bfcd1f2acca84041cd"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "CernyAutomata.evalWord_idDFA2",
+      "CernyAutomata.cerny4_stronglyConnected",
+      "CernyAutomata.constTwoDFA_sync",
+      "CernyAutomata.constTwoDFA_sinkFree",
+      "CernyAutomata.constTwoDFA_frankl",
+      "CernyAutomata.constTwoDFA_pin",
+      "CernyAutomata.cubicEnvelope_sos_identity_nonvacuous",
+      "CernyAutomata.cubicEnvelope_le_shitovConst_nonvacuous",
+      "CernyAutomata.cubicEnvelope_eq_shitovConst_iff_nonvacuous",
+      "CernyAutomata.lemma3_upper_sos_identity_nonvacuous",
+      "CernyAutomata.lemma3_barrier_all_z_nonvacuous",
+      "CernyAutomata.primalS_sum_le_rho_nonvacuous",
+      "CernyAutomata.primalCubicRatio_closed_form_nonvacuous",
+      "CernyAutomata.floor_as24ClosedRat_nonvacuous",
+      "CernyAutomata.as24_small_ge_pinFrankl_nonvacuous",
+      "CernyAutomata.as24_lt_pinFrankl_ge_159_nonvacuous",
+      "CernyAutomata.as24_theorem_1_2_sinkfree_ge_159_nonvacuous",
+      "CernyAutomata.rystsov_le_as24ClosedPoly_nonvacuous",
+      "CernyAutomata.exists_pivot_coords_nonvacuous",
+      "CernyAutomata.card_zeroOne_in_submodule_le_nonvacuous",
+      "CernyAutomata.card_nonzero_zeroOne_in_submodule_le_nonvacuous",
+      "CernyAutomata.cor2A_dim_norm0_ge_nonvacuous",
+      "CernyAutomata.cor2B_dim_zeroAt_ge_nonvacuous",
+      "CernyAutomata.pow2_distinct_sizes_sum_nonvacuous",
+      "CernyAutomata.pow2_complement_sum_parity_sharpening_nonvacuous",
+      "CernyAutomata.eulerianBound_eq_sum_nonvacuous",
+      "CernyAutomata.avoidingBound_eq_sum_nonvacuous",
+      "CernyAutomata.eulerianBound_lt_kari_nonvacuous",
+      "CernyAutomata.avoidingBound_lt_szykula_nonvacuous",
+      "CernyAutomata.isPseudoEulerian_of_isEulerian_nonvacuous",
+      "CernyAutomata.pseudo_eulerian_reset_threshold_le_nonvacuous",
+      "CernyAutomata.eulerian_reset_threshold_le_nonvacuous",
+      "CernyAutomata.strongly_connected_avoiding_threshold_le_nonvacuous",
+      "CernyAutomata.cerny_upper_bound_nonvacuous",
+      "CernyAutomata.wielandt_upper_bound_nonvacuous",
+      "CernyAutomata.rystsov_sink_reset_threshold_le_nonvacuous",
+      "CernyAutomata.rystsovSinkDFA_exact_rt_nonvacuous",
+      "CernyAutomata.cmaxCerny_two_nonvacuous",
+      "CernyAutomata.cmaxCerny_sub_cmaxWielandt_nonvacuous",
+      "CernyAutomata.cerny_ext_exact_nonvacuous",
+      "CernyAutomata.wielandt_ext_exact_nonvacuous",
+      "CernyAutomata.wielandt_avoiding_exact_nonvacuous",
+      "CernyAutomata.frobeniusNotInSemigroup_nonvacuous",
+      "CernyAutomata.wielandt_exact_rt_nonvacuous",
+      "CernyAutomata.cerny_cmax_exact_nonvacuous",
+      "CernyAutomata.wielandt_cmax_exact_nonvacuous",
+      "CernyAutomata.cerny_rank_wall_barrier_nonvacuous",
+      "CernyAutomata.eul4Witness1_isEulerian_nonvacuous",
+      "CernyAutomata.eul6Witness_isEulerian_nonvacuous",
+      "CernyAutomata.martyugin7Witness_isEulerian_nonvacuous",
+      "CernyAutomata.binary_sink5_reset_threshold_le_9_nonvacuous",
+      "CernyAutomata.szykula_lemma2_nonvacuous",
+      "CernyAutomata.pin_frankl_dfa_bound_nonvacuous",
+      "CernyAutomata.as24_sinkfree_dfa_bound_ge_159_nonvacuous",
+      "CernyAutomata.as24_dfa_bound_all_n_nonvacuous",
+      "CernyAutomata.sanity_DFA_pos",
+      "CernyAutomata.sanity_DFA_neg",
+      "CernyAutomata.sanity_evalWord_pos",
+      "CernyAutomata.sanity_evalWord_neg",
+      "CernyAutomata.sanity_imgSet_pos",
+      "CernyAutomata.sanity_imgSet_neg",
+      "CernyAutomata.sanity_preimgSet_pos",
+      "CernyAutomata.sanity_preimgSet_neg",
+      "CernyAutomata.sanity_IsSyncWord_pos",
+      "CernyAutomata.sanity_IsSyncWord_neg",
+      "CernyAutomata.sanity_IsSynchronizing_pos",
+      "CernyAutomata.sanity_IsSynchronizing_neg",
+      "CernyAutomata.sanity_HasResetThresholdAtMost_pos",
+      "CernyAutomata.sanity_HasResetThresholdAtMost_neg",
+      "CernyAutomata.sanity_HasExactResetThreshold_pos",
+      "CernyAutomata.sanity_HasExactResetThreshold_neg",
+      "CernyAutomata.sanity_IsAvoidWord_pos",
+      "CernyAutomata.sanity_IsAvoidWord_neg",
+      "CernyAutomata.sanity_HasExactAvoidingThreshold_pos",
+      "CernyAutomata.sanity_HasExactAvoidingThreshold_neg",
+      "CernyAutomata.sanity_IsCompWord_pos",
+      "CernyAutomata.sanity_IsCompWord_neg",
+      "CernyAutomata.sanity_IsExtWord_pos",
+      "CernyAutomata.sanity_IsExtWord_neg",
+      "CernyAutomata.sanity_IsSinkState_pos",
+      "CernyAutomata.sanity_IsSinkState_neg",
+      "CernyAutomata.sanity_IsEulerian_pos",
+      "CernyAutomata.sanity_IsEulerian_neg",
+      "CernyAutomata.sanity_CernyDFA_pos",
+      "CernyAutomata.sanity_CernyDFA_neg",
+      "CernyAutomata.sanity_WielandtDFA_pos",
+      "CernyAutomata.sanity_WielandtDFA_neg",
+      "CernyAutomata.sanity_RystsovSinkDFA_pos",
+      "CernyAutomata.sanity_RystsovSinkDFA_neg",
+      "CernyAutomata.sanity_shitovConst_pos",
+      "CernyAutomata.sanity_shitovConst_neg",
+      "CernyAutomata.sanity_shitovG_pos",
+      "CernyAutomata.sanity_shitovG_neg",
+      "CernyAutomata.sanity_shitovX0_pos",
+      "CernyAutomata.sanity_shitovX0_neg",
+      "CernyAutomata.sanity_shitovH_pos",
+      "CernyAutomata.sanity_shitovH_neg",
+      "CernyAutomata.sanity_cubicEnvelope_pos",
+      "CernyAutomata.sanity_cubicEnvelope_neg",
+      "CernyAutomata.sanity_primalLam_pos",
+      "CernyAutomata.sanity_primalLam_neg",
+      "CernyAutomata.sanity_lemma3Upper_pos",
+      "CernyAutomata.sanity_lemma3Upper_neg",
+      "CernyAutomata.sanity_lemma3Bound_pos",
+      "CernyAutomata.sanity_lemma3Bound_neg",
+      "CernyAutomata.sanity_primalS_pos",
+      "CernyAutomata.sanity_primalS_neg",
+      "CernyAutomata.sanity_primalPrefixTS_pos",
+      "CernyAutomata.sanity_primalPrefixTS_neg",
+      "CernyAutomata.sanity_primalPhi_pos",
+      "CernyAutomata.sanity_primalPhi_neg",
+      "CernyAutomata.sanity_primalCubicRatio_pos",
+      "CernyAutomata.sanity_primalCubicRatio_neg",
+      "CernyAutomata.sanity_pinFrankl_pos",
+      "CernyAutomata.sanity_pinFrankl_neg",
+      "CernyAutomata.sanity_as24ClosedRat_pos",
+      "CernyAutomata.sanity_as24ClosedRat_neg",
+      "CernyAutomata.sanity_as24ClosedPoly_pos",
+      "CernyAutomata.sanity_as24ClosedPoly_neg",
+      "CernyAutomata.sanity_threeRegimeClosedPoly_pos",
+      "CernyAutomata.sanity_threeRegimeClosedPoly_neg",
+      "CernyAutomata.sanity_szykulaPoly_pos",
+      "CernyAutomata.sanity_szykulaPoly_neg",
+      "CernyAutomata.sanity_oneSixthPoly_pos",
+      "CernyAutomata.sanity_oneSixthPoly_neg",
+      "CernyAutomata.sanity_harmonicSum_pos",
+      "CernyAutomata.sanity_harmonicSum_neg",
+      "CernyAutomata.sanity_dualUpperBound_pos",
+      "CernyAutomata.sanity_dualUpperBound_neg",
+      "CernyAutomata.sanity_SinkFreeCorankProfile_pos",
+      "CernyAutomata.sanity_SinkFreeCorankProfile_neg",
+      "CernyAutomata.sanity_totalReset_pos",
+      "CernyAutomata.sanity_totalReset_neg",
+      "CernyAutomata.sanity_charVec_pos",
+      "CernyAutomata.sanity_charVec_neg",
+      "CernyAutomata.sanity_onesVec_pos",
+      "CernyAutomata.sanity_onesVec_neg",
+      "CernyAutomata.sanity_IsZeroOne_pos",
+      "CernyAutomata.sanity_IsZeroOne_neg",
+      "CernyAutomata.sanity_sumFunctional_pos",
+      "CernyAutomata.sanity_sumFunctional_neg",
+      "CernyAutomata.sanity_zeroSumSubspace_pos",
+      "CernyAutomata.sanity_zeroSumSubspace_neg",
+      "CernyAutomata.sanity_zeroAtSubspace_pos",
+      "CernyAutomata.sanity_zeroAtSubspace_neg",
+      "CernyAutomata.sanity_coordEval_pos",
+      "CernyAutomata.sanity_coordEval_neg",
+      "CernyAutomata.sanity_restrictCoords_pos",
+      "CernyAutomata.sanity_restrictCoords_neg",
+      "CernyAutomata.sanity_c5CollisionS1_pos",
+      "CernyAutomata.sanity_c5CollisionS1_neg",
+      "CernyAutomata.sanity_c5CollisionS2_pos",
+      "CernyAutomata.sanity_c5CollisionS2_neg",
+      "CernyAutomata.sanity_eulerianBound_pos",
+      "CernyAutomata.sanity_eulerianBound_neg",
+      "CernyAutomata.sanity_isPow2Ge4_pos",
+      "CernyAutomata.sanity_isPow2Ge4_neg",
+      "CernyAutomata.sanity_eulerianBoundPow2_pos",
+      "CernyAutomata.sanity_eulerianBoundPow2_neg",
+      "CernyAutomata.sanity_avoidingBound_pos",
+      "CernyAutomata.sanity_avoidingBound_neg",
+      "CernyAutomata.sanity_IsPseudoEulerian_pos",
+      "CernyAutomata.sanity_IsPseudoEulerian_neg",
+      "CernyAutomata.sanity_IsStronglyConnected_pos",
+      "CernyAutomata.sanity_IsStronglyConnected_neg",
+      "CernyAutomata.sanity_HasAvoidingThresholdAtMost_pos",
+      "CernyAutomata.sanity_HasAvoidingThresholdAtMost_neg",
+      "CernyAutomata.sanity_cmaxCerny_pos",
+      "CernyAutomata.sanity_cmaxCerny_neg",
+      "CernyAutomata.sanity_cmaxWielandt_pos",
+      "CernyAutomata.sanity_cmaxWielandt_neg",
+      "CernyAutomata.sanity_prefixSubset_pos",
+      "CernyAutomata.sanity_prefixSubset_neg",
+      "CernyAutomata.sanity_eul4Witness1_pos",
+      "CernyAutomata.sanity_eul4Witness1_neg",
+      "CernyAutomata.sanity_eul4Witness2_pos",
+      "CernyAutomata.sanity_eul4Witness2_neg",
+      "CernyAutomata.sanity_tern3AvoidWitness_pos",
+      "CernyAutomata.sanity_tern3AvoidWitness_neg",
+      "CernyAutomata.sanity_eul6Witness_pos",
+      "CernyAutomata.sanity_eul6Witness_neg",
+      "CernyAutomata.sanity_martyugin7Witness_pos",
+      "CernyAutomata.sanity_martyugin7Witness_neg",
+      "CernyAutomata.sanity_sink5Witness_pos",
+      "CernyAutomata.sanity_sink5Witness_neg",
+      "CernyAutomata.sanity_sink6Witness_pos",
+      "CernyAutomata.sanity_sink6Witness_neg",
+      "CernyAutomata.sanity_HasExactRankThreshold_pos",
+      "CernyAutomata.sanity_HasExactRankThreshold_neg",
+      "CernyAutomata.sanity_kari6DFA_pos",
+      "CernyAutomata.sanity_kari6DFA_neg",
+      "CernyAutomata.sanity_IsSinkFree_pos",
+      "CernyAutomata.sanity_IsSinkFree_neg",
+      "CernyAutomata.sanity_FranklSubsetCompBound_pos",
+      "CernyAutomata.sanity_FranklSubsetCompBound_neg",
+      "CernyAutomata.sanity_PinRank3Bound_pos",
+      "CernyAutomata.sanity_PinRank3Bound_neg",
+      "CernyAutomata.sanity_HasExactCompThreshold_pos",
+      "CernyAutomata.sanity_HasExactCompThreshold_neg",
+      "CernyAutomata.sanity_HasExactExtThreshold_pos",
+      "CernyAutomata.sanity_HasExactExtThreshold_neg",
+      "CernyAutomata.sanity_b3DFA_pos",
+      "CernyAutomata.sanity_b3DFA_neg",
+      "CernyAutomata.sanity_t31DFA_pos",
+      "CernyAutomata.sanity_t31DFA_neg",
+      "CernyAutomata.sanity_t32DFA_pos",
+      "CernyAutomata.sanity_t32DFA_neg",
+      "CernyAutomata.sanity_cpr4DFA_pos",
+      "CernyAutomata.sanity_cpr4DFA_neg",
+      "CernyAutomata.sanity_t41DFA_pos",
+      "CernyAutomata.sanity_t41DFA_neg",
+      "CernyAutomata.sanity_t42DFA_pos",
+      "CernyAutomata.sanity_t42DFA_neg",
+      "CernyAutomata.sanity_roman5DFA_pos",
+      "CernyAutomata.sanity_roman5DFA_neg"
+    ],
+    "nonvacuous_witnesses": 49,
+    "positive_tests": 86,
+    "negative_tests": 80,
+    "errors": []
+  },
+  "declarations_verified": 348,
+  "axioms_stdout_sha256": "e3a55aa4f493c8e2a7eff48d4e9c40417f4239779659388e1b7a7b9734c54726",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -5936,2047 +7979,5 @@
         "statement": "∃ (n : ℕ) (q : Fin n) (ℱ : Finset (Finset (Fin n))) (_ : ℱ.Nonempty) (_ : ∀ S ∈ ℱ, q ∈ S), True"
       }
     ]
-  },
-  "target": "CernyAutomata",
-  "spec_file": "Challenge.lean",
-  "sanity_file": "CernyAutomata/Sanity.lean",
-  "source_files": 26,
-  "sources_sha256": "b8abadf9f64bfed06935662a751dcdde510c9968a1f30aac2180169701d0b768",
-  "per_file_sha256": {
-    "CernyAutomata.lean": "bbe7809ab0102036a65bfc56d82ad7887e691b40a1d9bc1dc99646aa61a6432d",
-    "CernyAutomata/AutomatonBounds.lean": "68fa2c4ee7ebee394a6cbfe8e38dc0fe73a5bf43b4b21b37a4cdbe5d8de5f5a5",
-    "CernyAutomata/Basic.lean": "d16c0ac12dc0b372966d693cdef9033e96c3c033ef1736202441ad5d05a9f887",
-    "CernyAutomata/CernyWielandtLaws.lean": "6cd1db9f3d31dd7ced53e03afc382010b81ae99bb69a3e8e5b83defa04e5866e",
-    "CernyAutomata/Defs.lean": "e7bd1ce495e9fbb3bc0a0abdc152d7d4189fe5129b6bca5f7f5dc772841d9283",
-    "CernyAutomata/ExtremalWitnesses.lean": "f2174065cb79c405d1b70275e6bf93b99de3bf23ca2de5490465ec5ec70b5496",
-    "CernyAutomata/KariCorank.lean": "49761699da8435a1f9255fe4d531390e738f3026fac2ad01fc7fc852d4fe9d06",
-    "CernyAutomata/PrimalDualBarrier.lean": "975960e15f819d08532fa7eff3057bfdcebf87fabb9d4f92ab8f2c8c0cb75643",
-    "CernyAutomata/RREFAndPowerOfTwo.lean": "4b8aa6812ea03100d9267f57dc91548bac01cacc6f4bf92afeb93a52ba715ca8",
-    "CernyAutomata/Sanity.lean": "5adda11e6df46318a14cfa98f32d576614f8a18068466d8a2d6358c2ffd3bc38",
-    "CernyAutomata/Sink5Bound.lean": "1bc9c59578124ec5caef52f450f680d1f49ec339a804c0fd6142b8b9f6333b89",
-    "CernyAutomata/Sink5CertCore.lean": "61f635d0bb0d77f9bed383cec82be2ace6c1111c146ac88f7251a7d80e074950",
-    "CernyAutomata/Sink5CertS0.lean": "bdf2558504142c792ab7ffa89ef94b9c1134b839cef44700f695655d8d962654",
-    "CernyAutomata/Sink5CertS1.lean": "ca1c92ca04306de423522a4f5be58c9d3ee87bca2a16b80f843704b7a14b5d8f",
-    "CernyAutomata/Sink5CertS2.lean": "cc06d7eb7225136dab863224be1c5ea722ffbb5507f97823f7e23d129a898332",
-    "CernyAutomata/Sink5CertS3.lean": "ee7104dfefd40c1a0ffe6348356f346c75e13132f9b63a2b326d9864ac7dc165",
-    "CernyAutomata/Sink5CertS4.lean": "c24541aa44b31f17f5e8fdd3ad2607b7c53514b6cf60531c6a19cec1460f3b8a",
-    "CernyAutomata/Sink5CertS5.lean": "41ba56241e3eebf8016b128acd8b23f426c648e370cb48c1f3bde0b52d3dfbc8",
-    "CernyAutomata/Sink5CertS6.lean": "c82590eb00e7bdbebccdb2d6867c83c72f89283fc53d7dc7b9b02446922cccdf",
-    "CernyAutomata/Sink5CertS7.lean": "efbbdbdb50f60cb4565dbdd2babb58ed536d1bae1ebd1ef8a52f92f0dd6adcc2",
-    "CernyAutomata/Sink5CertS8.lean": "e4eea77ddf0467c862263aa87deb2c1a80dd544822a6351c7dbda7079fc6ca10",
-    "CernyAutomata/SinkFreeDFABridge.lean": "3102d00dddd2530760da878a7bba92f54b56b6940b987bf3f847fa153704665e",
-    "CernyAutomata/SmallProfiles.lean": "75b568564e2db2a874f146f38d4bf96e0e615331f60d64666ef6e50aaa8ab9be",
-    "CernyAutomata/SmallProfilesCore.lean": "3fcb88b89abea8b8d40c7a1bc8588cf973afb1477736f881e111a3a328f8f2b6",
-    "CernyAutomata/ThreeRegimeQuadratic.lean": "7134dc59c03a9c363d9f8c9eec29cb6c56a4eaa80519286e4ea721ab9babda70",
-    "CernyAutomata/Verify.lean": "2e3f94ad805e2e8eba344d4202cef5812b34e70ad949afa4dbdaa47fb5e2b025"
-  },
-  "inputs_sha256": {
-    "CernyAutomata/Verify.lean": "2e3f94ad805e2e8eba344d4202cef5812b34e70ad949afa4dbdaa47fb5e2b025",
-    "CernyAutomata.lean": "bbe7809ab0102036a65bfc56d82ad7887e691b40a1d9bc1dc99646aa61a6432d",
-    "CernyAutomata/AutomatonBounds.lean": "68fa2c4ee7ebee394a6cbfe8e38dc0fe73a5bf43b4b21b37a4cdbe5d8de5f5a5",
-    "CernyAutomata/Basic.lean": "d16c0ac12dc0b372966d693cdef9033e96c3c033ef1736202441ad5d05a9f887",
-    "CernyAutomata/CernyWielandtLaws.lean": "6cd1db9f3d31dd7ced53e03afc382010b81ae99bb69a3e8e5b83defa04e5866e",
-    "CernyAutomata/Defs.lean": "e7bd1ce495e9fbb3bc0a0abdc152d7d4189fe5129b6bca5f7f5dc772841d9283",
-    "CernyAutomata/ExtremalWitnesses.lean": "f2174065cb79c405d1b70275e6bf93b99de3bf23ca2de5490465ec5ec70b5496",
-    "CernyAutomata/KariCorank.lean": "49761699da8435a1f9255fe4d531390e738f3026fac2ad01fc7fc852d4fe9d06",
-    "CernyAutomata/PrimalDualBarrier.lean": "975960e15f819d08532fa7eff3057bfdcebf87fabb9d4f92ab8f2c8c0cb75643",
-    "CernyAutomata/RREFAndPowerOfTwo.lean": "4b8aa6812ea03100d9267f57dc91548bac01cacc6f4bf92afeb93a52ba715ca8",
-    "CernyAutomata/Sink5Bound.lean": "1bc9c59578124ec5caef52f450f680d1f49ec339a804c0fd6142b8b9f6333b89",
-    "CernyAutomata/Sink5CertCore.lean": "61f635d0bb0d77f9bed383cec82be2ace6c1111c146ac88f7251a7d80e074950",
-    "CernyAutomata/Sink5CertS0.lean": "bdf2558504142c792ab7ffa89ef94b9c1134b839cef44700f695655d8d962654",
-    "CernyAutomata/Sink5CertS1.lean": "ca1c92ca04306de423522a4f5be58c9d3ee87bca2a16b80f843704b7a14b5d8f",
-    "CernyAutomata/Sink5CertS2.lean": "cc06d7eb7225136dab863224be1c5ea722ffbb5507f97823f7e23d129a898332",
-    "CernyAutomata/Sink5CertS3.lean": "ee7104dfefd40c1a0ffe6348356f346c75e13132f9b63a2b326d9864ac7dc165",
-    "CernyAutomata/Sink5CertS4.lean": "c24541aa44b31f17f5e8fdd3ad2607b7c53514b6cf60531c6a19cec1460f3b8a",
-    "CernyAutomata/Sink5CertS5.lean": "41ba56241e3eebf8016b128acd8b23f426c648e370cb48c1f3bde0b52d3dfbc8",
-    "CernyAutomata/Sink5CertS6.lean": "c82590eb00e7bdbebccdb2d6867c83c72f89283fc53d7dc7b9b02446922cccdf",
-    "CernyAutomata/Sink5CertS7.lean": "efbbdbdb50f60cb4565dbdd2babb58ed536d1bae1ebd1ef8a52f92f0dd6adcc2",
-    "CernyAutomata/Sink5CertS8.lean": "e4eea77ddf0467c862263aa87deb2c1a80dd544822a6351c7dbda7079fc6ca10",
-    "CernyAutomata/SinkFreeDFABridge.lean": "3102d00dddd2530760da878a7bba92f54b56b6940b987bf3f847fa153704665e",
-    "CernyAutomata/SmallProfiles.lean": "75b568564e2db2a874f146f38d4bf96e0e615331f60d64666ef6e50aaa8ab9be",
-    "CernyAutomata/SmallProfilesCore.lean": "3fcb88b89abea8b8d40c7a1bc8588cf973afb1477736f881e111a3a328f8f2b6",
-    "CernyAutomata/ThreeRegimeQuadratic.lean": "7134dc59c03a9c363d9f8c9eec29cb6c56a4eaa80519286e4ea721ab9babda70",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8"
-  },
-  "per_file_code_signatures": {
-    "CernyAutomata.lean": {
-      "code_sha256": "a913d93997e3fc7051c315d2183559e9933ab6e3e066b64af3f26222d5db2c6c",
-      "code_lines": 13,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CernyAutomata/AutomatonBounds.lean": {
-      "code_sha256": "3701ba912bdab646a426f91457443ee2d322d3cf4b8226a810ccc1b4f14f95d8",
-      "code_lines": 1179,
-      "doc_slots": [
-        [
-          16,
-          false,
-          "mod_doc"
-        ],
-        [
-          18,
-          false,
-          "decl_doc"
-        ],
-        [
-          35,
-          false,
-          "mod_doc"
-        ],
-        [
-          240,
-          false,
-          "mod_doc"
-        ],
-        [
-          570,
-          false,
-          "decl_doc"
-        ],
-        [
-          714,
-          false,
-          "decl_doc"
-        ],
-        [
-          718,
-          false,
-          "mod_doc"
-        ],
-        [
-          1072,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CernyAutomata/Basic.lean": {
-      "code_sha256": "f145f73f6948c5dd8932f50b02e73b0fe2dba97b8a72301030f74e6063ddc64b",
-      "code_lines": 729,
-      "doc_slots": [
-        [
-          9,
-          false,
-          "mod_doc"
-        ],
-        [
-          106,
-          false,
-          "decl_doc"
-        ],
-        [
-          137,
-          false,
-          "mod_doc"
-        ],
-        [
-          157,
-          false,
-          "decl_doc"
-        ],
-        [
-          159,
-          false,
-          "decl_doc"
-        ],
-        [
-          206,
-          false,
-          "decl_doc"
-        ],
-        [
-          225,
-          false,
-          "decl_doc"
-        ],
-        [
-          228,
-          false,
-          "mod_doc"
-        ],
-        [
-          239,
-          false,
-          "decl_doc"
-        ],
-        [
-          241,
-          false,
-          "decl_doc"
-        ],
-        [
-          298,
-          false,
-          "decl_doc"
-        ],
-        [
-          315,
-          false,
-          "decl_doc"
-        ],
-        [
-          318,
-          false,
-          "mod_doc"
-        ],
-        [
-          318,
-          false,
-          "decl_doc"
-        ],
-        [
-          329,
-          false,
-          "decl_doc"
-        ],
-        [
-          408,
-          false,
-          "decl_doc"
-        ],
-        [
-          460,
-          false,
-          "decl_doc"
-        ],
-        [
-          479,
-          false,
-          "decl_doc"
-        ],
-        [
-          548,
-          false,
-          "decl_doc"
-        ],
-        [
-          562,
-          false,
-          "decl_doc"
-        ],
-        [
-          658,
-          false,
-          "decl_doc"
-        ],
-        [
-          693,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CernyAutomata/CernyWielandtLaws.lean": {
-      "code_sha256": "23eaa0e79bf5b64e3c146b0c340fc18d4c17a2a342cdadd7b243c53111c2b6fe",
-      "code_lines": 1821,
-      "doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          33,
-          false,
-          "decl_doc"
-        ],
-        [
-          58,
-          false,
-          "decl_doc"
-        ],
-        [
-          65,
-          false,
-          "mod_doc"
-        ],
-        [
-          77,
-          false,
-          "decl_doc"
-        ],
-        [
-          117,
-          false,
-          "decl_doc"
-        ],
-        [
-          130,
-          false,
-          "decl_doc"
-        ],
-        [
-          230,
-          false,
-          "decl_doc"
-        ],
-        [
-          335,
-          false,
-          "decl_doc"
-        ],
-        [
-          453,
-          false,
-          "mod_doc"
-        ],
-        [
-          453,
-          false,
-          "decl_doc"
-        ],
-        [
-          466,
-          false,
-          "decl_doc"
-        ],
-        [
-          497,
-          false,
-          "decl_doc"
-        ],
-        [
-          525,
-          false,
-          "decl_doc"
-        ],
-        [
-          592,
-          false,
-          "decl_doc"
-        ],
-        [
-          687,
-          false,
-          "mod_doc"
-        ],
-        [
-          687,
-          false,
-          "decl_doc"
-        ],
-        [
-          689,
-          false,
-          "decl_doc"
-        ],
-        [
-          699,
-          false,
-          "decl_doc"
-        ],
-        [
-          873,
-          false,
-          "decl_doc"
-        ],
-        [
-          927,
-          false,
-          "decl_doc"
-        ],
-        [
-          936,
-          false,
-          "decl_doc"
-        ],
-        [
-          1048,
-          false,
-          "mod_doc"
-        ],
-        [
-          1048,
-          false,
-          "decl_doc"
-        ],
-        [
-          1092,
-          false,
-          "decl_doc"
-        ],
-        [
-          1212,
-          false,
-          "decl_doc"
-        ],
-        [
-          1229,
-          false,
-          "decl_doc"
-        ],
-        [
-          1268,
-          false,
-          "decl_doc"
-        ],
-        [
-          1349,
-          false,
-          "decl_doc"
-        ],
-        [
-          1400,
-          false,
-          "mod_doc"
-        ],
-        [
-          1400,
-          false,
-          "decl_doc"
-        ],
-        [
-          1573,
-          false,
-          "decl_doc"
-        ],
-        [
-          1699,
-          false,
-          "decl_doc"
-        ],
-        [
-          1743,
-          false,
-          "mod_doc"
-        ],
-        [
-          1743,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CernyAutomata/Defs.lean": {
-      "code_sha256": "f47eb6b32d0567d51c1c338305d5f603048e9ebd7d69517c4e61c63d522f1e50",
-      "code_lines": 422,
-      "doc_slots": [
-        [
-          23,
-          false,
-          "mod_doc"
-        ],
-        [
-          25,
-          false,
-          "mod_doc"
-        ],
-        [
-          26,
-          false,
-          "decl_doc"
-        ],
-        [
-          87,
-          false,
-          "mod_doc"
-        ],
-        [
-          116,
-          false,
-          "mod_doc"
-        ],
-        [
-          139,
-          false,
-          "decl_doc"
-        ],
-        [
-          140,
-          false,
-          "decl_doc"
-        ],
-        [
-          141,
-          false,
-          "decl_doc"
-        ],
-        [
-          142,
-          false,
-          "decl_doc"
-        ],
-        [
-          152,
-          false,
-          "mod_doc"
-        ],
-        [
-          187,
-          false,
-          "mod_doc"
-        ],
-        [
-          196,
-          false,
-          "mod_doc"
-        ],
-        [
-          202,
-          false,
-          "mod_doc"
-        ],
-        [
-          296,
-          false,
-          "mod_doc"
-        ],
-        [
-          311,
-          false,
-          "mod_doc"
-        ],
-        [
-          311,
-          false,
-          "decl_doc"
-        ],
-        [
-          313,
-          false,
-          "decl_doc"
-        ],
-        [
-          318,
-          false,
-          "decl_doc"
-        ],
-        [
-          321,
-          false,
-          "mod_doc"
-        ],
-        [
-          321,
-          false,
-          "decl_doc"
-        ],
-        [
-          325,
-          false,
-          "decl_doc"
-        ],
-        [
-          329,
-          false,
-          "decl_doc"
-        ],
-        [
-          338,
-          false,
-          "decl_doc"
-        ],
-        [
-          350,
-          false,
-          "decl_doc"
-        ],
-        [
-          362,
-          false,
-          "decl_doc"
-        ],
-        [
-          373,
-          false,
-          "decl_doc"
-        ],
-        [
-          388,
-          false,
-          "decl_doc"
-        ],
-        [
-          403,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CernyAutomata/ExtremalWitnesses.lean": {
-      "code_sha256": "49e110d6e30e9815ecb3cd87c41af58ef90bad059ff47203f6b062003be96ca7",
-      "code_lines": 325,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          123,
-          false,
-          "decl_doc"
-        ],
-        [
-          139,
-          false,
-          "decl_doc"
-        ],
-        [
-          165,
-          false,
-          "decl_doc"
-        ],
-        [
-          183,
-          false,
-          "decl_doc"
-        ],
-        [
-          202,
-          false,
-          "decl_doc"
-        ],
-        [
-          213,
-          false,
-          "decl_doc"
-        ],
-        [
-          224,
-          false,
-          "mod_doc"
-        ],
-        [
-          230,
-          false,
-          "decl_doc"
-        ],
-        [
-          238,
-          false,
-          "decl_doc"
-        ],
-        [
-          244,
-          false,
-          "mod_doc"
-        ],
-        [
-          246,
-          false,
-          "decl_doc"
-        ],
-        [
-          256,
-          false,
-          "mod_doc"
-        ],
-        [
-          256,
-          false,
-          "decl_doc"
-        ],
-        [
-          267,
-          false,
-          "decl_doc"
-        ],
-        [
-          272,
-          false,
-          "decl_doc"
-        ],
-        [
-          292,
-          false,
-          "decl_doc"
-        ],
-        [
-          300,
-          false,
-          "mod_doc"
-        ],
-        [
-          310,
-          false,
-          "decl_doc"
-        ],
-        [
-          317,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CernyAutomata/KariCorank.lean": {
-      "code_sha256": "243e06d7be7cd138a533ec03415ba990472a16c8748748fcaf0892494f8b6759",
-      "code_lines": 118,
-      "doc_slots": [
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          18,
-          false,
-          "decl_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          31,
-          false,
-          "decl_doc"
-        ],
-        [
-          46,
-          false,
-          "decl_doc"
-        ],
-        [
-          49,
-          false,
-          "decl_doc"
-        ],
-        [
-          53,
-          false,
-          "decl_doc"
-        ],
-        [
-          64,
-          false,
-          "decl_doc"
-        ],
-        [
-          82,
-          false,
-          "decl_doc"
-        ],
-        [
-          91,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CernyAutomata/PrimalDualBarrier.lean": {
-      "code_sha256": "54a89f561d49cc1a22721ab9c0c9aaf1a2caa08fbfc4c41c9b5d831b8207e368",
-      "code_lines": 319,
-      "doc_slots": [
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          22,
-          false,
-          "decl_doc"
-        ],
-        [
-          29,
-          false,
-          "mod_doc"
-        ],
-        [
-          29,
-          false,
-          "decl_doc"
-        ],
-        [
-          34,
-          false,
-          "decl_doc"
-        ],
-        [
-          41,
-          false,
-          "decl_doc"
-        ],
-        [
-          54,
-          false,
-          "mod_doc"
-        ],
-        [
-          54,
-          false,
-          "decl_doc"
-        ],
-        [
-          56,
-          false,
-          "decl_doc"
-        ],
-        [
-          61,
-          false,
-          "decl_doc"
-        ],
-        [
-          90,
-          false,
-          "decl_doc"
-        ],
-        [
-          103,
-          false,
-          "decl_doc"
-        ],
-        [
-          111,
-          false,
-          "mod_doc"
-        ],
-        [
-          123,
-          false,
-          "decl_doc"
-        ],
-        [
-          151,
-          false,
-          "decl_doc"
-        ],
-        [
-          185,
-          false,
-          "decl_doc"
-        ],
-        [
-          203,
-          false,
-          "decl_doc"
-        ],
-        [
-          212,
-          false,
-          "decl_doc"
-        ],
-        [
-          275,
-          false,
-          "decl_doc"
-        ],
-        [
-          284,
-          false,
-          "decl_doc"
-        ],
-        [
-          291,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CernyAutomata/RREFAndPowerOfTwo.lean": {
-      "code_sha256": "c39114443c8541de246815525ec6980559278b9287a80a38602f20d9f9443c0b",
-      "code_lines": 803,
-      "doc_slots": [
-        [
-          14,
-          false,
-          "mod_doc"
-        ],
-        [
-          55,
-          false,
-          "decl_doc"
-        ],
-        [
-          81,
-          false,
-          "decl_doc"
-        ],
-        [
-          175,
-          false,
-          "decl_doc"
-        ],
-        [
-          193,
-          false,
-          "decl_doc"
-        ],
-        [
-          210,
-          false,
-          "decl_doc"
-        ],
-        [
-          241,
-          false,
-          "decl_doc"
-        ],
-        [
-          286,
-          false,
-          "decl_doc"
-        ],
-        [
-          340,
-          false,
-          "mod_doc"
-        ],
-        [
-          340,
-          false,
-          "decl_doc"
-        ],
-        [
-          368,
-          false,
-          "decl_doc"
-        ],
-        [
-          541,
-          false,
-          "mod_doc"
-        ],
-        [
-          541,
-          false,
-          "decl_doc"
-        ],
-        [
-          552,
-          false,
-          "mod_doc"
-        ],
-        [
-          552,
-          false,
-          "decl_doc"
-        ],
-        [
-          605,
-          false,
-          "decl_doc"
-        ],
-        [
-          653,
-          false,
-          "decl_doc"
-        ],
-        [
-          704,
-          false,
-          "decl_doc"
-        ],
-        [
-          750,
-          false,
-          "decl_doc"
-        ],
-        [
-          796,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CernyAutomata/Sanity.lean": {
-      "code_sha256": "6acdc11faf33ee48b8480c2518f236bf125619c3807354bc9c408305b9274a97",
-      "code_lines": 793,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          80,
-          false,
-          "mod_doc"
-        ],
-        [
-          284,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CernyAutomata/Sink5Bound.lean": {
-      "code_sha256": "8d559b6cb8989bbc0162cc319680bbd142dc6ca0d9c131fadc68d03aa7d99927",
-      "code_lines": 497,
-      "doc_slots": [
-        [
-          17,
-          false,
-          "mod_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          121,
-          false,
-          "mod_doc"
-        ],
-        [
-          205,
-          false,
-          "mod_doc"
-        ],
-        [
-          392,
-          false,
-          "mod_doc"
-        ],
-        [
-          450,
-          false,
-          "decl_doc"
-        ],
-        [
-          460,
-          false,
-          "decl_doc"
-        ],
-        [
-          470,
-          false,
-          "decl_doc"
-        ],
-        [
-          480,
-          false,
-          "decl_doc"
-        ],
-        [
-          490,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CernyAutomata/Sink5CertCore.lean": {
-      "code_sha256": "cd9be4380af793752414b6db80033318a8a04fe8c01fc7f9e1b0a3bb8b9c54f9",
-      "code_lines": 94,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          21,
-          false,
-          "decl_doc"
-        ],
-        [
-          23,
-          false,
-          "decl_doc"
-        ],
-        [
-          25,
-          false,
-          "decl_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          29,
-          false,
-          "decl_doc"
-        ],
-        [
-          35,
-          false,
-          "decl_doc"
-        ],
-        [
-          40,
-          false,
-          "decl_doc"
-        ],
-        [
-          42,
-          false,
-          "decl_doc"
-        ],
-        [
-          44,
-          false,
-          "decl_doc"
-        ],
-        [
-          62,
-          false,
-          "decl_doc"
-        ],
-        [
-          65,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CernyAutomata/Sink5CertS0.lean": {
-      "code_sha256": "386f2f102a5e9bc1b114e5079869f9e88f444ea0d3b437d33b6e8c471a6ef5e7",
-      "code_lines": 32,
-      "doc_slots": [
-        [
-          22,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CernyAutomata/Sink5CertS1.lean": {
-      "code_sha256": "a5ffa9eced4389408e36b6f536fa2b02ccb49a6ffe234aae1c86963fcc1889bb",
-      "code_lines": 32,
-      "doc_slots": [
-        [
-          22,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CernyAutomata/Sink5CertS2.lean": {
-      "code_sha256": "b9b6fb7dd56391f3800f61bf61fd9a12ec5ed8eabae8f19aacf350b5984b4ccc",
-      "code_lines": 32,
-      "doc_slots": [
-        [
-          22,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CernyAutomata/Sink5CertS3.lean": {
-      "code_sha256": "0392556ca81bd12b2e49c9b01ef2a9eeca09d25b64b639a65de50ee61e0beaf4",
-      "code_lines": 32,
-      "doc_slots": [
-        [
-          22,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CernyAutomata/Sink5CertS4.lean": {
-      "code_sha256": "90677b3d1b7b3e29c89003df16411e70b9dc1b64706d041e91dff359f8b8c3e3",
-      "code_lines": 32,
-      "doc_slots": [
-        [
-          22,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CernyAutomata/Sink5CertS5.lean": {
-      "code_sha256": "9d1ef389e46539fa99e49cc458ff2126c9177c1a5aa9f5f17f8070680d8958ac",
-      "code_lines": 32,
-      "doc_slots": [
-        [
-          22,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CernyAutomata/Sink5CertS6.lean": {
-      "code_sha256": "e9ebaf30b3ada432bfab9e4f6bf27f59f968525b6c5c4cdbbac89fc5571b66a8",
-      "code_lines": 32,
-      "doc_slots": [
-        [
-          22,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CernyAutomata/Sink5CertS7.lean": {
-      "code_sha256": "6be2add9b8e2a76e74befed87c78392a929e6ec0b7b4e58ecdb628aa0a034c9e",
-      "code_lines": 32,
-      "doc_slots": [
-        [
-          22,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CernyAutomata/Sink5CertS8.lean": {
-      "code_sha256": "9415c3f4d286a3ff70fad7b9dc4212aa96502f872f713078045954ec8b16a78d",
-      "code_lines": 32,
-      "doc_slots": [
-        [
-          22,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CernyAutomata/SinkFreeDFABridge.lean": {
-      "code_sha256": "d32bec106afe9026d06098c1eaa79642340308a82e77bf1ebc5865b907944fd9",
-      "code_lines": 927,
-      "doc_slots": [
-        [
-          17,
-          false,
-          "mod_doc"
-        ],
-        [
-          19,
-          false,
-          "mod_doc"
-        ],
-        [
-          337,
-          false,
-          "mod_doc"
-        ],
-        [
-          613,
-          false,
-          "mod_doc"
-        ],
-        [
-          890,
-          false,
-          "decl_doc"
-        ],
-        [
-          896,
-          false,
-          "decl_doc"
-        ],
-        [
-          901,
-          false,
-          "decl_doc"
-        ],
-        [
-          911,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CernyAutomata/SmallProfiles.lean": {
-      "code_sha256": "4cdd96f8573b4b4338d79565e922cba064f3931d35c5198880fe2729d176af71",
-      "code_lines": 941,
-      "doc_slots": [
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          10,
-          false,
-          "mod_doc"
-        ],
-        [
-          190,
-          false,
-          "mod_doc"
-        ],
-        [
-          396,
-          false,
-          "mod_doc"
-        ],
-        [
-          624,
-          false,
-          "mod_doc"
-        ],
-        [
-          856,
-          false,
-          "decl_doc"
-        ],
-        [
-          865,
-          false,
-          "decl_doc"
-        ],
-        [
-          874,
-          false,
-          "decl_doc"
-        ],
-        [
-          883,
-          false,
-          "decl_doc"
-        ],
-        [
-          894,
-          false,
-          "decl_doc"
-        ],
-        [
-          905,
-          false,
-          "decl_doc"
-        ],
-        [
-          916,
-          false,
-          "decl_doc"
-        ],
-        [
-          929,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CernyAutomata/SmallProfilesCore.lean": {
-      "code_sha256": "3120bbe8cdade3476adb36c19473fd3074d8f972e2d9674f266ba15b44825033",
-      "code_lines": 941,
-      "doc_slots": [
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          124,
-          false,
-          "mod_doc"
-        ],
-        [
-          195,
-          false,
-          "mod_doc"
-        ],
-        [
-          267,
-          false,
-          "mod_doc"
-        ],
-        [
-          339,
-          false,
-          "mod_doc"
-        ],
-        [
-          437,
-          false,
-          "mod_doc"
-        ],
-        [
-          536,
-          false,
-          "mod_doc"
-        ],
-        [
-          635,
-          false,
-          "mod_doc"
-        ],
-        [
-          771,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CernyAutomata/ThreeRegimeQuadratic.lean": {
-      "code_sha256": "846de44a09eada654ba089ec7c71fea5b2784542e21a1a134b452245380aa75d",
-      "code_lines": 1910,
-      "doc_slots": [
-        [
-          10,
-          false,
-          "mod_doc"
-        ],
-        [
-          12,
-          false,
-          "mod_doc"
-        ],
-        [
-          17,
-          false,
-          "decl_doc"
-        ],
-        [
-          63,
-          false,
-          "decl_doc"
-        ],
-        [
-          67,
-          false,
-          "decl_doc"
-        ],
-        [
-          88,
-          false,
-          "decl_doc"
-        ],
-        [
-          108,
-          false,
-          "decl_doc"
-        ],
-        [
-          132,
-          false,
-          "decl_doc"
-        ],
-        [
-          158,
-          false,
-          "mod_doc"
-        ],
-        [
-          158,
-          false,
-          "decl_doc"
-        ],
-        [
-          164,
-          false,
-          "decl_doc"
-        ],
-        [
-          167,
-          false,
-          "decl_doc"
-        ],
-        [
-          183,
-          false,
-          "decl_doc"
-        ],
-        [
-          201,
-          false,
-          "decl_doc"
-        ],
-        [
-          277,
-          false,
-          "decl_doc"
-        ],
-        [
-          322,
-          false,
-          "decl_doc"
-        ],
-        [
-          330,
-          false,
-          "decl_doc"
-        ],
-        [
-          339,
-          false,
-          "decl_doc"
-        ],
-        [
-          357,
-          false,
-          "decl_doc"
-        ],
-        [
-          370,
-          false,
-          "decl_doc"
-        ],
-        [
-          596,
-          false,
-          "decl_doc"
-        ],
-        [
-          638,
-          false,
-          "decl_doc"
-        ],
-        [
-          725,
-          false,
-          "mod_doc"
-        ],
-        [
-          728,
-          false,
-          "decl_doc"
-        ],
-        [
-          843,
-          false,
-          "decl_doc"
-        ],
-        [
-          861,
-          false,
-          "decl_doc"
-        ],
-        [
-          871,
-          false,
-          "mod_doc"
-        ],
-        [
-          871,
-          false,
-          "decl_doc"
-        ],
-        [
-          943,
-          false,
-          "decl_doc"
-        ],
-        [
-          1031,
-          false,
-          "decl_doc"
-        ],
-        [
-          1072,
-          false,
-          "decl_doc"
-        ],
-        [
-          1225,
-          false,
-          "decl_doc"
-        ],
-        [
-          1405,
-          false,
-          "mod_doc"
-        ],
-        [
-          1405,
-          false,
-          "decl_doc"
-        ],
-        [
-          1411,
-          false,
-          "decl_doc"
-        ],
-        [
-          1416,
-          false,
-          "decl_doc"
-        ],
-        [
-          1420,
-          false,
-          "decl_doc"
-        ],
-        [
-          1433,
-          false,
-          "decl_doc"
-        ],
-        [
-          1447,
-          false,
-          "decl_doc"
-        ],
-        [
-          1482,
-          false,
-          "decl_doc"
-        ],
-        [
-          1625,
-          false,
-          "decl_doc"
-        ],
-        [
-          1721,
-          false,
-          "mod_doc"
-        ],
-        [
-          1721,
-          false,
-          "decl_doc"
-        ],
-        [
-          1795,
-          false,
-          "decl_doc"
-        ],
-        [
-          1809,
-          false,
-          "decl_doc"
-        ],
-        [
-          1816,
-          false,
-          "mod_doc"
-        ],
-        [
-          1816,
-          false,
-          "decl_doc"
-        ],
-        [
-          1820,
-          false,
-          "decl_doc"
-        ],
-        [
-          1822,
-          false,
-          "decl_doc"
-        ],
-        [
-          1891,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CernyAutomata/Verify.lean": {
-      "code_sha256": "c65b886fdc9b2fc720d2273eade02e166eaad513cc4b714656ded513226fead9",
-      "code_lines": 698,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          140,
-          false,
-          "mod_doc"
-        ],
-        [
-          208,
-          false,
-          "mod_doc"
-        ],
-        [
-          322,
-          false,
-          "mod_doc"
-        ],
-        [
-          400,
-          false,
-          "mod_doc"
-        ],
-        [
-          510,
-          false,
-          "mod_doc"
-        ],
-        [
-          602,
-          false,
-          "mod_doc"
-        ],
-        [
-          616,
-          false,
-          "mod_doc"
-        ],
-        [
-          640,
-          false,
-          "mod_doc"
-        ],
-        [
-          650,
-          false,
-          "mod_doc"
-        ],
-        [
-          664,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
-    "lakefile.toml": "c01798d3eb4a504c40f8456ff08d681d0188b3de0dc9e3bfcd1f2acca84041cd"
-  },
-  "allow_native_decide": false,
-  "audit": {
-    "ok": true
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Challenge.lean",
-    "theorems": [
-      "CernyAutomata.evalWord_idDFA2",
-      "CernyAutomata.cerny4_stronglyConnected",
-      "CernyAutomata.constTwoDFA_sync",
-      "CernyAutomata.constTwoDFA_sinkFree",
-      "CernyAutomata.constTwoDFA_frankl",
-      "CernyAutomata.constTwoDFA_pin",
-      "CernyAutomata.cubicEnvelope_sos_identity_nonvacuous",
-      "CernyAutomata.cubicEnvelope_le_shitovConst_nonvacuous",
-      "CernyAutomata.cubicEnvelope_eq_shitovConst_iff_nonvacuous",
-      "CernyAutomata.lemma3_upper_sos_identity_nonvacuous",
-      "CernyAutomata.lemma3_barrier_all_z_nonvacuous",
-      "CernyAutomata.primalS_sum_le_rho_nonvacuous",
-      "CernyAutomata.primalCubicRatio_closed_form_nonvacuous",
-      "CernyAutomata.floor_as24ClosedRat_nonvacuous",
-      "CernyAutomata.as24_small_ge_pinFrankl_nonvacuous",
-      "CernyAutomata.as24_lt_pinFrankl_ge_159_nonvacuous",
-      "CernyAutomata.as24_theorem_1_2_sinkfree_ge_159_nonvacuous",
-      "CernyAutomata.rystsov_le_as24ClosedPoly_nonvacuous",
-      "CernyAutomata.exists_pivot_coords_nonvacuous",
-      "CernyAutomata.card_zeroOne_in_submodule_le_nonvacuous",
-      "CernyAutomata.card_nonzero_zeroOne_in_submodule_le_nonvacuous",
-      "CernyAutomata.cor2A_dim_norm0_ge_nonvacuous",
-      "CernyAutomata.cor2B_dim_zeroAt_ge_nonvacuous",
-      "CernyAutomata.pow2_distinct_sizes_sum_nonvacuous",
-      "CernyAutomata.pow2_complement_sum_parity_sharpening_nonvacuous",
-      "CernyAutomata.eulerianBound_eq_sum_nonvacuous",
-      "CernyAutomata.avoidingBound_eq_sum_nonvacuous",
-      "CernyAutomata.eulerianBound_lt_kari_nonvacuous",
-      "CernyAutomata.avoidingBound_lt_szykula_nonvacuous",
-      "CernyAutomata.isPseudoEulerian_of_isEulerian_nonvacuous",
-      "CernyAutomata.pseudo_eulerian_reset_threshold_le_nonvacuous",
-      "CernyAutomata.eulerian_reset_threshold_le_nonvacuous",
-      "CernyAutomata.strongly_connected_avoiding_threshold_le_nonvacuous",
-      "CernyAutomata.cerny_upper_bound_nonvacuous",
-      "CernyAutomata.wielandt_upper_bound_nonvacuous",
-      "CernyAutomata.rystsov_sink_reset_threshold_le_nonvacuous",
-      "CernyAutomata.rystsovSinkDFA_exact_rt_nonvacuous",
-      "CernyAutomata.cmaxCerny_two_nonvacuous",
-      "CernyAutomata.cmaxCerny_sub_cmaxWielandt_nonvacuous",
-      "CernyAutomata.cerny_ext_exact_nonvacuous",
-      "CernyAutomata.wielandt_ext_exact_nonvacuous",
-      "CernyAutomata.wielandt_avoiding_exact_nonvacuous",
-      "CernyAutomata.frobeniusNotInSemigroup_nonvacuous",
-      "CernyAutomata.wielandt_exact_rt_nonvacuous",
-      "CernyAutomata.cerny_cmax_exact_nonvacuous",
-      "CernyAutomata.wielandt_cmax_exact_nonvacuous",
-      "CernyAutomata.cerny_rank_wall_barrier_nonvacuous",
-      "CernyAutomata.eul4Witness1_isEulerian_nonvacuous",
-      "CernyAutomata.eul6Witness_isEulerian_nonvacuous",
-      "CernyAutomata.martyugin7Witness_isEulerian_nonvacuous",
-      "CernyAutomata.binary_sink5_reset_threshold_le_9_nonvacuous",
-      "CernyAutomata.szykula_lemma2_nonvacuous",
-      "CernyAutomata.pin_frankl_dfa_bound_nonvacuous",
-      "CernyAutomata.as24_sinkfree_dfa_bound_ge_159_nonvacuous",
-      "CernyAutomata.as24_dfa_bound_all_n_nonvacuous",
-      "CernyAutomata.sanity_DFA_pos",
-      "CernyAutomata.sanity_DFA_neg",
-      "CernyAutomata.sanity_evalWord_pos",
-      "CernyAutomata.sanity_evalWord_neg",
-      "CernyAutomata.sanity_imgSet_pos",
-      "CernyAutomata.sanity_imgSet_neg",
-      "CernyAutomata.sanity_preimgSet_pos",
-      "CernyAutomata.sanity_preimgSet_neg",
-      "CernyAutomata.sanity_IsSyncWord_pos",
-      "CernyAutomata.sanity_IsSyncWord_neg",
-      "CernyAutomata.sanity_IsSynchronizing_pos",
-      "CernyAutomata.sanity_IsSynchronizing_neg",
-      "CernyAutomata.sanity_HasResetThresholdAtMost_pos",
-      "CernyAutomata.sanity_HasResetThresholdAtMost_neg",
-      "CernyAutomata.sanity_HasExactResetThreshold_pos",
-      "CernyAutomata.sanity_HasExactResetThreshold_neg",
-      "CernyAutomata.sanity_IsAvoidWord_pos",
-      "CernyAutomata.sanity_IsAvoidWord_neg",
-      "CernyAutomata.sanity_HasExactAvoidingThreshold_pos",
-      "CernyAutomata.sanity_HasExactAvoidingThreshold_neg",
-      "CernyAutomata.sanity_IsCompWord_pos",
-      "CernyAutomata.sanity_IsCompWord_neg",
-      "CernyAutomata.sanity_IsExtWord_pos",
-      "CernyAutomata.sanity_IsExtWord_neg",
-      "CernyAutomata.sanity_IsSinkState_pos",
-      "CernyAutomata.sanity_IsSinkState_neg",
-      "CernyAutomata.sanity_IsEulerian_pos",
-      "CernyAutomata.sanity_IsEulerian_neg",
-      "CernyAutomata.sanity_CernyDFA_pos",
-      "CernyAutomata.sanity_CernyDFA_neg",
-      "CernyAutomata.sanity_WielandtDFA_pos",
-      "CernyAutomata.sanity_WielandtDFA_neg",
-      "CernyAutomata.sanity_RystsovSinkDFA_pos",
-      "CernyAutomata.sanity_RystsovSinkDFA_neg",
-      "CernyAutomata.sanity_shitovConst_pos",
-      "CernyAutomata.sanity_shitovConst_neg",
-      "CernyAutomata.sanity_shitovG_pos",
-      "CernyAutomata.sanity_shitovG_neg",
-      "CernyAutomata.sanity_shitovX0_pos",
-      "CernyAutomata.sanity_shitovX0_neg",
-      "CernyAutomata.sanity_shitovH_pos",
-      "CernyAutomata.sanity_shitovH_neg",
-      "CernyAutomata.sanity_cubicEnvelope_pos",
-      "CernyAutomata.sanity_cubicEnvelope_neg",
-      "CernyAutomata.sanity_primalLam_pos",
-      "CernyAutomata.sanity_primalLam_neg",
-      "CernyAutomata.sanity_lemma3Upper_pos",
-      "CernyAutomata.sanity_lemma3Upper_neg",
-      "CernyAutomata.sanity_lemma3Bound_pos",
-      "CernyAutomata.sanity_lemma3Bound_neg",
-      "CernyAutomata.sanity_primalS_pos",
-      "CernyAutomata.sanity_primalS_neg",
-      "CernyAutomata.sanity_primalPrefixTS_pos",
-      "CernyAutomata.sanity_primalPrefixTS_neg",
-      "CernyAutomata.sanity_primalPhi_pos",
-      "CernyAutomata.sanity_primalPhi_neg",
-      "CernyAutomata.sanity_primalCubicRatio_pos",
-      "CernyAutomata.sanity_primalCubicRatio_neg",
-      "CernyAutomata.sanity_pinFrankl_pos",
-      "CernyAutomata.sanity_pinFrankl_neg",
-      "CernyAutomata.sanity_as24ClosedRat_pos",
-      "CernyAutomata.sanity_as24ClosedRat_neg",
-      "CernyAutomata.sanity_as24ClosedPoly_pos",
-      "CernyAutomata.sanity_as24ClosedPoly_neg",
-      "CernyAutomata.sanity_threeRegimeClosedPoly_pos",
-      "CernyAutomata.sanity_threeRegimeClosedPoly_neg",
-      "CernyAutomata.sanity_szykulaPoly_pos",
-      "CernyAutomata.sanity_szykulaPoly_neg",
-      "CernyAutomata.sanity_oneSixthPoly_pos",
-      "CernyAutomata.sanity_oneSixthPoly_neg",
-      "CernyAutomata.sanity_harmonicSum_pos",
-      "CernyAutomata.sanity_harmonicSum_neg",
-      "CernyAutomata.sanity_dualUpperBound_pos",
-      "CernyAutomata.sanity_dualUpperBound_neg",
-      "CernyAutomata.sanity_SinkFreeCorankProfile_pos",
-      "CernyAutomata.sanity_SinkFreeCorankProfile_neg",
-      "CernyAutomata.sanity_totalReset_pos",
-      "CernyAutomata.sanity_totalReset_neg",
-      "CernyAutomata.sanity_charVec_pos",
-      "CernyAutomata.sanity_charVec_neg",
-      "CernyAutomata.sanity_onesVec_pos",
-      "CernyAutomata.sanity_onesVec_neg",
-      "CernyAutomata.sanity_IsZeroOne_pos",
-      "CernyAutomata.sanity_IsZeroOne_neg",
-      "CernyAutomata.sanity_sumFunctional_pos",
-      "CernyAutomata.sanity_sumFunctional_neg",
-      "CernyAutomata.sanity_zeroSumSubspace_pos",
-      "CernyAutomata.sanity_zeroSumSubspace_neg",
-      "CernyAutomata.sanity_zeroAtSubspace_pos",
-      "CernyAutomata.sanity_zeroAtSubspace_neg",
-      "CernyAutomata.sanity_coordEval_pos",
-      "CernyAutomata.sanity_coordEval_neg",
-      "CernyAutomata.sanity_restrictCoords_pos",
-      "CernyAutomata.sanity_restrictCoords_neg",
-      "CernyAutomata.sanity_c5CollisionS1_pos",
-      "CernyAutomata.sanity_c5CollisionS1_neg",
-      "CernyAutomata.sanity_c5CollisionS2_pos",
-      "CernyAutomata.sanity_c5CollisionS2_neg",
-      "CernyAutomata.sanity_eulerianBound_pos",
-      "CernyAutomata.sanity_eulerianBound_neg",
-      "CernyAutomata.sanity_isPow2Ge4_pos",
-      "CernyAutomata.sanity_isPow2Ge4_neg",
-      "CernyAutomata.sanity_eulerianBoundPow2_pos",
-      "CernyAutomata.sanity_eulerianBoundPow2_neg",
-      "CernyAutomata.sanity_avoidingBound_pos",
-      "CernyAutomata.sanity_avoidingBound_neg",
-      "CernyAutomata.sanity_IsPseudoEulerian_pos",
-      "CernyAutomata.sanity_IsPseudoEulerian_neg",
-      "CernyAutomata.sanity_IsStronglyConnected_pos",
-      "CernyAutomata.sanity_IsStronglyConnected_neg",
-      "CernyAutomata.sanity_HasAvoidingThresholdAtMost_pos",
-      "CernyAutomata.sanity_HasAvoidingThresholdAtMost_neg",
-      "CernyAutomata.sanity_cmaxCerny_pos",
-      "CernyAutomata.sanity_cmaxCerny_neg",
-      "CernyAutomata.sanity_cmaxWielandt_pos",
-      "CernyAutomata.sanity_cmaxWielandt_neg",
-      "CernyAutomata.sanity_prefixSubset_pos",
-      "CernyAutomata.sanity_prefixSubset_neg",
-      "CernyAutomata.sanity_eul4Witness1_pos",
-      "CernyAutomata.sanity_eul4Witness1_neg",
-      "CernyAutomata.sanity_eul4Witness2_pos",
-      "CernyAutomata.sanity_eul4Witness2_neg",
-      "CernyAutomata.sanity_tern3AvoidWitness_pos",
-      "CernyAutomata.sanity_tern3AvoidWitness_neg",
-      "CernyAutomata.sanity_eul6Witness_pos",
-      "CernyAutomata.sanity_eul6Witness_neg",
-      "CernyAutomata.sanity_martyugin7Witness_pos",
-      "CernyAutomata.sanity_martyugin7Witness_neg",
-      "CernyAutomata.sanity_sink5Witness_pos",
-      "CernyAutomata.sanity_sink5Witness_neg",
-      "CernyAutomata.sanity_sink6Witness_pos",
-      "CernyAutomata.sanity_sink6Witness_neg",
-      "CernyAutomata.sanity_HasExactRankThreshold_pos",
-      "CernyAutomata.sanity_HasExactRankThreshold_neg",
-      "CernyAutomata.sanity_kari6DFA_pos",
-      "CernyAutomata.sanity_kari6DFA_neg",
-      "CernyAutomata.sanity_IsSinkFree_pos",
-      "CernyAutomata.sanity_IsSinkFree_neg",
-      "CernyAutomata.sanity_FranklSubsetCompBound_pos",
-      "CernyAutomata.sanity_FranklSubsetCompBound_neg",
-      "CernyAutomata.sanity_PinRank3Bound_pos",
-      "CernyAutomata.sanity_PinRank3Bound_neg",
-      "CernyAutomata.sanity_HasExactCompThreshold_pos",
-      "CernyAutomata.sanity_HasExactCompThreshold_neg",
-      "CernyAutomata.sanity_HasExactExtThreshold_pos",
-      "CernyAutomata.sanity_HasExactExtThreshold_neg",
-      "CernyAutomata.sanity_b3DFA_pos",
-      "CernyAutomata.sanity_b3DFA_neg",
-      "CernyAutomata.sanity_t31DFA_pos",
-      "CernyAutomata.sanity_t31DFA_neg",
-      "CernyAutomata.sanity_t32DFA_pos",
-      "CernyAutomata.sanity_t32DFA_neg",
-      "CernyAutomata.sanity_cpr4DFA_pos",
-      "CernyAutomata.sanity_cpr4DFA_neg",
-      "CernyAutomata.sanity_t41DFA_pos",
-      "CernyAutomata.sanity_t41DFA_neg",
-      "CernyAutomata.sanity_t42DFA_pos",
-      "CernyAutomata.sanity_t42DFA_neg",
-      "CernyAutomata.sanity_roman5DFA_pos",
-      "CernyAutomata.sanity_roman5DFA_neg"
-    ],
-    "nonvacuous_witnesses": 49,
-    "positive_tests": 86,
-    "negative_tests": 80,
-    "errors": []
   }
 }

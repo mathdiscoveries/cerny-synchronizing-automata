@@ -16,13 +16,14 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# Pure-Kernel Complete Profiles for All Eight Sporadic Extremal DFAs
+# Pure-Kernel Profiles for Eight Named Sporadic Extremal Examples
 
 Thin semantic bridge connecting the zero-Mathlib `decide +kernel` certificates in
 `CernyAutomata.SmallProfilesCore` directly to `DFA (Fin n) α` (`HasExactResetThreshold`,
 `HasExactRankThreshold`, `HasExactCompThreshold`, `HasExactExtThreshold`, and
-`HasExactAvoidingThreshold`), certifying the complete profiles of all eight non-Černý
-irreducibly synchronizing sporadic extremals:
+`HasExactAvoidingThreshold`), computing and certifying exact profiles on eight named
+non-Černý sporadic extremal transition tables (without establishing catalog completeness
+for `n = 3..6`):
 
 - **`b3_full_profile`** (`B_3`, `n = 3`, `|Σ| = 2`): `rt = 4`, corank `(0, 1, 4)`,
   `c_max = (3, 1)`, `e_max = (2, 3)`, `at = (3, 2, 1)`.
@@ -715,7 +716,7 @@ private lemma hasExactExtThreshold_of_cert {n : ℕ} {α : Type*} {A : DFA (Fin 
         · exact hge
       exact le_trans hd_le (preDist_le_length hM hmStar_lt hinit hstep u)
 
-/-! ### Alphabet Encodings and Table-Matching Proofs for All Eight Sporadics -/
+/-! ### Alphabet Encodings and Table-Matching Proofs for the Eight Named Examples -/
 
 private def boolIdx : Bool → ℕ
   | false => 0

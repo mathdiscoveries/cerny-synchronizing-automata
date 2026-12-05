@@ -42,6 +42,16 @@
       "resource_type": "publication-article"
     },
     {
+      "identifier": "https://doi.org/10.1007/BF01071771",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/978-3-642-15155-2_7",
+      "relation": "references",
+      "resource_type": "publication-conferencepaper"
+    },
+    {
       "identifier": "https://doi.org/10.1016/S0304-3975(96)00136-3",
       "relation": "references",
       "resource_type": "publication-article"

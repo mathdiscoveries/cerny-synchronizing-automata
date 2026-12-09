@@ -343,3 +343,5 @@ alignment:
       informal: "C6.2: Exact R_5 profile (n = 5, ternary): rt = 16, rank = (0, 1, 4, 9, 16), c_max = (9, 6, 3, 1), e_max = (3, 4, 7, 7), at = (2, 1, 6, 3, 7)."
     - name: "kari6_comp_ext_avoid_profile"
       informal: "C6.2: Exact K_6 compression/extension/avoiding profile (n = 6, binary): c_max = (11, 8, 6, 3, 1), e_max = (4, 4, 7, 8, 8), at = (7, 8, 6, 3, 1, 2)."
+
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to Peter Frankl, Jean-Eric Pin, Michiel de Bondt, and A. A. Klyachko and cited authors in sources."

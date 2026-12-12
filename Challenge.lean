@@ -33,7 +33,7 @@ set_option relaxedAutoImplicit false
 /-!
 # Palomar Challenge: Explicit Finite-State Bounds, Linear-Algebraic Parity Sharpenings, and Exact Compression Laws for Synchronizing Automata
 
-Standalone Palomar challenge specification exposing all public definitions and all 82 compared
+Standalone Palomar challenge specification exposing all public definitions and all 87 compared
 main theorems of `CernyAutomata` with zero proof-helper leakage and zero tactic blocks inside
 definitions.
 -/
@@ -859,6 +859,29 @@ theorem as24_dfa_bound_all_n {Q α : Type*} [Fintype Q] [DecidableEq Q]
     (A : DFA Q α) (hn : 1 ≤ Fintype.card Q) (hsync : IsSynchronizing A)
     (hFrankl : FranklSubsetCompBound A) :
     HasResetThresholdAtMost A (as24ClosedPoly (Fintype.card Q)) := by
+  sorry
+/-! ## Compared Main Theorems from `FranklBound.lean` -/
+theorem frankl_subset_comp_bound {Q α : Type*} [Fintype Q] [DecidableEq Q]
+    (A : DFA Q α) (hsync : IsSynchronizing A) :
+    FranklSubsetCompBound A := by
+  sorry
+theorem as24_sinkfree_dfa_bound_ge_159_unconditional {Q α : Type*} [Fintype Q] [DecidableEq Q]
+    (A : DFA Q α) (hn : 159 ≤ Fintype.card Q)
+    (hsync : IsSynchronizing A) (hsf : IsSinkFree A) :
+    HasResetThresholdAtMost A (as24ClosedPoly (Fintype.card Q)) := by
+  sorry
+theorem as24_dfa_bound_all_n_unconditional {Q α : Type*} [Fintype Q] [DecidableEq Q]
+    (A : DFA Q α) (hn : 1 ≤ Fintype.card Q) (hsync : IsSynchronizing A) :
+    HasResetThresholdAtMost A (as24ClosedPoly (Fintype.card Q)) := by
+  sorry
+/-! ## Compared Main Theorems from `PinRank3.lean` -/
+theorem pin_rank3_bound {Q α : Type*} [Fintype Q] [DecidableEq Q]
+    (A : DFA Q α) (hsync : IsSynchronizing A) :
+    PinRank3Bound A := by
+  sorry
+theorem pin_frankl_dfa_bound_unconditional {Q α : Type*} [Fintype Q] [DecidableEq Q]
+    (A : DFA Q α) (hn : 1 ≤ Fintype.card Q) (hsync : IsSynchronizing A) :
+    HasResetThresholdAtMost A (pinFrankl (Fintype.card Q)) := by
   sorry
 /-! ## Compared Main Theorems from `SmallProfiles.lean` -/
 theorem b3_full_profile :

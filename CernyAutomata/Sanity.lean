@@ -11,10 +11,10 @@ public import CernyAutomata
 import Mathlib.Tactic
 
 /-!
-# Non-Vacuity Witnesses and Affirmative / Negative Definition Tests for `CernyAutomata`
+# Hypothesis-Satisfiability Witnesses and Affirmative / Negative Definition Tests for `CernyAutomata`
 
 Provides:
-1. Canonical `∃ …, True` non-vacuity witnesses for every compared theorem in `Challenge.lean`
+1. Canonical `∃ …, True` hypothesis-satisfiability witnesses for every compared theorem in `Challenge.lean`
    that carries leading binders (including `∀`-headed predicates unfolded by the kernel audit).
 2. Both an affirmative and a negative (`¬ …` / `≠`) kernel-checked theorem for every public
    `def` and `structure` exposed in `Challenge.lean`.
@@ -110,7 +110,7 @@ private lemma constTwoDFA_pin (n : ℕ) (hn : 2 ≤ n) :
   rw [Finset.card_singleton] at hle
   omega
 
-/-! ## Section 1: Non-Vacuity Witnesses for All Binder-Bearing Compared Theorems -/
+/-! ## Section 1: Hypothesis-Satisfiability Witnesses for All Binder-Bearing Compared Theorems -/
 
 section NonVacuityWitnesses
 
@@ -364,6 +364,38 @@ theorem as24_dfa_bound_all_n_nonvacuous :
       ∃ (_ : FranklSubsetCompBound A), True :=
   ⟨Fin 159, Bool, inferInstance, inferInstance, constTwoDFA 159 (by omega),
     by simp, constTwoDFA_sync 159 (by omega), constTwoDFA_frankl 159 (by omega), trivial⟩
+
+theorem frankl_subset_comp_bound_nonvacuous :
+    ∃ (Q : Type), ∃ (α : Type), ∃ (_ : Fintype Q), ∃ (_ : DecidableEq Q),
+      ∃ (A : DFA Q α), ∃ (_ : IsSynchronizing A),
+      ∃ (S : Finset Q), ∃ (_ : 2 ≤ S.card), True :=
+  ⟨Fin 2, Bool, inferInstance, inferInstance, constTwoDFA 2 (by omega),
+    constTwoDFA_sync 2 (by omega), Finset.univ, by decide, trivial⟩
+
+theorem as24_sinkfree_dfa_bound_ge_159_unconditional_nonvacuous :
+    ∃ (Q : Type), ∃ (α : Type), ∃ (_ : Fintype Q), ∃ (_ : DecidableEq Q),
+      ∃ (A : DFA Q α), ∃ (_ : 159 ≤ Fintype.card Q), ∃ (_ : IsSynchronizing A),
+      ∃ (_ : IsSinkFree A), True :=
+  ⟨Fin 159, Bool, inferInstance, inferInstance, constTwoDFA 159 (by omega),
+    by simp, constTwoDFA_sync 159 (by omega), constTwoDFA_sinkFree 159 (by omega), trivial⟩
+
+theorem as24_dfa_bound_all_n_unconditional_nonvacuous :
+    ∃ (Q : Type), ∃ (α : Type), ∃ (_ : Fintype Q), ∃ (_ : DecidableEq Q),
+      ∃ (A : DFA Q α), ∃ (_ : 1 ≤ Fintype.card Q), ∃ (_ : IsSynchronizing A), True :=
+  ⟨Fin 159, Bool, inferInstance, inferInstance, constTwoDFA 159 (by omega),
+    by simp, constTwoDFA_sync 159 (by omega), trivial⟩
+
+theorem pin_rank3_bound_nonvacuous :
+    ∃ (Q : Type), ∃ (α : Type), ∃ (_ : Fintype Q), ∃ (_ : DecidableEq Q),
+      ∃ (A : DFA Q α), ∃ (_ : IsSynchronizing A), ∃ (_ : 4 ≤ Fintype.card Q), True :=
+  ⟨Fin 4, Bool, inferInstance, inferInstance, constTwoDFA 4 (by omega),
+    constTwoDFA_sync 4 (by omega), by simp, trivial⟩
+
+theorem pin_frankl_dfa_bound_unconditional_nonvacuous :
+    ∃ (Q : Type), ∃ (α : Type), ∃ (_ : Fintype Q), ∃ (_ : DecidableEq Q),
+      ∃ (A : DFA Q α), ∃ (_ : 1 ≤ Fintype.card Q), ∃ (_ : IsSynchronizing A), True :=
+  ⟨Fin 4, Bool, inferInstance, inferInstance, constTwoDFA 4 (by omega),
+    by simp, constTwoDFA_sync 4 (by omega), trivial⟩
 
 end NonVacuityWitnesses
 

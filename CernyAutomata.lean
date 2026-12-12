@@ -17,4 +17,6 @@ public import CernyAutomata.ExtremalWitnesses
 public import CernyAutomata.KariCorank
 public import CernyAutomata.Sink5Bound
 public import CernyAutomata.SinkFreeDFABridge
+public import CernyAutomata.FranklBound
+public import CernyAutomata.PinRank3
 public import CernyAutomata.SmallProfiles

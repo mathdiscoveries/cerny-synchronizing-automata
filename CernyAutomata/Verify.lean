@@ -11,7 +11,7 @@ public import CernyAutomata
 /-!
 # Pure-Kernel Axiom & Signature Verification Audit for `CernyAutomata`
 
-Audits `348` individually listed named public declarations across the 12 library modules of
+Audits `353` individually listed named public declarations across the 14 library modules of
 `CernyAutomata` (the decidability instance `instDecidableIsPow2Ge4` and supporting zero-Mathlib
 certificate exports in `Sink5CertCore`/`Sink5CertS0`–`S8` and `SmallProfilesCore` are kernel-checked
 as dependencies and in `Challenge`/`Solution`).
@@ -699,6 +699,20 @@ Every audited declaration must depend solely on `{propext, Classical.choice, Quo
 #print axioms CernyAutomata.pin_frankl_dfa_bound
 #print axioms CernyAutomata.as24_sinkfree_dfa_bound_ge_159
 #print axioms CernyAutomata.as24_dfa_bound_all_n
+
+/-! ## Module `CernyAutomata.FranklBound` (3 declarations) -/
+#check @CernyAutomata.frankl_subset_comp_bound
+#check @CernyAutomata.as24_sinkfree_dfa_bound_ge_159_unconditional
+#check @CernyAutomata.as24_dfa_bound_all_n_unconditional
+#print axioms CernyAutomata.frankl_subset_comp_bound
+#print axioms CernyAutomata.as24_sinkfree_dfa_bound_ge_159_unconditional
+#print axioms CernyAutomata.as24_dfa_bound_all_n_unconditional
+
+/-! ## Module `CernyAutomata.PinRank3` (2 declarations) -/
+#check @CernyAutomata.pin_rank3_bound
+#check @CernyAutomata.pin_frankl_dfa_bound_unconditional
+#print axioms CernyAutomata.pin_rank3_bound
+#print axioms CernyAutomata.pin_frankl_dfa_bound_unconditional
 
 /-! ## Module `CernyAutomata.SmallProfiles` (17 declarations) -/
 #check @CernyAutomata.HasExactCompThreshold

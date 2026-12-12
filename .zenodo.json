@@ -6,7 +6,7 @@
     }
   ],
   "title": "Explicit Finite-State Bounds, Linear-Algebraic Parity Sharpenings, and Exact Compression Laws for Synchronizing Automata",
-  "description": "Lean 4 + Mathlib formalization (cerny-synchronizing-automata; 82 compared theorems, 348 audited public declarations, zero sorry, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "description": "Lean 4 + Mathlib formalization (cerny-synchronizing-automata; 87 compared theorems, 353 declarations explicitly listed in CernyAutomata/Verify.lean, zero sorry in Solution.lean and library modules [Challenge.lean intentionally holds 87 sorry placeholders per the Palomar Comparator interface], zero native_decide, standard axioms only, zero external literature hypotheses). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -90,6 +90,36 @@
       "identifier": "https://doi.org/10.4213/rm10005e",
       "relation": "references",
       "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/978-3-662-53132-7_31",
+      "relation": "references",
+      "resource_type": "publication-conferencepaper"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1604.02879",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.ic.2020.104614",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1609.06853",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1142/S0129054119400021",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1801.10436",
+      "relation": "references",
+      "resource_type": "publication-preprint"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems."

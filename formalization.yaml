@@ -4,22 +4,21 @@ version: "v0.4"
 project:
   name: "Explicit Finite-State Bounds, Linear-Algebraic Parity Sharpenings, and Exact Compression Laws for Synchronizing Automata"
   description: >-
-    This Lean 4 + Mathlib package proves finite-state bounds, parity sharpenings,
-    and exact threshold laws for synchronizing DFAs. First, sum-of-squares
+    This Lean 4 + Mathlib package proves unconditional finite-state bounds, parity
+    sharpenings, and exact threshold laws for synchronizing DFAs. First, sum-of-squares
     identities bound Shitov's cubic envelope at 8257/49923 (optimum x = 25/129) and
-    the p-step Lemma 3 barrier, with a rational primal family approaching
-    8257/49923. Unconditional Szykula (2018) Lemma 2, DFA-to-profile bridge, and
-    logarithm-free three-regime proof (684-integer bridge) establish
-    rt(A) <= floor((8257/49923) n^3 + (1/5) n^2) for all synchronizing DFAs (n >= 1)
-    conditional solely on atomic Frankl (1982), beating Pin-Frankl (n >= 159) and
-    refuting +(1/6) n^2 for the un-capped dual at n = 1000. Second, Q-RREF pivots,
-    power-of-two parity, and Krylov elimination prove pseudo-Eulerian reset (n >= 3)
-    and strongly connected avoiding (n >= 4) bounds. Third, it proves exact C_n/W_n
-    laws, class-wide maxima for arbitrary-alphabet sink DFAs (n(n-1)/2, n >= 2) and
-    binary sink DFAs (1,3,6,9 for n = 2..5 only), exact profiles of eight named
-    examples (B_3, T_{3,1}, T_{3,2}, CPR_4, T_{4,1}, T_{4,2}, R_5, K_6; completeness
-    unestablished), and seven finite witnesses with certified exact thresholds
-    (including one 6-state binary sink, rt = 13).
+    the p-step Lemma 3 barrier, with a rational primal family approaching 8257/49923.
+    Unconditional pure-kernel proofs of Frankl's (1982) subset-compression bound,
+    Pin's (1983) / de Bondt's corank-3 theorem, Szykula (2018) Lemma 2, the
+    DFA-to-profile bridge, and a logarithm-free three-regime proof establish
+    rt(A) <= floor((8257/49923) n^3 + (1/5) n^2) and rt(A) <= pinFrankl(n) for all
+    synchronizing DFAs (n >= 1) with zero external hypotheses, beating Pin-Frankl
+    (n >= 159) and refuting +(1/6) n^2 for the un-capped dual at n = 1000. Second,
+    Q-RREF pivots, power-of-two parity, and Krylov elimination prove pseudo-Eulerian
+    reset (n >= 3) and strongly connected avoiding (n >= 4) bounds. Third, it proves
+    exact C_n/W_n laws, class-wide maxima for sink DFAs (arbitrary-alphabet n(n-1)/2,
+    binary 1,3,6,9 for n = 2..5), exact profiles of eight named examples
+    (B_3..K_6; completeness unestablished), and seven exact finite witnesses.
     https://mathdiscoveries.org/results/cerny-synchronizing-automata
   authors:
     - "Tyler B. Hughes"
@@ -40,31 +39,31 @@ sources:
     location: "https://doi.org/10.5281/zenodo.24774488"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper states and proves the core written claims formalized here (including automaton-level Krylov bounds, unconditional Szykula Lemma 2 and de-bundled DFA-to-profile bridge, exact C_n/W_n compression, extension, and avoidance laws recovering the classical Wielandt reset threshold of Ananichev, Gusev, and Volkov 2010, class-wide maxima for arbitrary-alphabet sink DFAs n(n - 1)/2 (n >= 2) and binary sink DFAs 1, 3, 6, 9 for n = 2..5 only, seven finite DFA witnesses with certified exact thresholds [including the single 6-state binary sink witness sink6Witness with rt = 13, without class-wide Lean optimality beyond those proved sink maxima], and exact reset, rank, compression, extension, and avoiding profiles computed and proved in Lean for eight named sporadic extremal examples B_3, T_{3,1}, T_{3,2}, CPR_4, T_{4,1}, T_{4,2}, R_5, K_6 for n = 3..6 — whose explicit transition tables, classical reset thresholds rt = (n - 1)^2, and Kari's corank-4 value lambda_4(K_6) = 17 originate in prior literature, while all full profiles on those eight tables are computed from scratch in pure-kernel Lean 4 without establishing completeness of the eight-example list). Generated and checked by AI systems under the human author's workflow; specific AI model identities are unrecorded in this repository. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/cerny-synchronizing-automata."
+    note: "The companion paper states and proves the core written claims formalized here (including automaton-level Krylov bounds, unconditional Szykula Lemma 2 and de-bundled DFA-to-profile bridge, exact C_n/W_n compression, extension, and avoidance laws recovering the classical Wielandt reset threshold of Ananichev, Gusev, and Volkov 2010, class-wide maxima for arbitrary-alphabet sink DFAs n(n - 1)/2 (n >= 2) and binary sink DFAs 1, 3, 6, 9 for n = 2..5 only, seven finite DFA witnesses with certified exact thresholds [including the single 6-state binary sink witness sink6Witness with rt = 13, without class-wide Lean optimality beyond those proved sink maxima], and exact reset, rank, compression, extension, and avoiding profiles computed and proved in Lean for eight named sporadic extremal examples B_3, T_{3,1}, T_{3,2}, CPR_4, T_{4,1}, T_{4,2}, R_5, K_6 for n = 3..6 — whose explicit transition tables, classical reset thresholds rt = (n - 1)^2, and Kari's corank-4 value lambda_4(K_6) = 17 originate in prior literature, while all full profiles on those eight tables are computed from scratch in pure-kernel Lean 4 without establishing completeness of the eight-example list). Generated and checked by AI systems under the human author's workflow; recorded audit models appear in automation.methods below, while prompt transcripts and session logs are omitted from this repository. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/cerny-synchronizing-automata."
   - title: "An extremal problem for two families of sets"
     authors:
       - "Peter Frankl"
     id: "https://doi.org/10.1016/S0195-6698(82)80025-5"
     type: paper
     location: "Eur. J. Comb. 3(2) (1982), 125-127"
-    relationship: background
-    note: "Abstract and survey accounts consulted; full text not read locally. Establishes the skew set-pair theorem yielding the quadratic subset-compression bound abstracted as the atomic hypothesis FranklSubsetCompBound."
+    relationship: independently-proves
+    note: "Abstract and survey accounts consulted; full text not read locally. Establishes the skew set-pair theorem yielding the quadratic subset-compression bound FranklSubsetCompBound, proved unconditionally here in CernyAutomata/FranklBound.lean (frankl_subset_comp_bound) via elementary alternating polynomials over Q."
   - title: "On two combinatorial problems arising from automata theory"
     authors:
       - "Jean-Eric Pin"
     id: "https://doi.org/10.1016/S0304-0208(08)73432-7"
     type: paper
     location: "Ann. Discrete Math. 17 (1983), 535-548"
-    relationship: background
-    note: "Abstract and survey accounts consulted (together with full-text citations in Szykula 2018 and de Bondt 2018/2022); full text not read locally. Introduces the subset-compression reduction paired with Frankl (1982) and states the original nine-letter corank-three claim (for n >= 4, every synchronizing n-state DFA admits a word of length at most 9 reaching image cardinality / rank at most n - 3, i.e., corank at least 3, improving Frankl's 1 + 3 + 6 = 10 sum by 1 to (n^3 - n)/6 - 1), abstracted as the atomic hypothesis PinRank3Bound (used solely in pin_frankl_dfa_bound). Pin (1983) did not publish a self-contained proof of the corank-three bound (whose original proof remained in Pin's unpublished 1981 doctoral thesis); the publicly available, revised self-contained proof justifying PinRank3Bound is given by Michiel de Bondt (arXiv:1811.11660, v1 2018 / v3 2022, cited in Volkov 2022)."
+    relationship: formalizes
+    note: "Abstract and survey accounts consulted (together with full-text citations in Szykula 2018 and de Bondt 2018/2022); full text not read locally. Introduces the subset-compression reduction paired with Frankl (1982) and states the original nine-letter corank-three theorem (PinRank3Bound: for n >= 4, every synchronizing n-state DFA admits a word of length at most 9 reaching image cardinality / rank at most n - 3, improving Frankl's (n^3 - n)/6 bound by 1 to (n^3 - n)/6 - 1), proved unconditionally here in CernyAutomata/PinRank3.lean (pin_rank3_bound, pin_frankl_dfa_bound_unconditional)."
   - title: "A short and elegant proof of a theorem of J.-E. Pin"
     authors:
       - "Michiel de Bondt"
     id: "https://arxiv.org/abs/1811.11660"
     type: paper
     location: "arXiv:1811.11660 (v1 2018; revised v3 2022)"
-    relationship: background
-    note: "Full text of arXiv:1811.11660v3 consulted. Supplies a complete, publicly available, revised self-contained proof of Pin's corank-three theorem (Theorem 1.1: for c <= 3, any DFA with a word of rank <= n - c admits such a word of length <= c^2, yielding length <= 9 for rank <= n - 3 and Corollary 1.5 rt <= (n^3 - n)/6 - 1 for n >= 4) justifying the separate atomic hypothesis PinRank3Bound used solely in pin_frankl_dfa_bound; notes that Pin's original 1981 thesis proof was never published in a journal (not included in Pin 1983), verifies Pin's shared thesis pages without finding real errors, and replaces v1's four-case branch with a unified proof in v3 (cited in Volkov 2022)."
+    relationship: formalizes
+    note: "Full text of arXiv:1811.11660v3 consulted. Supplies the unified self-contained proof of Pin's corank-three theorem (Theorem 1.1 and Corollary 1.5 rt <= (n^3 - n)/6 - 1 for n >= 4) formalized unconditionally in pure-kernel Lean 4 in CernyAutomata/PinRank3.lean (pin_rank3_bound, pin_frankl_dfa_bound_unconditional)."
   - title: "An extremal combinatorial problem associated with the bound on the length of a synchronizing word in an automaton"
     authors:
       - "A. A. Klyachko"
@@ -73,8 +72,8 @@ sources:
     id: "https://doi.org/10.1007/BF01071771"
     type: paper
     location: "Cybernetics 23(2) (1987), 165-171"
-    relationship: background
-    note: "Abstract and survey accounts consulted (together with full-text citation in Szykula 2018); full text not read locally. Independently rediscovered the extremal subset-compression theorem (originally proved by Frankl 1982, abstracted as FranklSubsetCompBound) and the resulting (n^3 - n)/6 cubic synchronizing upper bound, whereas the separate nine-letter corank-three (rank at most n - 3) hypothesis PinRank3Bound originates with Pin (1981 thesis; stated in Pin 1983) and is justified by the publicly available self-contained proof of de Bondt (arXiv:1811.11660, 2018/2022)."
+    relationship: independently-proves
+    note: "Abstract and survey accounts consulted (together with full-text citation in Szykula 2018); full text not read locally. Independently rediscovered the extremal subset-compression theorem (originally proved by Frankl 1982, proved unconditionally here by frankl_subset_comp_bound) and the resulting (n^3 - n)/6 cubic synchronizing upper bound."
   - title: "Slowly Synchronizing Automata and Digraphs"
     authors:
       - "Dmitry Ananichev"
@@ -95,12 +94,12 @@ sources:
     note: "Abstract and survey accounts consulted; full text not read locally. Establishes the sharp n(n - 1)/2 reset threshold and (n - 1)-letter extremal witness for synchronizing automata with a sink state independently proved here."
   - title: "Improving the upper bound on the length of the shortest reset word"
     authors:
-      - "Marek Szykula"
+      - "Marek Szykuła"
     id: "https://doi.org/10.4230/LIPIcs.STACS.2018.56"
     type: paper
     location: "STACS 2018, LIPIcs 96, 56:1-56:13 (arXiv:1702.05455v5)"
     relationship: adapts
-    note: "Full text consulted. Introduces Lemma 2 (proved unconditionally here), the Lemma 3 inequality, Theorem 11 closed-form cubic bound, and Corollary 5 avoiding bound sharpened here."
+    note: "Full text consulted (Szykuła 2018). Introduces Lemma 2 (proved unconditionally here), the Lemma 3 inequality, Theorem 11 closed-form cubic bound, and Corollary 5 avoiding bound sharpened here."
   - title: "An improvement to a recent upper bound for synchronizing words of finite automata"
     authors:
       - "Yaroslav Shitov"
@@ -144,11 +143,40 @@ sources:
     location: "Russian Math. Surveys 77(5) (2022), 819-891"
     relationship: background
     note: "Survey accounts and partial preprint sections consulted; full published text not read locally. General survey of synchronizing automata, known slowly synchronizing sporadic examples, and bounds contextualizing the eight named examples profiled in Lean (without establishing catalog completeness here)."
+  - title: "An extremal series of Eulerian synchronizing automata"
+    authors:
+      - "Marek Szykuła"
+      - "Vojtěch Vorel"
+    id: "https://doi.org/10.1007/978-3-662-53132-7_31"
+    type: paper
+    location: "DLT 2016, LNCS 9840 (2016), 380-392 (https://arxiv.org/abs/1604.02879)"
+    relationship: background
+    note: "Full text of arXiv:1604.02879v2 consulted. Establishes the four-letter Eulerian lower bound floor((n^2 - 3)/2) and exhaustive binary Eulerian searches noting floor((n^2 - 5)/2) = 15 is unreachable at n = 6, 10."
+  - title: "Slowly synchronizing automata with fixed alphabet size"
+    authors:
+      - "Michiel de Bondt"
+      - "Henk Don"
+      - "Hans Zantema"
+    id: "https://doi.org/10.1016/j.ic.2020.104614"
+    type: paper
+    location: "Information and Computation 279 (2021), 104614 (https://arxiv.org/abs/1609.06853)"
+    relationship: background
+    note: "Full text of arXiv:1609.06853v5 consulted. Primary enumeration of n = 3 and n = 4 arbitrary-alphabet reset-threshold counts and n <= 6 minimal extremals reproduced independently in the companion paper."
+  - title: "Lower bounds for synchronizing word lengths in partial automata"
+    authors:
+      - "Michiel de Bondt"
+      - "Henk Don"
+      - "Hans Zantema"
+    id: "https://doi.org/10.1142/S0129054119400021"
+    type: paper
+    location: "Int. J. Found. Comput. Sci. 30(1) (2019), 29-60 (https://arxiv.org/abs/1801.10436)"
+    relationship: background
+    note: "Full text of arXiv:1801.10436v3 consulted. Unrestricted-alphabet classification of extremal synchronizing DFAs through n <= 7, confirming the 8 non-Cerny irreducibly synchronizing extremals on 3 <= n <= 6 states."
 
 related_formalizations: []
 
 status:
-  scope: "12 of 16 revised headline claims closed unconditionally in pure-kernel Lean 4 + Mathlib (including class-wide maxima for arbitrary-alphabet sink DFAs n(n - 1)/2 for n >= 2 and universal binary sink maxima 1, 3, 6, 9 for n = 2..5 only, seven finite DFA witnesses with certified exact thresholds [without class-wide Lean optimality beyond those sink maxima; sink6Witness certifies a single 6-state binary sink automaton with rt = 13], unconditional Szykula 2018 Lemma 2, and exact profiles computed in Lean for eight named sporadic extremal DFA examples B_3, T_{3,1}, T_{3,2}, CPR_4, T_{4,1}, T_{4,2}, R_5, K_6 for n = 3..6, without establishing completeness of this eight-example list), 1 of 16 conditional Lean 4 on arbitrary synchronizing DFAs (as24_dfa_bound_all_n depending solely on atomic Frankl 1982 for all n >= 1, with PinRank3Bound — claimed in Pin's 1981 thesis / Pin 1983 and proved in de Bondt 2018/2022, arXiv:1811.11660 — used only in pin_frankl_dfa_bound), and 3 of 16 deterministic zero-float Python certificates in the companion archive https://mathdiscoveries.org/results/cerny-synchronizing-automata (82 compared theorems, 348 audited public declarations, 0 sorry, 0 native_decide, standard axioms only; scope and barriers detailed in BARRIERS.md and CernyAutomata/fidelity.json)."
+  scope: "13 of 16 revised headline claims closed unconditionally in pure-kernel Lean 4 + Mathlib with 0 external literature hypotheses (including unconditional pure-kernel proofs of Frankl's 1982 subset-compression theorem frankl_subset_comp_bound, Pin's 1983 / de Bondt's corank-3 theorem pin_rank3_bound, Szykula 2018 Lemma 2, unconditional DFA-level universal cubic bounds as24_dfa_bound_all_n_unconditional, as24_sinkfree_dfa_bound_ge_159_unconditional, and pin_frankl_dfa_bound_unconditional for all n >= 1, class-wide maxima for arbitrary-alphabet sink DFAs n(n - 1)/2 for n >= 2 and universal binary sink maxima 1, 3, 6, 9 for n = 2..5 only, seven finite DFA witnesses with certified exact thresholds [without class-wide Lean optimality beyond those sink maxima; sink6Witness certifies a single 6-state binary sink automaton with rt = 13], and exact profiles computed in Lean for eight named sporadic extremal DFA examples B_3, T_{3,1}, T_{3,2}, CPR_4, T_{4,1}, T_{4,2}, R_5, K_6 for n = 3..6, without establishing completeness of this eight-example list), 0 of 16 conditional Lean 4, and 3 of 16 deterministic zero-float Python certificates in the companion archive https://mathdiscoveries.org/results/cerny-synchronizing-automata (87 compared theorems, 353 declarations explicitly listed in CernyAutomata/Verify.lean, 0 sorry in Solution.lean and library modules [Challenge.lean intentionally holds 87 sorry placeholders per the Palomar Comparator interface], 0 native_decide, standard axioms only; scope and barriers detailed in BARRIERS.md and CernyAutomata/fidelity.json)."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -158,23 +186,23 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with the Lean 4 kernel (lake build, Verify.lean) and Palomar Comparator; individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
-      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while mechanical verification was performed by the Lean 4 kernel and Palomar Comparator."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical checking was performed by the Lean 4 kernel and local Comparator checks (Palomar submission-pipeline checking is pending submission)."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks) and Palomar Comparator performed mechanical proof checking. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "Taking the DFA-level universal cubic bound (as24_dfa_bound_all_n) as the headline universal bound in the companion paper's 16-claim scope (detailed in BARRIERS.md and CernyAutomata/fidelity.json), 12 of 16 are closed unconditionally in pure-kernel Lean 4 + Mathlib (including all automaton-level pseudo-Eulerian and avoiding bounds, all C_n/W_n compression/extension/Frobenius laws, Rystsov arbitrary-alphabet sink maxima n(n - 1)/2 for n >= 2, universal binary sink maxima 1, 3, 6, 9 for n = 2..5 only, and 7 finite DFA witnesses with certified exact thresholds (eul4Witness1, eul4Witness2, tern3AvoidWitness, eul6Witness, martyugin7Witness, sink5Witness, and the single 6-state binary sink witness sink6Witness with rt = 13; Lean establishes class-wide optimality only for arbitrary-alphabet sink DFAs n >= 2 and binary sink DFAs n = 2..5, not for n = 6 binary sink or the Eulerian/avoiding classes), plus unconditional Szykula 2018 Lemma 2 and exact reset/rank/compression/extension/avoiding profiles computed and proved from scratch in Lean for eight named sporadic extremal examples B_3, T_{3,1}, T_{3,2}, CPR_4, T_{4,1}, T_{4,2}, R_5, K_6 for n = 3..6 — their transition tables, classical reset thresholds rt = (n - 1)^2, and Kari's lambda_4(K_6) = 17 originate in prior literature, while full profiles on those eight explicit tables are computed and certified in Lean without establishing completeness of the eight-example list), 1 of 16 is proved directly on arbitrary synchronizing DFA Q alpha in Lean 4 conditional solely on the single atomic external published theorem FranklSubsetCompBound (Frankl 1982, not yet in Mathlib v4.35.0; both as24_dfa_bound_all_n for all n >= 1 and as24_sinkfree_dfa_bound_ge_159 for n >= 159 depend solely on FranklSubsetCompBound, the intermediate SinkFreeCorankProfile theorem as24_theorem_1_2_all_n is closed, and PinRank3Bound (original claim in Pin's 1981 thesis and Pin 1983; publicly available self-contained proof in de Bondt 2018/2022, arXiv:1811.11660) is used solely in the sharper comparison theorem pin_frankl_dfa_bound), and 3 of 16 remain deterministic zero-float Python certificates outside this Lean repository in the companion archive https://mathdiscoveries.org/results/cerny-synchronizing-automata (discrete finite-n LP/telescoping scans, arbitrary-alphabet full n = 3 reset-threshold distribution over all 11,193,343 orbits and exhaustive n = 4 upper tail rt >= 8, and exhaustive small-n canonical orbit censuses for avoiding n <= 5, Eulerian n <= 6, and general binary n <= 5; binary sink orbit multiplicities remain outside both Lean and the companion reproduction script, and circular/orientable/monotonic curves are finite evaluations of published bounds; documented in BARRIERS.md)."
+  divergences: "Taking the unconditional DFA-level universal cubic bound (as24_dfa_bound_all_n_unconditional) as the headline universal bound in the companion paper's 16-claim scope (detailed in BARRIERS.md and CernyAutomata/fidelity.json), 13 of 16 are closed unconditionally in pure-kernel Lean 4 + Mathlib with 0 external literature hypotheses (including unconditional pure-kernel proofs of Frankl's 1982 subset-compression bound frankl_subset_comp_bound via alternating polynomials over Q, Pin's 1983 / de Bondt's corank-3 theorem pin_rank3_bound via arXiv:1811.11660v3, Szykula 2018 Lemma 2, unconditional DFA-level universal bounds as24_dfa_bound_all_n_unconditional, as24_sinkfree_dfa_bound_ge_159_unconditional, and pin_frankl_dfa_bound_unconditional across all synchronizing DFAs for n >= 1 [with legacy parameterized theorems as24_dfa_bound_all_n, as24_sinkfree_dfa_bound_ge_159, and pin_frankl_dfa_bound retained for Palomar backward compatibility], all automaton-level pseudo-Eulerian and avoiding bounds, all C_n/W_n compression/extension/Frobenius laws, Rystsov arbitrary-alphabet sink maxima n(n - 1)/2 for n >= 2, universal binary sink maxima 1, 3, 6, 9 for n = 2..5 only, 7 finite DFA witnesses with certified exact thresholds [eul4Witness1, eul4Witness2, tern3AvoidWitness, eul6Witness, martyugin7Witness, sink5Witness, and the single 6-state binary sink witness sink6Witness with rt = 13; Lean establishes class-wide optimality only for arbitrary-alphabet sink DFAs n >= 2 and binary sink DFAs n = 2..5, not for n = 6 binary sink or the Eulerian/avoiding classes], and exact reset/rank/compression/extension/avoiding profiles computed and proved from scratch in Lean for eight named sporadic extremal examples B_3, T_{3,1}, T_{3,2}, CPR_4, T_{4,1}, T_{4,2}, R_5, K_6 for n = 3..6 — their transition tables, classical reset thresholds rt = (n - 1)^2, and Kari's lambda_4(K_6) = 17 originate in prior literature, while full profiles on those eight explicit tables are computed and certified in Lean without establishing completeness of the eight-example list), 0 of 16 are conditional in Lean 4, and 3 of 16 remain deterministic zero-float Python certificates outside this Lean repository in the companion archive https://mathdiscoveries.org/results/cerny-synchronizing-automata (discrete finite-n LP/telescoping scans, arbitrary-alphabet full n = 3 reset-threshold distribution over all 11,193,343 orbits and exhaustive n = 4 upper tail rt >= 8, and exhaustive small-n canonical orbit censuses for avoiding n <= 5, Eulerian n <= 6, and general binary n <= 5; binary sink orbit multiplicities remain outside both Lean and the companion reproduction script, and circular/orientable/monotonic curves are finite evaluations of published bounds; documented in BARRIERS.md)."
 
 review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Checked via CernyAutomata/Verify.lean (348 audited public declarations across 28 .lean files / 16,342 lines) and CernyAutomata/Sanity.lean (215 Sanity declarations: 49 non-vacuity witnesses matching all 50/50 binder-bearing compared theorems, 86 positive tests covering all 80/80 affirmative def tests plus 6 helper lemmas, and 80 negative definition tests covering all 80/80 named public defs/structures; 82 compared theorems in Challenge.lean/Solution.lean/comparator.json; zero sorry, zero native_decide, standard axioms only). Pure-kernel Lean 4 build and Palomar Comparator verification (82/82 compared theorems, errors=[]) passed; the full companion paper and external Python certificates are archived at https://mathdiscoveries.org/results/cerny-synchronizing-automata; this package has not yet been submitted to the external Palomar Registry. An automated statement-fidelity assessment mapped the 82 formal Lean theorem statements against their informal mathematical statements; the pinned CernyAutomata/fidelity.json records the claim-mapping ledger, non-vacuity witness references, domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
+  notes: "Checked locally via CernyAutomata/Verify.lean (353 declarations explicitly listed in CernyAutomata/Verify.lean across 30 .lean files / 17,986 lines) and CernyAutomata/Sanity.lean (220 Sanity declarations: 54 hypothesis-satisfiability witnesses matching all 55/55 binder-bearing compared theorems, 86 positive tests covering all 80/80 affirmative def tests plus 6 helper lemmas, and 80 negative definition tests covering all 80/80 named public defs/structures; 87 compared theorems in Challenge.lean/Solution.lean/comparator.json; zero sorry in Solution.lean and library modules [Challenge.lean intentionally holds 87 sorry placeholders], zero native_decide, standard axioms only, zero external literature hypotheses). Pure-kernel Lean 4 build and local Comparator verification (87/87 compared theorems, errors=[]) passed; the full companion paper and external Python certificates are archived at https://mathdiscoveries.org/results/cerny-synchronizing-automata; independent mechanical checking and automated editorial review of this revision take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment mapped the 87 formal Lean theorem statements against their informal mathematical statements; the pinned CernyAutomata/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability witness references, and domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "CernyAutomata"
@@ -322,11 +350,21 @@ alignment:
     - name: "szykula_lemma2"
       informal: "C6.1: Unconditional Szykula (2018) Lemma 2 on arbitrary finite DFAs via pushforward Krylov subspace chain."
     - name: "pin_frankl_dfa_bound"
-      informal: "C6.1: DFA-level Pin-Frankl bound rt(A) <= pinFrankl n for all n >= 1, conditional solely on atomic FranklSubsetCompBound (Frankl 1982) and PinRank3Bound (Pin 1981 thesis / 1983; self-contained proof in de Bondt 2018/2022, arXiv:1811.11660)."
+      informal: "C6.1: DFA-level Pin-Frankl bound rt(A) <= pinFrankl n for all n >= 1, parameterized by FranklSubsetCompBound and PinRank3Bound (discharged unconditionally by pin_frankl_dfa_bound_unconditional)."
     - name: "as24_sinkfree_dfa_bound_ge_159"
-      informal: "C6.1: DFA-level explicit cubic bound rt(A) <= as24ClosedPoly n for synchronizing sink-free DFAs (n >= 159), conditional solely on atomic FranklSubsetCompBound."
+      informal: "C6.1: DFA-level explicit cubic bound rt(A) <= as24ClosedPoly n for synchronizing sink-free DFAs (n >= 159), parameterized by FranklSubsetCompBound (discharged unconditionally by as24_sinkfree_dfa_bound_ge_159_unconditional)."
     - name: "as24_dfa_bound_all_n"
-      informal: "C6.1: Unified DFA-level explicit cubic bound rt(A) <= as24ClosedPoly n across all synchronizing DFAs (n >= 1), conditional solely on atomic FranklSubsetCompBound."
+      informal: "C6.1: Unified DFA-level explicit cubic bound rt(A) <= as24ClosedPoly n across all synchronizing DFAs (n >= 1), parameterized by FranklSubsetCompBound (discharged unconditionally by as24_dfa_bound_all_n_unconditional)."
+    - name: "frankl_subset_comp_bound"
+      informal: "C6.1: Unconditional pure-kernel proof of Frankl's (1982) subset-compression bound FranklSubsetCompBound A for every synchronizing finite DFA A."
+    - name: "as24_sinkfree_dfa_bound_ge_159_unconditional"
+      informal: "C6.1: Unconditional DFA-level explicit cubic bound rt(A) <= as24ClosedPoly n for every synchronizing sink-free DFA with n >= 159 (zero external hypotheses)."
+    - name: "as24_dfa_bound_all_n_unconditional"
+      informal: "C6.1: Unconditional DFA-level explicit cubic bound rt(A) <= as24ClosedPoly n across all synchronizing DFAs with n >= 1 (zero external hypotheses)."
+    - name: "pin_rank3_bound"
+      informal: "C6.1: Unconditional pure-kernel proof of Pin's (1983) / de Bondt's corank-3 theorem PinRank3Bound A (word of length <= 9 reaching image cardinality <= n - 3 for n >= 4) for every synchronizing finite DFA A."
+    - name: "pin_frankl_dfa_bound_unconditional"
+      informal: "C6.1: Unconditional DFA-level Pin-Frankl cubic bound rt(A) <= pinFrankl n across all synchronizing DFAs with n >= 1 (zero external hypotheses)."
     - name: "b3_full_profile"
       informal: "C6.2: Exact B_3 profile (n = 3, binary): rt = 4, rank = (0, 1, 4), c_max = (3, 1), e_max = (2, 3), at = (3, 2, 1)."
     - name: "t31_full_profile"

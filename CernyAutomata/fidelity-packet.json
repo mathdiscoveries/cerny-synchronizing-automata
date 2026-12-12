@@ -1296,6 +1296,11 @@
       "statement_sha256": "641b0c368cdfd58aaa3f06009a9f1f184ad9306d079523f9f7b88392f8b35f38"
     },
     {
+      "name": "CernyAutomata.as24_dfa_bound_all_n_unconditional",
+      "statement": "∀ {Q : Type u_1} {α : Type u_2} [inst : Fintype Q] [inst_1 : DecidableEq Q] (A : CernyAutomata.DFA Q α), 1 ≤ Fintype.card Q → CernyAutomata.IsSynchronizing A → CernyAutomata.HasResetThresholdAtMost A (CernyAutomata.as24ClosedPoly (Fintype.card Q))",
+      "statement_sha256": "fae254870cc7e80d4964b30dace154cc6cbbb6c0081bbeb533418b1c51e7f440"
+    },
+    {
       "name": "CernyAutomata.as24_lt_pinFrankl_ge_159",
       "statement": "∀ (n : ℕ), 159 ≤ n → CernyAutomata.as24ClosedPoly n < CernyAutomata.pinFrankl n",
       "statement_sha256": "105bcc72daa6db1e7086cb3acbae9a830f8b8e9c4a26ecbdb4a6815d6c45aa99"
@@ -1313,6 +1318,11 @@
       "name": "CernyAutomata.as24_sinkfree_dfa_bound_ge_159",
       "statement": "∀ {Q : Type u_1} {α : Type u_2} [inst : Fintype Q] [inst_1 : DecidableEq Q] (A : CernyAutomata.DFA Q α), 159 ≤ Fintype.card Q → CernyAutomata.IsSynchronizing A → CernyAutomata.IsSinkFree A → CernyAutomata.FranklSubsetCompBound A → CernyAutomata.HasResetThresholdAtMost A (CernyAutomata.as24ClosedPoly (Fintype.card Q))",
       "statement_sha256": "fc79b153ed2e2772f439388454de038f5af20aa425f56ee3f834d1a1840a1e4f"
+    },
+    {
+      "name": "CernyAutomata.as24_sinkfree_dfa_bound_ge_159_unconditional",
+      "statement": "∀ {Q : Type u_1} {α : Type u_2} [inst : Fintype Q] [inst_1 : DecidableEq Q] (A : CernyAutomata.DFA Q α), 159 ≤ Fintype.card Q → CernyAutomata.IsSynchronizing A → CernyAutomata.IsSinkFree A → CernyAutomata.HasResetThresholdAtMost A (CernyAutomata.as24ClosedPoly (Fintype.card Q))",
+      "statement_sha256": "6edfc0c56132b934daf751c227e0f28fe3cce23caa0f1f3d7d2e402799134105"
     },
     {
       "name": "CernyAutomata.as24_small_ge_pinFrankl",
@@ -1512,6 +1522,11 @@
       "statement_typed": "∀ (n : ℕ), ⌊CernyAutomata.as24ClosedRat n⌋ = (↑(CernyAutomata.as24ClosedPoly n) : ℤ)"
     },
     {
+      "name": "CernyAutomata.frankl_subset_comp_bound",
+      "statement": "∀ {Q : Type u_1} {α : Type u_2} [inst : Fintype Q] [inst_1 : DecidableEq Q] (A : CernyAutomata.DFA Q α), CernyAutomata.IsSynchronizing A → CernyAutomata.FranklSubsetCompBound A",
+      "statement_sha256": "fe2769ca2fe381659afe4c66c1b7c0167ab6bc173c026aac58db8daf65829cd1"
+    },
+    {
       "name": "CernyAutomata.frobeniusNotInSemigroup",
       "statement": "∀ (n : ℕ), 3 ≤ n → ∀ (u v : ℕ), u * (n - 1) + v * n ≠ n ^ 2 - 3 * n + 1",
       "statement_sha256": "13489cc076e2cbac1de08c10c0c4763d611ead4ca2b013e10b65fcbd72071f51"
@@ -1565,6 +1580,16 @@
       "name": "CernyAutomata.pin_frankl_dfa_bound",
       "statement": "∀ {Q : Type u_1} {α : Type u_2} [inst : Fintype Q] [inst_1 : DecidableEq Q] (A : CernyAutomata.DFA Q α), 1 ≤ Fintype.card Q → CernyAutomata.IsSynchronizing A → CernyAutomata.FranklSubsetCompBound A → CernyAutomata.PinRank3Bound A → CernyAutomata.HasResetThresholdAtMost A (CernyAutomata.pinFrankl (Fintype.card Q))",
       "statement_sha256": "2a2b6fbb7db229ff42b5947159b2824d48ff37245b136939e96887224f09b364"
+    },
+    {
+      "name": "CernyAutomata.pin_frankl_dfa_bound_unconditional",
+      "statement": "∀ {Q : Type u_1} {α : Type u_2} [inst : Fintype Q] [inst_1 : DecidableEq Q] (A : CernyAutomata.DFA Q α), 1 ≤ Fintype.card Q → CernyAutomata.IsSynchronizing A → CernyAutomata.HasResetThresholdAtMost A (CernyAutomata.pinFrankl (Fintype.card Q))",
+      "statement_sha256": "1366bf16d7fbb916976a8d4fb1b35363a0f3cbe51413c94e619e73863731821a"
+    },
+    {
+      "name": "CernyAutomata.pin_rank3_bound",
+      "statement": "∀ {Q : Type u_1} {α : Type u_2} [inst : Fintype Q] [inst_1 : DecidableEq Q] (A : CernyAutomata.DFA Q α), CernyAutomata.IsSynchronizing A → CernyAutomata.PinRank3Bound A",
+      "statement_sha256": "f5ebcdd255501174d7ced7ef1615293d346246683e9490d2ebf0d3518671ed1c"
     },
     {
       "name": "CernyAutomata.pow2_complement_sum_parity_sharpening",

@@ -1,1405 +1,1701 @@
 {
   "schema_version": 2,
   "target": "CernyAutomata",
-  "spec_module": "Challenge",
-  "sources_sha256": "c3d00e2ef53b156513470a1c94f1659fe9f2206e8cd144d87cb0036d2d2545e9",
-  "scope": "Class G2/G4 covers 82 compared theorem statements in Challenge.lean and comparator.json. C05–C86 match those statements exactly. Four constant-arithmetic helper lemmas remain proved in CernyAutomata/PrimalDualBarrier.lean outside Challenge.lean and comparator.json. E1–E5 track five unformalized outside-Lean barriers.",
-  "external_hypotheses": [],
+  "sources_sha256": "ab049229184337f2d9f935dccea5a9ef3bc8391b9b165ea062424d3303ae86d0",
   "claims": [
     {
       "claim_id": "C05",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "Over `ℕ`, `Nat.gcd 132112 798768 = 16` and `Nat.gcd 132121 798768 = 1`.",
+      "id": "C05",
       "lean_theorem": "CernyAutomata.shitov_gcd_unreduced",
-      "lean_statement_sha256": "f63073d1e9477d94fe2e490f2519860c090e26dda4e2d4ba45defdab05a5a0e8",
-      "nonvacuous_witness": "",
+      "role": "Theorem 1(1), supporting",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "Over `ℕ`, `Nat.gcd 132112 798768 = 16` and `Nat.gcd 132121 798768 = 1`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "f63073d1e9477d94fe2e490f2519860c090e26dda4e2d4ba45defdab05a5a0e8",
+      "nonvacuous_witness": ""
     },
     {
       "claim_id": "C06",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "For every `x : ℚ`, `cubicEnvelope x shitovG - shitovConst = -(1 / 6) * (x - shitovX0) ^ 2 * (x + 50 / 129)`.",
+      "id": "C06",
       "lean_theorem": "CernyAutomata.cubicEnvelope_sos_identity",
-      "lean_statement_sha256": "481d34abc1a468d075fc73131a3ed5ac9a94089bf3d00a509c8407b75b6ad776",
-      "nonvacuous_witness": "CernyAutomata.cubicEnvelope_sos_identity_nonvacuous",
+      "role": "Theorem 1(1), compound core",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "For every `x : ℚ`, `cubicEnvelope x shitovG - shitovConst = -(1 / 6) * (x - shitovX0) ^ 2 * (x + 50 / 129)`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "481d34abc1a468d075fc73131a3ed5ac9a94089bf3d00a509c8407b75b6ad776",
+      "nonvacuous_witness": "CernyAutomata.cubicEnvelope_sos_identity_nonvacuous"
     },
     {
       "claim_id": "C07",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "For every `x : ℚ` with `0 ≤ x`, `cubicEnvelope x shitovG ≤ shitovConst`.",
+      "id": "C07",
       "lean_theorem": "CernyAutomata.cubicEnvelope_le_shitovConst",
-      "lean_statement_sha256": "ecaf7649653498687baa7b7350c4ec6e87fa978689794a21b49f6685ec899c67",
-      "nonvacuous_witness": "CernyAutomata.cubicEnvelope_le_shitovConst_nonvacuous",
+      "role": "Theorem 1(1), direct main",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "For every `x : ℚ` with `0 ≤ x`, `cubicEnvelope x shitovG ≤ shitovConst`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "ecaf7649653498687baa7b7350c4ec6e87fa978689794a21b49f6685ec899c67",
+      "nonvacuous_witness": "CernyAutomata.cubicEnvelope_le_shitovConst_nonvacuous"
     },
     {
       "claim_id": "C08",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "For every `x : ℚ` with `0 ≤ x`, `cubicEnvelope x shitovG = shitovConst` if and only if `x = shitovX0`.",
+      "id": "C08",
       "lean_theorem": "CernyAutomata.cubicEnvelope_eq_shitovConst_iff",
-      "lean_statement_sha256": "978be8617eeba9b1e898fea590477bb722767d1a8dc7e92994b84e32b07efeec",
-      "nonvacuous_witness": "CernyAutomata.cubicEnvelope_eq_shitovConst_iff_nonvacuous",
+      "role": "Theorem 1(1), compound core",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "For every `x : ℚ` with `0 ≤ x`, `cubicEnvelope x shitovG = shitovConst` if and only if `x = shitovX0`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "978be8617eeba9b1e898fea590477bb722767d1a8dc7e92994b84e32b07efeec",
+      "nonvacuous_witness": "CernyAutomata.cubicEnvelope_eq_shitovConst_iff_nonvacuous"
     },
     {
       "claim_id": "C09",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "For all `y, z : ℚ`, setting `u := (2 * y - shitovX0) / 4`, `lemma3Upper y z - y ^ 2 / 2 = 2 * (z - u) ^ 2 + 2 * (shitovX0 - u) * y`.",
+      "id": "C09",
       "lean_theorem": "CernyAutomata.lemma3_upper_sos_identity",
-      "lean_statement_sha256": "977c992e023c660cd9990b7417e144c6d3016d5b40df372ae1d74f5f1a7da2f8",
-      "nonvacuous_witness": "CernyAutomata.lemma3_upper_sos_identity_nonvacuous",
+      "role": "Theorem 1(1), compound core",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "For all `y, z : ℚ`, setting `u := (2 * y - shitovX0) / 4`, `lemma3Upper y z - y ^ 2 / 2 = 2 * (z - u) ^ 2 + 2 * (shitovX0 - u) * y`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "977c992e023c660cd9990b7417e144c6d3016d5b40df372ae1d74f5f1a7da2f8",
+      "nonvacuous_witness": "CernyAutomata.lemma3_upper_sos_identity_nonvacuous"
     },
     {
       "claim_id": "C10",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "For all `y, z : ℚ` with `shitovX0 ≤ y` and `y ≤ shitovG`, `y ^ 2 / 2 ≤ lemma3Bound y z`, and if `z < shitovX0` then `y ^ 2 / 2 < lemma3Bound y z`.",
+      "id": "C10",
       "lean_theorem": "CernyAutomata.lemma3_barrier_all_z",
-      "lean_statement_sha256": "3f4acbce4cf698832f7972a01f06770547579bec2ad006a9627c4e778d2213d2",
-      "nonvacuous_witness": "CernyAutomata.lemma3_barrier_all_z_nonvacuous",
+      "role": "Theorem 1(1), direct main",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "For all `y, z : ℚ` with `shitovX0 ≤ y` and `y ≤ shitovG`, `y ^ 2 / 2 ≤ lemma3Bound y z`, and if `z < shitovX0` then `y ^ 2 / 2 < lemma3Bound y z`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "3f4acbce4cf698832f7972a01f06770547579bec2ad006a9627c4e778d2213d2",
+      "nonvacuous_witness": "CernyAutomata.lemma3_barrier_all_z_nonvacuous"
     },
     {
       "claim_id": "C11",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "For every `k : ℕ` with `1 ≤ k`, `∑ r ∈ Finset.Ico (50 * k) (125 * k), primalS k r ≤ (50 * k : ℚ)`.",
+      "id": "C11",
       "lean_theorem": "CernyAutomata.primalS_sum_le_rho",
-      "lean_statement_sha256": "2b157069bfe17e56ea022ce98b83b99358ee7a4d5dff874faaea29dac0e8a169",
-      "nonvacuous_witness": "CernyAutomata.primalS_sum_le_rho_nonvacuous",
+      "role": "Theorem 1(1), compound core",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "For every `k : ℕ` with `1 ≤ k`, `∑ r ∈ Finset.Ico (50 * k) (125 * k), primalS k r ≤ (50 * k : ℚ)`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "2b157069bfe17e56ea022ce98b83b99358ee7a4d5dff874faaea29dac0e8a169",
+      "nonvacuous_witness": "CernyAutomata.primalS_sum_le_rho_nonvacuous"
     },
     {
       "claim_id": "C12",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "For every `k : ℕ` with `1 ≤ k`, `primalCubicRatio k = shitovConst + (49575 * (k : ℚ) ^ 2 - 1101 * (k : ℚ) + 6) / (12 * (258 * (k : ℚ)) ^ 3)`.",
+      "id": "C12",
       "lean_theorem": "CernyAutomata.primalCubicRatio_closed_form",
-      "lean_statement_sha256": "6ee136d846a9d4df9ff4b433fa62df315d6ead109908e5074a79a09cfd5ee94c",
-      "nonvacuous_witness": "CernyAutomata.primalCubicRatio_closed_form_nonvacuous",
+      "role": "Theorem 1(1), compound core",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "For every `k : ℕ` with `1 ≤ k`, `primalCubicRatio k = shitovConst + (49575 * (k : ℚ) ^ 2 - 1101 * (k : ℚ) + 6) / (12 * (258 * (k : ℚ)) ^ 3)`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "6ee136d846a9d4df9ff4b433fa62df315d6ead109908e5074a79a09cfd5ee94c",
+      "nonvacuous_witness": "CernyAutomata.primalCubicRatio_closed_form_nonvacuous"
     },
     {
       "claim_id": "C13",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "Over `ℚ`, `primalCubicRatio 20 = 45449829331 / 274776192000`, `(8256 : ℚ) / 49923 < primalCubicRatio 20`, and `shitovConst < primalCubicRatio 20`.",
+      "id": "C13",
       "lean_theorem": "CernyAutomata.primalCubicRatio_k20",
-      "lean_statement_sha256": "6fe9a6f3498e5dc5bff56556e805145d956c4ba83caf661fbadd7f92018c3cfc",
-      "nonvacuous_witness": "",
+      "role": "Theorem 1(1), compound core",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "Over `ℚ`, `primalCubicRatio 20 = 45449829331 / 274776192000`, `(8256 : ℚ) / 49923 < primalCubicRatio 20`, and `shitovConst < primalCubicRatio 20`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "6fe9a6f3498e5dc5bff56556e805145d956c4ba83caf661fbadd7f92018c3cfc",
+      "nonvacuous_witness": ""
     },
     {
       "claim_id": "C14",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "For every `k : ℕ` with `1 ≤ k`, `shitovConst < primalCubicRatio k`, and for every `ε : ℚ` with `0 < ε`, there exists `k : ℕ` with `1 ≤ k` and `primalCubicRatio k < shitovConst + ε`.",
+      "id": "C14",
       "lean_theorem": "CernyAutomata.primalCubicRatio_approaches_shitovConst",
-      "lean_statement_sha256": "b07136078ba8d5844cb0f05a8ecf15637791da3b1529bf89239c78befb5ad67b",
-      "nonvacuous_witness": "",
+      "role": "Theorem 1(1), direct main",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "For every `k : ℕ` with `1 ≤ k`, `shitovConst < primalCubicRatio k`, and for every `ε : ℚ` with `0 < ε`, there exists `k : ℕ` with `1 ≤ k` and `primalCubicRatio k < shitovConst + ε`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "b07136078ba8d5844cb0f05a8ecf15637791da3b1529bf89239c78befb5ad67b",
+      "nonvacuous_witness": ""
     },
     {
       "claim_id": "C15",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "For every `n : ℕ`, `⌊as24ClosedRat n⌋ = (as24ClosedPoly n : ℤ)`.",
+      "id": "C15",
       "lean_theorem": "CernyAutomata.floor_as24ClosedRat",
-      "lean_statement_sha256": "4562803bc33d7af4d70603bb38109cd0379390bbfb53ea72102bcaa95dc180fe",
-      "nonvacuous_witness": "CernyAutomata.floor_as24ClosedRat_nonvacuous",
+      "role": "Theorem 1(2), supporting",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "For every `n : ℕ`, `⌊as24ClosedRat n⌋ = (as24ClosedPoly n : ℤ)`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "4562803bc33d7af4d70603bb38109cd0379390bbfb53ea72102bcaa95dc180fe",
+      "nonvacuous_witness": "CernyAutomata.floor_as24ClosedRat_nonvacuous"
     },
     {
       "claim_id": "C16",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "Over `ℕ`, `as24ClosedPoly 158 = 657361`, `pinFrankl 158 = 657358`, `as24ClosedPoly 159 = 669889`, and `pinFrankl 159 = 669919`.",
+      "id": "C16",
       "lean_theorem": "CernyAutomata.as24_crossover_158_159",
-      "lean_statement_sha256": "3449a8661710e489029864b8bce98d002685870a1111a397d26ce6151cfcf8ba",
-      "nonvacuous_witness": "",
+      "role": "Theorem 1(2), supporting",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "Over `ℕ`, `as24ClosedPoly 158 = 657361`, `pinFrankl 158 = 657358`, `as24ClosedPoly 159 = 669889`, and `pinFrankl 159 = 669919`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "3449a8661710e489029864b8bce98d002685870a1111a397d26ce6151cfcf8ba",
+      "nonvacuous_witness": ""
     },
     {
       "claim_id": "C17",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "For every `n : ℕ` with `1 ≤ n` and `n ≤ 158`, `pinFrankl n ≤ as24ClosedPoly n`.",
+      "id": "C17",
       "lean_theorem": "CernyAutomata.as24_small_ge_pinFrankl",
-      "lean_statement_sha256": "bb66c35ad7a94644119caf32807a5c406ef9cc2e588aeb2ac0b708bae6a26926",
-      "nonvacuous_witness": "CernyAutomata.as24_small_ge_pinFrankl_nonvacuous",
+      "role": "Theorem 1(2), compound core",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "For every `n : ℕ` with `1 ≤ n` and `n ≤ 158`, `pinFrankl n ≤ as24ClosedPoly n`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "bb66c35ad7a94644119caf32807a5c406ef9cc2e588aeb2ac0b708bae6a26926",
+      "nonvacuous_witness": "CernyAutomata.as24_small_ge_pinFrankl_nonvacuous"
     },
     {
       "claim_id": "C18",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "For every `n : ℕ` with `159 ≤ n`, `as24ClosedPoly n < pinFrankl n`.",
+      "id": "C18",
       "lean_theorem": "CernyAutomata.as24_lt_pinFrankl_ge_159",
-      "lean_statement_sha256": "105bcc72daa6db1e7086cb3acbae9a830f8b8e9c4a26ecbdb4a6815d6c45aa99",
-      "nonvacuous_witness": "CernyAutomata.as24_lt_pinFrankl_ge_159_nonvacuous",
+      "role": "Theorem 1(2), compound core",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "For every `n : ℕ` with `159 ≤ n`, `as24ClosedPoly n < pinFrankl n`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "105bcc72daa6db1e7086cb3acbae9a830f8b8e9c4a26ecbdb4a6815d6c45aa99",
+      "nonvacuous_witness": "CernyAutomata.as24_lt_pinFrankl_ge_159_nonvacuous"
     },
     {
       "claim_id": "C19",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "`pinFrankl 1100 ≤ threeRegimeClosedPoly 1100`, and for every `n : ℕ` with `1101 ≤ n`, `threeRegimeClosedPoly n < pinFrankl n`.",
+      "id": "C19",
       "lean_theorem": "CernyAutomata.three_regime_crossover_1101",
-      "lean_statement_sha256": "f575524927832f1066ec577ced178225ca2c7a1706f9da45d6cac544625cde7d",
-      "nonvacuous_witness": "",
+      "role": "Theorem 1(2), compound core",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "`pinFrankl 1100 ≤ threeRegimeClosedPoly 1100`, and for every `n : ℕ` with `1101 ≤ n`, `threeRegimeClosedPoly n < pinFrankl n`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "f575524927832f1066ec577ced178225ca2c7a1706f9da45d6cac544625cde7d",
+      "nonvacuous_witness": ""
     },
     {
       "claim_id": "C20",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "`pinFrankl 723 ≤ szykulaPoly 723`, and for every `n : ℕ` with `724 ≤ n`, `szykulaPoly n < pinFrankl n`.",
+      "id": "C20",
       "lean_theorem": "CernyAutomata.szykula_crossover_724",
-      "lean_statement_sha256": "63cbc5e987c929596af3cb7a653961ec1b5ef55beae8aa5264e9a6c70bcee438",
-      "nonvacuous_witness": "",
+      "role": "Theorem 1(2), compound core",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "`pinFrankl 723 ≤ szykulaPoly 723`, and for every `n : ℕ` with `724 ≤ n`, `szykulaPoly n < pinFrankl n`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "63cbc5e987c929596af3cb7a653961ec1b5ef55beae8aa5264e9a6c70bcee438",
+      "nonvacuous_witness": ""
     },
     {
       "claim_id": "C21",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "For every `n : ℕ` with `159 ≤ n` and every `P : SinkFreeCorankProfile n`, `P.totalReset ≤ as24ClosedPoly n`.",
+      "id": "C21",
       "lean_theorem": "CernyAutomata.as24_theorem_1_2_sinkfree_ge_159",
-      "lean_statement_sha256": "cbf2137e75a1a23ca7f7ad717704a4fa2321e7baa9ccb730b005b060de3a034a",
-      "nonvacuous_witness": "CernyAutomata.as24_theorem_1_2_sinkfree_ge_159_nonvacuous",
+      "role": "Theorem 1(2), direct main",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "For every `n : ℕ` with `159 ≤ n` and every `P : SinkFreeCorankProfile n`, `P.totalReset ≤ as24ClosedPoly n`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "cbf2137e75a1a23ca7f7ad717704a4fa2321e7baa9ccb730b005b060de3a034a",
+      "nonvacuous_witness": "CernyAutomata.as24_theorem_1_2_sinkfree_ge_159_nonvacuous"
     },
     {
       "claim_id": "C22",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "For every `n : ℕ` with `2 ≤ n`, `n * (n - 1) / 2 ≤ as24ClosedPoly n`.",
+      "id": "C22",
       "lean_theorem": "CernyAutomata.rystsov_le_as24ClosedPoly",
-      "lean_statement_sha256": "d80c3b5b475cb1ee0c04419d2c54ee22baf2bc66a98b7b5ca8c7a1eb4bb024f3",
-      "nonvacuous_witness": "CernyAutomata.rystsov_le_as24ClosedPoly_nonvacuous",
+      "role": "Theorem 1(2), supporting",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "For every `n : ℕ` with `2 ≤ n`, `n * (n - 1) / 2 ≤ as24ClosedPoly n`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "d80c3b5b475cb1ee0c04419d2c54ee22baf2bc66a98b7b5ca8c7a1eb4bb024f3",
+      "nonvacuous_witness": "CernyAutomata.rystsov_le_as24ClosedPoly_nonvacuous"
     },
     {
       "claim_id": "C23",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "Simultaneously: (1) for every `n : ℕ` with `1 ≤ n ≤ 158`, `pinFrankl n ≤ as24ClosedPoly n`; (2) for every `n : ℕ` with `2 ≤ n`, `n * (n - 1) / 2 ≤ as24ClosedPoly n`; (3) for every `n : ℕ` with `159 ≤ n` and every `P : SinkFreeCorankProfile n`, `P.totalReset ≤ as24ClosedPoly n`; and (4) for every `n : ℕ` with `159 ≤ n`, `as24ClosedPoly n < pinFrankl n`.",
+      "id": "C23",
       "lean_theorem": "CernyAutomata.as24_theorem_1_2_all_n",
-      "lean_statement_sha256": "43cdad2eed37e179919a8964eec13c86a02dd2c959da92688a4f31df60b81eb4",
-      "nonvacuous_witness": "",
+      "role": "Theorem 1(2), direct main",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "Simultaneously: (1) for every `n : ℕ` with `1 ≤ n ≤ 158`, `pinFrankl n ≤ as24ClosedPoly n`; (2) for every `n : ℕ` with `2 ≤ n`, `n * (n - 1) / 2 ≤ as24ClosedPoly n`; (3) for every `n : ℕ` with `159 ≤ n` and every `P : SinkFreeCorankProfile n`, `P.totalReset ≤ as24ClosedPoly n`; and (4) for every `n : ℕ` with `159 ≤ n`, `as24ClosedPoly n < pinFrankl n`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "43cdad2eed37e179919a8964eec13c86a02dd2c959da92688a4f31df60b81eb4",
+      "nonvacuous_witness": ""
     },
     {
       "claim_id": "C24",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "At `n = 1000`, `(125 * 1000) / 258 = 484`, `⌊dualUpperBound 1000 200 200 484⌋ = 165566213`, `oneSixthPoly 1000 = 165561374`, and `(oneSixthPoly 1000 : ℤ) < ⌊dualUpperBound 1000 200 200 484⌋` (refuting `+(1/6) n^2` for the un-capped telescoping dual `dualUpperBound`, not as a DFA lower bound).",
+      "id": "C24",
       "lean_theorem": "CernyAutomata.as24_refute_one_sixth_at_1000",
-      "lean_statement_sha256": "930141591bbd6bfc889ec0b305cadb368b6607410f435ec912441365eb11d71e",
-      "nonvacuous_witness": "",
+      "role": "Theorem 1(2), direct main",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "At `n = 1000`, `(125 * 1000) / 258 = 484`, `⌊dualUpperBound 1000 200 200 484⌋ = 165566213`, `oneSixthPoly 1000 = 165561374`, and `(oneSixthPoly 1000 : ℤ) < ⌊dualUpperBound 1000 200 200 484⌋` (refuting `+(1/6) n^2` for the un-capped telescoping dual `dualUpperBound`, not as a DFA lower bound).",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "930141591bbd6bfc889ec0b305cadb368b6607410f435ec912441365eb11d71e",
+      "nonvacuous_witness": ""
     },
     {
       "claim_id": "C25",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "For every `n : ℕ`, every `ℚ`-subspace `V : Submodule ℚ (Fin n → ℚ)`, and every `P : Finset (Fin n)` such that `fun i : P => coordEval V i.1` is linearly independent over `ℚ`, there exists `I : Finset (Fin n)` with `P ⊆ I`, `I.card = Module.finrank ℚ V`, and `Function.Injective (restrictCoords V I)`.",
+      "id": "C25",
       "lean_theorem": "CernyAutomata.exists_pivot_coords",
-      "lean_statement_sha256": "b7a83eae0382f5e989199dda054b21980617fb82c257f0a69ab49caa8d1c2931",
-      "nonvacuous_witness": "CernyAutomata.exists_pivot_coords_nonvacuous",
+      "role": "Theorem 2, compound core",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "For every `n : ℕ`, every `ℚ`-subspace `V : Submodule ℚ (Fin n → ℚ)`, and every `P : Finset (Fin n)` such that `fun i : P => coordEval V i.1` is linearly independent over `ℚ`, there exists `I : Finset (Fin n)` with `P ⊆ I`, `I.card = Module.finrank ℚ V`, and `Function.Injective (restrictCoords V I)`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "b7a83eae0382f5e989199dda054b21980617fb82c257f0a69ab49caa8d1c2931",
+      "nonvacuous_witness": "CernyAutomata.exists_pivot_coords_nonvacuous"
     },
     {
       "claim_id": "C26",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "For every `n : ℕ`, every `V : Submodule ℚ (Fin n → ℚ)`, and every `X : Finset (Fin n → ℚ)` with `∀ v ∈ X, v ∈ V` and `∀ v ∈ X, IsZeroOne v`, `X.card ≤ 2 ^ Module.finrank ℚ V`.",
+      "id": "C26",
       "lean_theorem": "CernyAutomata.card_zeroOne_in_submodule_le",
-      "lean_statement_sha256": "01b8c59c17dc599ea86f3f677a0614127cc0efe04162e3871e1655a911e12578",
-      "nonvacuous_witness": "CernyAutomata.card_zeroOne_in_submodule_le_nonvacuous",
+      "role": "Theorem 2, compound core",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "For every `n : ℕ`, every `V : Submodule ℚ (Fin n → ℚ)`, and every `X : Finset (Fin n → ℚ)` with `∀ v ∈ X, v ∈ V` and `∀ v ∈ X, IsZeroOne v`, `X.card ≤ 2 ^ Module.finrank ℚ V`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "01b8c59c17dc599ea86f3f677a0614127cc0efe04162e3871e1655a911e12578",
+      "nonvacuous_witness": "CernyAutomata.card_zeroOne_in_submodule_le_nonvacuous"
     },
     {
       "claim_id": "C27",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "For every `n : ℕ`, every `V : Submodule ℚ (Fin n → ℚ)`, and every `X : Finset (Fin n → ℚ)` with `∀ v ∈ X, v ∈ V`, `∀ v ∈ X, IsZeroOne v`, and `∀ v ∈ X, v ≠ 0`, `X.card ≤ 2 ^ Module.finrank ℚ V - 1`.",
+      "id": "C27",
       "lean_theorem": "CernyAutomata.card_nonzero_zeroOne_in_submodule_le",
-      "lean_statement_sha256": "0c69f063d6a0fe0e456961189970a53162026ff95b4dcbfd79429bf40878a643",
-      "nonvacuous_witness": "CernyAutomata.card_nonzero_zeroOne_in_submodule_le_nonvacuous",
+      "role": "Theorem 2, compound core",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "For every `n : ℕ`, every `V : Submodule ℚ (Fin n → ℚ)`, and every `X : Finset (Fin n → ℚ)` with `∀ v ∈ X, v ∈ V`, `∀ v ∈ X, IsZeroOne v`, and `∀ v ∈ X, v ≠ 0`, `X.card ≤ 2 ^ Module.finrank ℚ V - 1`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "0c69f063d6a0fe0e456961189970a53162026ff95b4dcbfd79429bf40878a643",
+      "nonvacuous_witness": "CernyAutomata.card_nonzero_zeroOne_in_submodule_le_nonvacuous"
     },
     {
       "claim_id": "C28",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "For every `n : ℕ` with `1 ≤ n` and every `ℱ : Finset (Finset (Fin n))` such that every `S ∈ ℱ` satisfies `S.Nonempty ∧ S ≠ Finset.univ`, `Nat.log 2 (ℱ.card + 1) ≤ Module.finrank ℚ (Submodule.span ℚ ((insert (onesVec n) (ℱ.image charVec) : Finset (Fin n → ℚ)) : Set (Fin n → ℚ)) ⊓ zeroSumSubspace n)`.",
+      "id": "C28",
       "lean_theorem": "CernyAutomata.cor2A_dim_norm0_ge",
-      "lean_statement_sha256": "64db727f9ef8e65cbb604d41abaf0f1527449d483ede450204e55fa20cf5842e",
-      "nonvacuous_witness": "CernyAutomata.cor2A_dim_norm0_ge_nonvacuous",
+      "role": "Theorem 2, compound core",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "For every `n : ℕ` with `1 ≤ n` and every `ℱ : Finset (Finset (Fin n))` such that every `S ∈ ℱ` satisfies `S.Nonempty ∧ S ≠ Finset.univ`, `Nat.log 2 (ℱ.card + 1) ≤ Module.finrank ℚ (Submodule.span ℚ ((insert (onesVec n) (ℱ.image charVec) : Finset (Fin n → ℚ)) : Set (Fin n → ℚ)) ⊓ zeroSumSubspace n)`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "64db727f9ef8e65cbb604d41abaf0f1527449d483ede450204e55fa20cf5842e",
+      "nonvacuous_witness": "CernyAutomata.cor2A_dim_norm0_ge_nonvacuous"
     },
     {
       "claim_id": "C29",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "For every `n : ℕ`, every `q : Fin n`, and every nonempty `ℱ : Finset (Finset (Fin n))` with `∀ S ∈ ℱ, q ∈ S`, `Nat.clog 2 ℱ.card ≤ Module.finrank ℚ (Submodule.span ℚ ((ℱ.image charVec : Finset (Fin n → ℚ)) : Set (Fin n → ℚ)) ⊓ zeroAtSubspace q)`.",
+      "id": "C29",
       "lean_theorem": "CernyAutomata.cor2B_dim_zeroAt_ge",
-      "lean_statement_sha256": "235819dd0f26327999c666300652bbbc071eafac97551fea59212fe5a958d7d3",
-      "nonvacuous_witness": "CernyAutomata.cor2B_dim_zeroAt_ge_nonvacuous",
+      "role": "Theorem 2, compound core",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "For every `n : ℕ`, every `q : Fin n`, and every nonempty `ℱ : Finset (Finset (Fin n))` with `∀ S ∈ ℱ, q ∈ S`, `Nat.clog 2 ℱ.card ≤ Module.finrank ℚ (Submodule.span ℚ ((ℱ.image charVec : Finset (Fin n → ℚ)) : Set (Fin n → ℚ)) ⊓ zeroAtSubspace q)`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "235819dd0f26327999c666300652bbbc071eafac97551fea59212fe5a958d7d3",
+      "nonvacuous_witness": "CernyAutomata.cor2B_dim_zeroAt_ge_nonvacuous"
     },
     {
       "claim_id": "C30",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "For every `m : ℕ` with `2 ≤ m`, `∑ s ∈ Finset.Ico 2 (2 ^ m), s = (2 ^ (m - 1) - 1) * 2 ^ m + (2 ^ (m - 1) - 1)` and `(2 ^ (m - 1) - 1) * 2 ^ m < ∑ s ∈ Finset.Ico 2 (2 ^ m), s`.",
+      "id": "C30",
       "lean_theorem": "CernyAutomata.pow2_distinct_sizes_sum",
-      "lean_statement_sha256": "2b891a6e4e33eceb0e09a3c7025df3a5201005bea9011c5893e07269a3fce895",
-      "nonvacuous_witness": "CernyAutomata.pow2_distinct_sizes_sum_nonvacuous",
+      "role": "Theorem 2, supporting",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "For every `m : ℕ` with `2 ≤ m`, `∑ s ∈ Finset.Ico 2 (2 ^ m), s = (2 ^ (m - 1) - 1) * 2 ^ m + (2 ^ (m - 1) - 1)` and `(2 ^ (m - 1) - 1) * 2 ^ m < ∑ s ∈ Finset.Ico 2 (2 ^ m), s`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "2b891a6e4e33eceb0e09a3c7025df3a5201005bea9011c5893e07269a3fce895",
+      "nonvacuous_witness": "CernyAutomata.pow2_distinct_sizes_sum_nonvacuous"
     },
     {
       "claim_id": "C31",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "For every `m : ℕ` with `2 ≤ m` and every `ℱ : Finset (Finset (Fin (2 ^ m)))` with `ℱ.card = 2 ^ m - 2`, `∀ S ∈ ℱ, 2 ≤ S.card ∧ S.card < 2 ^ m`, and `Set.InjOn Finset.card (ℱ : Set (Finset (Fin (2 ^ m))))`, `m ≤ Module.finrank ℚ (Submodule.span ℚ ((insert (onesVec (2 ^ m)) (ℱ.image charVec) : Finset (Fin (2 ^ m) → ℚ)) : Set (Fin (2 ^ m) → ℚ)) ⊓ zeroSumSubspace (2 ^ m))`.",
+      "id": "C31",
       "lean_theorem": "CernyAutomata.pow2_complement_sum_parity_sharpening",
-      "lean_statement_sha256": "e294715215e5d7712341848b3a658ea26b791602e361fcac50754ad870539875",
-      "nonvacuous_witness": "CernyAutomata.pow2_complement_sum_parity_sharpening_nonvacuous",
+      "role": "Theorem 2, direct main",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "For every `m : ℕ` with `2 ≤ m` and every `ℱ : Finset (Finset (Fin (2 ^ m)))` with `ℱ.card = 2 ^ m - 2`, `∀ S ∈ ℱ, 2 ≤ S.card ∧ S.card < 2 ^ m`, and `Set.InjOn Finset.card (ℱ : Set (Finset (Fin (2 ^ m))))`, `m ≤ Module.finrank ℚ (Submodule.span ℚ ((insert (onesVec (2 ^ m)) (ℱ.image charVec) : Finset (Fin (2 ^ m) → ℚ)) : Set (Fin (2 ^ m) → ℚ)) ⊓ zeroSumSubspace (2 ^ m))`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "e294715215e5d7712341848b3a658ea26b791602e361fcac50754ad870539875",
+      "nonvacuous_witness": "CernyAutomata.pow2_complement_sum_parity_sharpening_nonvacuous"
     },
     {
       "claim_id": "C32",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "On `CernyDFA 5`, `imgSet (CernyDFA 5 _) [false] c5CollisionS1 = c5CollisionS2`, and for every `c : Bool` and every `S ∈ ({c5CollisionS1, c5CollisionS2} : Finset (Finset (Fin 5)))`, if `(3 : Fin 5) ∉ imgSet (CernyDFA 5 _) [c] S` or `(imgSet (CernyDFA 5 _) [c] S).card < S.card`, then `imgSet (CernyDFA 5 _) [c] S ∈ ({c5CollisionS1, c5CollisionS2} : Finset (Finset (Fin 5)))`.",
+      "id": "C32",
       "lean_theorem": "CernyAutomata.c5_forward_induction_collision",
-      "lean_statement_sha256": "f98d0b0657a9e8339eb5f5167ad6e45e5faf65fe60ca7dc64976c3ce54d888ba",
-      "nonvacuous_witness": "",
+      "role": "Theorem 2, compound core",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "On `CernyDFA 5`, `imgSet (CernyDFA 5 _) [false] c5CollisionS1 = c5CollisionS2`, and for every `c : Bool` and every `S ∈ ({c5CollisionS1, c5CollisionS2} : Finset (Finset (Fin 5)))`, if `(3 : Fin 5) ∉ imgSet (CernyDFA 5 _) [c] S` or `(imgSet (CernyDFA 5 _) [c] S).card < S.card`, then `imgSet (CernyDFA 5 _) [c] S ∈ ({c5CollisionS1, c5CollisionS2} : Finset (Finset (Fin 5)))`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "f98d0b0657a9e8339eb5f5167ad6e45e5faf65fe60ca7dc64976c3ce54d888ba",
+      "nonvacuous_witness": ""
     },
     {
       "claim_id": "C33",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "For every `n : ℕ` with `3 ≤ n`, `1 + ∑ j ∈ Finset.Ico 1 (n - 1), (n - Nat.log 2 (j + 1)) = eulerianBound n`.",
+      "id": "C33",
       "lean_theorem": "CernyAutomata.eulerianBound_eq_sum",
-      "lean_statement_sha256": "ebab1d9cbc27133e849c83bd532fa5bfd0e97d40a78a724d24e291148d31455c",
-      "nonvacuous_witness": "CernyAutomata.eulerianBound_eq_sum_nonvacuous",
+      "role": "Theorem 2, supporting",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "For every `n : ℕ` with `3 ≤ n`, `1 + ∑ j ∈ Finset.Ico 1 (n - 1), (n - Nat.log 2 (j + 1)) = eulerianBound n`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "ebab1d9cbc27133e849c83bd532fa5bfd0e97d40a78a724d24e291148d31455c",
+      "nonvacuous_witness": "CernyAutomata.eulerianBound_eq_sum_nonvacuous"
     },
     {
       "claim_id": "C34",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "For every `n : ℕ` with `4 ≤ n`, `2 + (n - 1) + ∑ j ∈ Finset.Ico 2 (n - 1), (n - Nat.clog 2 j) = avoidingBound n`.",
+      "id": "C34",
       "lean_theorem": "CernyAutomata.avoidingBound_eq_sum",
-      "lean_statement_sha256": "19b2ce85398c28cb02302a5cbea94ef1eb66042891b0b537771f3b5462d2646c",
-      "nonvacuous_witness": "CernyAutomata.avoidingBound_eq_sum_nonvacuous",
+      "role": "Theorem 2, supporting",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "For every `n : ℕ` with `4 ≤ n`, `2 + (n - 1) + ∑ j ∈ Finset.Ico 2 (n - 1), (n - Nat.clog 2 j) = avoidingBound n`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "19b2ce85398c28cb02302a5cbea94ef1eb66042891b0b537771f3b5462d2646c",
+      "nonvacuous_witness": "CernyAutomata.avoidingBound_eq_sum_nonvacuous"
     },
     {
       "claim_id": "C35",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "For every `n : ℕ` with `5 ≤ n`, `eulerianBound n < (n - 1) * (n - 2) + 1`.",
+      "id": "C35",
       "lean_theorem": "CernyAutomata.eulerianBound_lt_kari",
-      "lean_statement_sha256": "4d04f7742e0a1042ad76a979e60d924f576ec1c4e9c4758dc30cc197ed43ff7b",
-      "nonvacuous_witness": "CernyAutomata.eulerianBound_lt_kari_nonvacuous",
+      "role": "Theorem 2, compound core",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "For every `n : ℕ` with `5 ≤ n`, `eulerianBound n < (n - 1) * (n - 2) + 1`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "4d04f7742e0a1042ad76a979e60d924f576ec1c4e9c4758dc30cc197ed43ff7b",
+      "nonvacuous_witness": "CernyAutomata.eulerianBound_lt_kari_nonvacuous"
     },
     {
       "claim_id": "C36",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "For every `n : ℕ` with `5 ≤ n`, `avoidingBound n < (n - 1) * (n - 2) + 2`.",
+      "id": "C36",
       "lean_theorem": "CernyAutomata.avoidingBound_lt_szykula",
-      "lean_statement_sha256": "33664da7e09c34626e4cfab3b40856251674905b5092bac42df603dc1ffd0a3f",
-      "nonvacuous_witness": "CernyAutomata.avoidingBound_lt_szykula_nonvacuous",
+      "role": "Theorem 2, compound core",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "For every `n : ℕ` with `5 ≤ n`, `avoidingBound n < (n - 1) * (n - 2) + 2`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "33664da7e09c34626e4cfab3b40856251674905b5092bac42df603dc1ffd0a3f",
+      "nonvacuous_witness": "CernyAutomata.avoidingBound_lt_szykula_nonvacuous"
     },
     {
       "claim_id": "C37",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "Over `ℕ`, `eulerianBound 4 = 7`, `eulerianBoundPow2 4 = 6`, `eulerianBound 8 = 39`, `eulerianBoundPow2 8 = 38`, `eulerianBound 16 = 191`, `eulerianBoundPow2 16 = 190`, `eulerianBound 32 = 863`, and `eulerianBoundPow2 32 = 862`.",
+      "id": "C37",
       "lean_theorem": "CernyAutomata.eulerianBoundPow2_values",
-      "lean_statement_sha256": "7fb7fdff0c1dabf99f27b37b5ccd1ada13925862c70bbdd22b89e67e1c0276a8",
-      "nonvacuous_witness": "",
+      "role": "Theorem 2, supporting",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "Over `ℕ`, `eulerianBound 4 = 7`, `eulerianBoundPow2 4 = 6`, `eulerianBound 8 = 39`, `eulerianBoundPow2 8 = 38`, `eulerianBound 16 = 191`, `eulerianBoundPow2 16 = 190`, `eulerianBound 32 = 863`, and `eulerianBoundPow2 32 = 862`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "7fb7fdff0c1dabf99f27b37b5ccd1ada13925862c70bbdd22b89e67e1c0276a8",
+      "nonvacuous_witness": ""
     },
     {
       "claim_id": "C38",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "For any finite types `Q, α` with `[Nonempty α]` and `[DecidableEq Q]` and any `A : DFA Q α`, if `IsEulerian A` then `IsPseudoEulerian A`.",
+      "id": "C38",
       "lean_theorem": "CernyAutomata.isPseudoEulerian_of_isEulerian",
-      "lean_statement_sha256": "e675bd31a08bd3aa8ef2a21f2b78f549146d15129119b4977113beba336cdf91",
-      "nonvacuous_witness": "CernyAutomata.isPseudoEulerian_of_isEulerian_nonvacuous",
+      "role": "Theorem 2, supporting",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "For any finite types `Q, α` with `[Nonempty α]` and `[DecidableEq Q]` and any `A : DFA Q α`, if `IsEulerian A` then `IsPseudoEulerian A`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "e675bd31a08bd3aa8ef2a21f2b78f549146d15129119b4977113beba336cdf91",
+      "nonvacuous_witness": "CernyAutomata.isPseudoEulerian_of_isEulerian_nonvacuous"
     },
     {
       "claim_id": "C39",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "For every `n : ℕ` with `3 ≤ n`, every finite alphabet `α`, and every `A : DFA (Fin n) α` satisfying `IsPseudoEulerian A` and `IsSynchronizing A`, `HasResetThresholdAtMost A (eulerianBoundPow2 n)`.",
+      "id": "C39",
       "lean_theorem": "CernyAutomata.pseudo_eulerian_reset_threshold_le",
-      "lean_statement_sha256": "ee65347e06b617ac4f43678ffbfcc1b4f985b7d39ba9bbdd7e2a8525413c2ad0",
-      "nonvacuous_witness": "CernyAutomata.pseudo_eulerian_reset_threshold_le_nonvacuous",
+      "role": "Theorem 2, direct main",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "For every `n : ℕ` with `3 ≤ n`, every finite alphabet `α`, and every `A : DFA (Fin n) α` satisfying `IsPseudoEulerian A` and `IsSynchronizing A`, `HasResetThresholdAtMost A (eulerianBoundPow2 n)`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "ee65347e06b617ac4f43678ffbfcc1b4f985b7d39ba9bbdd7e2a8525413c2ad0",
+      "nonvacuous_witness": "CernyAutomata.pseudo_eulerian_reset_threshold_le_nonvacuous"
     },
     {
       "claim_id": "C40",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "For every `n : ℕ` with `3 ≤ n`, every nonempty finite alphabet `α`, and every `A : DFA (Fin n) α` satisfying `IsEulerian A` and `IsSynchronizing A`, `HasResetThresholdAtMost A (eulerianBoundPow2 n)`.",
+      "id": "C40",
       "lean_theorem": "CernyAutomata.eulerian_reset_threshold_le",
-      "lean_statement_sha256": "d2d69d58a14a94d98ed2e2a636216050463c6bdae6101076423d097cf86809b6",
-      "nonvacuous_witness": "CernyAutomata.eulerian_reset_threshold_le_nonvacuous",
+      "role": "Theorem 2, direct main",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "For every `n : ℕ` with `3 ≤ n`, every nonempty finite alphabet `α`, and every `A : DFA (Fin n) α` satisfying `IsEulerian A` and `IsSynchronizing A`, `HasResetThresholdAtMost A (eulerianBoundPow2 n)`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "d2d69d58a14a94d98ed2e2a636216050463c6bdae6101076423d097cf86809b6",
+      "nonvacuous_witness": "CernyAutomata.eulerian_reset_threshold_le_nonvacuous"
     },
     {
       "claim_id": "C41",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "For every `n : ℕ` with `4 ≤ n`, every alphabet `α`, every `A : DFA (Fin n) α` satisfying `IsStronglyConnected A` and `IsSynchronizing A`, and every state `q : Fin n`, `HasAvoidingThresholdAtMost A q (avoidingBound n)`.",
+      "id": "C41",
       "lean_theorem": "CernyAutomata.strongly_connected_avoiding_threshold_le",
-      "lean_statement_sha256": "cc8755d7fc54fae08c560a4ae3d81217eb76fad38a2e31ef68dfa9ef348bb3ef",
-      "nonvacuous_witness": "CernyAutomata.strongly_connected_avoiding_threshold_le_nonvacuous",
+      "role": "Theorem 2, direct main",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "For every `n : ℕ` with `4 ≤ n`, every alphabet `α`, every `A : DFA (Fin n) α` satisfying `IsStronglyConnected A` and `IsSynchronizing A`, and every state `q : Fin n`, `HasAvoidingThresholdAtMost A q (avoidingBound n)`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "cc8755d7fc54fae08c560a4ae3d81217eb76fad38a2e31ef68dfa9ef348bb3ef",
+      "nonvacuous_witness": "CernyAutomata.strongly_connected_avoiding_threshold_le_nonvacuous"
     },
     {
       "claim_id": "C42",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "For every `n : ℕ` with `hn : 2 ≤ n`, `HasResetThresholdAtMost (CernyDFA n hn) ((n - 1) ^ 2)`.",
+      "id": "C42",
       "lean_theorem": "CernyAutomata.cerny_upper_bound",
-      "lean_statement_sha256": "4cb6e9c488fa5e479d0dbabad0303fe7743deb8279c520f595fdd7bce56fc69d",
-      "nonvacuous_witness": "CernyAutomata.cerny_upper_bound_nonvacuous",
+      "role": "Theorem 3, compound core",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "For every `n : ℕ` with `hn : 2 ≤ n`, `HasResetThresholdAtMost (CernyDFA n hn) ((n - 1) ^ 2)`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "4cb6e9c488fa5e479d0dbabad0303fe7743deb8279c520f595fdd7bce56fc69d",
+      "nonvacuous_witness": "CernyAutomata.cerny_upper_bound_nonvacuous"
     },
     {
       "claim_id": "C43",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "For every `n : ℕ` with `hn : 3 ≤ n`, `HasResetThresholdAtMost (WielandtDFA n hn) (n ^ 2 - 3 * n + 3)`.",
+      "id": "C43",
       "lean_theorem": "CernyAutomata.wielandt_upper_bound",
-      "lean_statement_sha256": "b79233e403ec03cb8b2358cb5d4414aa036c3c61e74071989ad7be4bc8a29199",
-      "nonvacuous_witness": "CernyAutomata.wielandt_upper_bound_nonvacuous",
+      "role": "Theorem 3, compound core",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "For every `n : ℕ` with `hn : 3 ≤ n`, `HasResetThresholdAtMost (WielandtDFA n hn) (n ^ 2 - 3 * n + 3)`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "b79233e403ec03cb8b2358cb5d4414aa036c3c61e74071989ad7be4bc8a29199",
+      "nonvacuous_witness": "CernyAutomata.wielandt_upper_bound_nonvacuous"
     },
     {
       "claim_id": "C44",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "For any finite state type `Q` with `[DecidableEq Q]` and `2 ≤ Fintype.card Q`, any alphabet `α`, any `A : DFA Q α` with a sink state `z : Q` (`IsSinkState A z`) and `IsSynchronizing A`, `HasResetThresholdAtMost A (Fintype.card Q * (Fintype.card Q - 1) / 2)`.",
+      "id": "C44",
       "lean_theorem": "CernyAutomata.rystsov_sink_reset_threshold_le",
-      "lean_statement_sha256": "fb4a773dd028c6c7df7e0f82227af1d15489138fd33b044767d6fd1f5adcb6d7",
-      "nonvacuous_witness": "CernyAutomata.rystsov_sink_reset_threshold_le_nonvacuous",
+      "role": "Theorem 4(1), direct main",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "For any finite state type `Q` with `[DecidableEq Q]` and `2 ≤ Fintype.card Q`, any alphabet `α`, any `A : DFA Q α` with a sink state `z : Q` (`IsSinkState A z`) and `IsSynchronizing A`, `HasResetThresholdAtMost A (Fintype.card Q * (Fintype.card Q - 1) / 2)`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "fb4a773dd028c6c7df7e0f82227af1d15489138fd33b044767d6fd1f5adcb6d7",
+      "nonvacuous_witness": "CernyAutomata.rystsov_sink_reset_threshold_le_nonvacuous"
     },
     {
       "claim_id": "C45",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "For every `n : ℕ` with `hn : 2 ≤ n`, `HasExactResetThreshold (RystsovSinkDFA n hn) (n * (n - 1) / 2)`.",
+      "id": "C45",
       "lean_theorem": "CernyAutomata.rystsovSinkDFA_exact_rt",
-      "lean_statement_sha256": "346f760083438bd77a52811ac807424a8f44a5f7534d993bcfacf22fb5ca30aa",
-      "nonvacuous_witness": "CernyAutomata.rystsovSinkDFA_exact_rt_nonvacuous",
+      "role": "Theorem 4(1), direct main",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "For every `n : ℕ` with `hn : 2 ≤ n`, `HasExactResetThreshold (RystsovSinkDFA n hn) (n * (n - 1) / 2)`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "346f760083438bd77a52811ac807424a8f44a5f7534d993bcfacf22fb5ca30aa",
+      "nonvacuous_witness": "CernyAutomata.rystsovSinkDFA_exact_rt_nonvacuous"
     },
     {
       "claim_id": "C46",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "For every `n : ℕ` with `2 ≤ n`, `cmaxCerny n 2 = n * (n - 1) / 2`.",
+      "id": "C46",
       "lean_theorem": "CernyAutomata.cmaxCerny_two",
-      "lean_statement_sha256": "e9145cd2a3cd9e4b4e5512b5faa3aa55d7a2e3ac1f80fb7618ef40bec13fd47e",
-      "nonvacuous_witness": "CernyAutomata.cmaxCerny_two_nonvacuous",
+      "role": "Theorem 3, supporting",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "For every `n : ℕ` with `2 ≤ n`, `cmaxCerny n 2 = n * (n - 1) / 2`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "e9145cd2a3cd9e4b4e5512b5faa3aa55d7a2e3ac1f80fb7618ef40bec13fd47e",
+      "nonvacuous_witness": "CernyAutomata.cmaxCerny_two_nonvacuous"
     },
     {
       "claim_id": "C47",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "For all `n, k : ℕ` with `2 ≤ k` and `k ≤ n`, `cmaxCerny n k = cmaxWielandt n k + (n / k - 1)`.",
+      "id": "C47",
       "lean_theorem": "CernyAutomata.cmaxCerny_sub_cmaxWielandt",
-      "lean_statement_sha256": "2e346c4736a374bfe5f93cc0b6d9ca1ca161c6a84be8b78955d9bc7c15cb3845",
-      "nonvacuous_witness": "CernyAutomata.cmaxCerny_sub_cmaxWielandt_nonvacuous",
+      "role": "Theorem 3, compound core",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "For all `n, k : ℕ` with `2 ≤ k` and `k ≤ n`, `cmaxCerny n k = cmaxWielandt n k + (n / k - 1)`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "2e346c4736a374bfe5f93cc0b6d9ca1ca161c6a84be8b78955d9bc7c15cb3845",
+      "nonvacuous_witness": "CernyAutomata.cmaxCerny_sub_cmaxWielandt_nonvacuous"
     },
     {
       "claim_id": "C48",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "For every `n : ℕ` with `hn : 2 ≤ n` and every `s : ℕ` with `1 ≤ s` and `s < n`, (1) every `S : Finset (Fin n)` with `S.card = s` admits `w : List Bool` with `w.length ≤ n` and `IsExtWord (CernyDFA n hn) S w`, (2) `prefixSubset n s` admits `w : List Bool` with `w.length = n` and `IsExtWord (CernyDFA n hn) (prefixSubset n s) w`, and (3) every `w : List Bool` satisfying `IsExtWord (CernyDFA n hn) (prefixSubset n s) w` has `n ≤ w.length`.",
+      "id": "C48",
       "lean_theorem": "CernyAutomata.cerny_ext_exact",
-      "lean_statement_sha256": "53695cabfff5e7a5f669b7a106068cf713046db94233f335e215f6f2a6cc3c2e",
-      "nonvacuous_witness": "CernyAutomata.cerny_ext_exact_nonvacuous",
+      "role": "Theorem 3, compound core",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "For every `n : ℕ` with `hn : 2 ≤ n` and every `s : ℕ` with `1 ≤ s` and `s < n`, (1) every `S : Finset (Fin n)` with `S.card = s` admits `w : List Bool` with `w.length ≤ n` and `IsExtWord (CernyDFA n hn) S w`, (2) `prefixSubset n s` admits `w : List Bool` with `w.length = n` and `IsExtWord (CernyDFA n hn) (prefixSubset n s) w`, and (3) every `w : List Bool` satisfying `IsExtWord (CernyDFA n hn) (prefixSubset n s) w` has `n ≤ w.length`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "53695cabfff5e7a5f669b7a106068cf713046db94233f335e215f6f2a6cc3c2e",
+      "nonvacuous_witness": "CernyAutomata.cerny_ext_exact_nonvacuous"
     },
     {
       "claim_id": "C49",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "For every `n : ℕ` with `hn : 3 ≤ n` and every `s : ℕ` with `1 ≤ s` and `s < n`, (1) every `S : Finset (Fin n)` with `S.card = s` admits `w : List Bool` with `w.length ≤ n` and `IsExtWord (WielandtDFA n hn) S w`, (2) `prefixSubset n s` admits `w : List Bool` with `w.length = n` and `IsExtWord (WielandtDFA n hn) (prefixSubset n s) w`, and (3) every `w : List Bool` satisfying `IsExtWord (WielandtDFA n hn) (prefixSubset n s) w` has `n ≤ w.length`.",
+      "id": "C49",
       "lean_theorem": "CernyAutomata.wielandt_ext_exact",
-      "lean_statement_sha256": "bfb35e921f634573c257b342fb997faf5479b92e0c55c5abdfe4132f09fdf2bf",
-      "nonvacuous_witness": "CernyAutomata.wielandt_ext_exact_nonvacuous",
+      "role": "Theorem 3, compound core",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "For every `n : ℕ` with `hn : 3 ≤ n` and every `s : ℕ` with `1 ≤ s` and `s < n`, (1) every `S : Finset (Fin n)` with `S.card = s` admits `w : List Bool` with `w.length ≤ n` and `IsExtWord (WielandtDFA n hn) S w`, (2) `prefixSubset n s` admits `w : List Bool` with `w.length = n` and `IsExtWord (WielandtDFA n hn) (prefixSubset n s) w`, and (3) every `w : List Bool` satisfying `IsExtWord (WielandtDFA n hn) (prefixSubset n s) w` has `n ≤ w.length`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "bfb35e921f634573c257b342fb997faf5479b92e0c55c5abdfe4132f09fdf2bf",
+      "nonvacuous_witness": "CernyAutomata.wielandt_ext_exact_nonvacuous"
     },
     {
       "claim_id": "C50",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "For every `n : ℕ` with `hn : 3 ≤ n` and every `s : Fin n`, `HasExactAvoidingThreshold (WielandtDFA n hn) s (s.val + 1)`.",
+      "id": "C50",
       "lean_theorem": "CernyAutomata.wielandt_avoiding_exact",
-      "lean_statement_sha256": "10060238cc5acc165c0f9504941a60b6ecdf6f3f85bc47cfc6b3d6c0d7835058",
-      "nonvacuous_witness": "CernyAutomata.wielandt_avoiding_exact_nonvacuous",
+      "role": "Theorem 3, compound core",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "For every `n : ℕ` with `hn : 3 ≤ n` and every `s : Fin n`, `HasExactAvoidingThreshold (WielandtDFA n hn) s (s.val + 1)`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "10060238cc5acc165c0f9504941a60b6ecdf6f3f85bc47cfc6b3d6c0d7835058",
+      "nonvacuous_witness": "CernyAutomata.wielandt_avoiding_exact_nonvacuous"
     },
     {
       "claim_id": "C51",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "For every `n : ℕ` with `3 ≤ n` and all `u, v : ℕ`, `u * (n - 1) + v * n ≠ n ^ 2 - 3 * n + 1`.",
+      "id": "C51",
       "lean_theorem": "CernyAutomata.frobeniusNotInSemigroup",
-      "lean_statement_sha256": "13489cc076e2cbac1de08c10c0c4763d611ead4ca2b013e10b65fcbd72071f51",
-      "nonvacuous_witness": "CernyAutomata.frobeniusNotInSemigroup_nonvacuous",
+      "role": "Theorem 3, supporting",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "For every `n : ℕ` with `3 ≤ n` and all `u, v : ℕ`, `u * (n - 1) + v * n ≠ n ^ 2 - 3 * n + 1`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "13489cc076e2cbac1de08c10c0c4763d611ead4ca2b013e10b65fcbd72071f51",
+      "nonvacuous_witness": "CernyAutomata.frobeniusNotInSemigroup_nonvacuous"
     },
     {
       "claim_id": "C52",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "For every `n : ℕ` with `hn : 3 ≤ n`, `HasExactResetThreshold (WielandtDFA n hn) (n ^ 2 - 3 * n + 3)`.",
+      "id": "C52",
       "lean_theorem": "CernyAutomata.wielandt_exact_rt",
-      "lean_statement_sha256": "1a0897bc6536924ee88460cd2c25ba37b0b10267dfa95a7b9749930253048cd3",
-      "nonvacuous_witness": "CernyAutomata.wielandt_exact_rt_nonvacuous",
+      "role": "Theorem 3, direct main",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "For every `n : ℕ` with `hn : 3 ≤ n`, `HasExactResetThreshold (WielandtDFA n hn) (n ^ 2 - 3 * n + 3)`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "1a0897bc6536924ee88460cd2c25ba37b0b10267dfa95a7b9749930253048cd3",
+      "nonvacuous_witness": "CernyAutomata.wielandt_exact_rt_nonvacuous"
     },
     {
       "claim_id": "C53",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "For all `n, k : ℕ` with `hn : 2 ≤ n`, `2 ≤ k`, and `k ≤ n`, (1) every `S : Finset (Fin n)` with `S.card = k` admits `w : List Bool` with `w.length ≤ cmaxCerny n k` and `IsCompWord (CernyDFA n hn) S w`, and (2) there exists `S : Finset (Fin n)` with `S.card = k` such that every `w : List Bool` satisfying `IsCompWord (CernyDFA n hn) S w` has `cmaxCerny n k ≤ w.length`.",
+      "id": "C53",
       "lean_theorem": "CernyAutomata.cerny_cmax_exact",
-      "lean_statement_sha256": "c40b741380d897f0b7b5906fe865d75f2d3694ae5503f5316c32e525db1ecc73",
-      "nonvacuous_witness": "CernyAutomata.cerny_cmax_exact_nonvacuous",
+      "role": "Theorem 3, direct main",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "For all `n, k : ℕ` with `hn : 2 ≤ n`, `2 ≤ k`, and `k ≤ n`, (1) every `S : Finset (Fin n)` with `S.card = k` admits `w : List Bool` with `w.length ≤ cmaxCerny n k` and `IsCompWord (CernyDFA n hn) S w`, and (2) there exists `S : Finset (Fin n)` with `S.card = k` such that every `w : List Bool` satisfying `IsCompWord (CernyDFA n hn) S w` has `cmaxCerny n k ≤ w.length`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "c40b741380d897f0b7b5906fe865d75f2d3694ae5503f5316c32e525db1ecc73",
+      "nonvacuous_witness": "CernyAutomata.cerny_cmax_exact_nonvacuous"
     },
     {
       "claim_id": "C54",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "For all `n, k : ℕ` with `hn : 3 ≤ n`, `2 ≤ k`, and `k ≤ n`, (1) every `S : Finset (Fin n)` with `S.card = k` admits `w : List Bool` with `w.length ≤ cmaxWielandt n k` and `IsCompWord (WielandtDFA n hn) S w`, and (2) there exists `S : Finset (Fin n)` with `S.card = k` such that every `w : List Bool` satisfying `IsCompWord (WielandtDFA n hn) S w` has `cmaxWielandt n k ≤ w.length`.",
+      "id": "C54",
       "lean_theorem": "CernyAutomata.wielandt_cmax_exact",
-      "lean_statement_sha256": "9c8fb882e5ecf7bd7fe84f78fb1f77c5711f3f43056597772cc87d568d29e333",
-      "nonvacuous_witness": "CernyAutomata.wielandt_cmax_exact_nonvacuous",
+      "role": "Theorem 3, direct main",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "For all `n, k : ℕ` with `hn : 3 ≤ n`, `2 ≤ k`, and `k ≤ n`, (1) every `S : Finset (Fin n)` with `S.card = k` admits `w : List Bool` with `w.length ≤ cmaxWielandt n k` and `IsCompWord (WielandtDFA n hn) S w`, and (2) there exists `S : Finset (Fin n)` with `S.card = k` such that every `w : List Bool` satisfying `IsCompWord (WielandtDFA n hn) S w` has `cmaxWielandt n k ≤ w.length`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "9c8fb882e5ecf7bd7fe84f78fb1f77c5711f3f43056597772cc87d568d29e333",
+      "nonvacuous_witness": "CernyAutomata.wielandt_cmax_exact_nonvacuous"
     },
     {
       "claim_id": "C55",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "For every `n : ℕ` with `4 ≤ n`, `(n - 1) ^ 2 < ∑ k ∈ Finset.Icc 2 n, cmaxCerny n k`.",
+      "id": "C55",
       "lean_theorem": "CernyAutomata.cerny_rank_wall_barrier",
-      "lean_statement_sha256": "ff22a15a6f16728ae0a46682471b8f26f41fe878278612483c6c2632f3feadcf",
-      "nonvacuous_witness": "CernyAutomata.cerny_rank_wall_barrier_nonvacuous",
+      "role": "Theorem 3, direct main",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "For every `n : ℕ` with `4 ≤ n`, `(n - 1) ^ 2 < ∑ k ∈ Finset.Icc 2 n, cmaxCerny n k`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "ff22a15a6f16728ae0a46682471b8f26f41fe878278612483c6c2632f3feadcf",
+      "nonvacuous_witness": "CernyAutomata.cerny_rank_wall_barrier_nonvacuous"
     },
     {
       "claim_id": "C56",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "`IsEulerian eul4Witness1`.",
+      "id": "C56",
       "lean_theorem": "CernyAutomata.eul4Witness1_isEulerian",
-      "lean_statement_sha256": "81f2c2ae04b764e7ed1176aee8d11a7289d172764643a7a43fb705aaa42e5f6f",
-      "nonvacuous_witness": "CernyAutomata.eul4Witness1_isEulerian_nonvacuous",
+      "role": "Theorem 5, supporting",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "`IsEulerian eul4Witness1`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "81f2c2ae04b764e7ed1176aee8d11a7289d172764643a7a43fb705aaa42e5f6f",
+      "nonvacuous_witness": "CernyAutomata.eul4Witness1_isEulerian_nonvacuous"
     },
     {
       "claim_id": "C57",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "`HasExactResetThreshold eul4Witness1 5`.",
+      "id": "C57",
       "lean_theorem": "CernyAutomata.eul4Witness1_exact_rt",
-      "lean_statement_sha256": "755abaf0e11a88a357fcc55858c272f49a5d9b10d0cc5418539cb52983f59049",
-      "nonvacuous_witness": "",
+      "role": "Theorem 5, compound core",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "`HasExactResetThreshold eul4Witness1 5`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "755abaf0e11a88a357fcc55858c272f49a5d9b10d0cc5418539cb52983f59049",
+      "nonvacuous_witness": ""
     },
     {
       "claim_id": "C58",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "`IsEulerian eul4Witness2`.",
+      "id": "C58",
       "lean_theorem": "CernyAutomata.eul4Witness2_isEulerian",
-      "lean_statement_sha256": "7c5b6f02920fb30f246728cfdca99b508de1b8ab4b6b02f24ad34cb7ea8b68ca",
-      "nonvacuous_witness": "CernyAutomata.eul4Witness1_isEulerian_nonvacuous",
+      "role": "Theorem 5, supporting",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "`IsEulerian eul4Witness2`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "7c5b6f02920fb30f246728cfdca99b508de1b8ab4b6b02f24ad34cb7ea8b68ca",
+      "nonvacuous_witness": "CernyAutomata.eul4Witness1_isEulerian_nonvacuous"
     },
     {
       "claim_id": "C59",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "`HasExactResetThreshold eul4Witness2 5`.",
+      "id": "C59",
       "lean_theorem": "CernyAutomata.eul4Witness2_exact_rt",
-      "lean_statement_sha256": "d3e739933470239691ab3e35a307ef6dd4fcc867e74644417c2456e3765df007",
-      "nonvacuous_witness": "",
+      "role": "Theorem 5, compound core",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "`HasExactResetThreshold eul4Witness2 5`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "d3e739933470239691ab3e35a307ef6dd4fcc867e74644417c2456e3765df007",
+      "nonvacuous_witness": ""
     },
     {
       "claim_id": "C60",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "`HasExactAvoidingThreshold tern3AvoidWitness 0 4` and `HasExactResetThreshold tern3AvoidWitness 3`.",
+      "id": "C60",
       "lean_theorem": "CernyAutomata.tern3AvoidWitness_exact_at_and_rt",
-      "lean_statement_sha256": "0599cb71a344120a6d434bcf01990b9396549c4e00e10bb83dec2ead42538026",
-      "nonvacuous_witness": "",
+      "role": "Theorem 5, compound core",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "`HasExactAvoidingThreshold tern3AvoidWitness 0 4` and `HasExactResetThreshold tern3AvoidWitness 3`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "0599cb71a344120a6d434bcf01990b9396549c4e00e10bb83dec2ead42538026",
+      "nonvacuous_witness": ""
     },
     {
       "claim_id": "C61",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "`IsEulerian eul6Witness`.",
+      "id": "C61",
       "lean_theorem": "CernyAutomata.eul6Witness_isEulerian",
-      "lean_statement_sha256": "44c2e6a80f926fbf90940b8b0eacf5f41e130578a1e7682bb0e39acbcaf86a5e",
-      "nonvacuous_witness": "CernyAutomata.eul6Witness_isEulerian_nonvacuous",
+      "role": "Theorem 5, supporting",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "`IsEulerian eul6Witness`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "44c2e6a80f926fbf90940b8b0eacf5f41e130578a1e7682bb0e39acbcaf86a5e",
+      "nonvacuous_witness": "CernyAutomata.eul6Witness_isEulerian_nonvacuous"
     },
     {
       "claim_id": "C62",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "`HasExactResetThreshold eul6Witness 14`.",
+      "id": "C62",
       "lean_theorem": "CernyAutomata.eul6Witness_exact_rt",
-      "lean_statement_sha256": "cf2b28fe826548d739b530248c38d9733151263a8432efebd198bbc13d30ad38",
-      "nonvacuous_witness": "",
+      "role": "Theorem 5, compound core",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "`HasExactResetThreshold eul6Witness 14`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "cf2b28fe826548d739b530248c38d9733151263a8432efebd198bbc13d30ad38",
+      "nonvacuous_witness": ""
     },
     {
       "claim_id": "C63",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "`IsEulerian martyugin7Witness`.",
+      "id": "C63",
       "lean_theorem": "CernyAutomata.martyugin7Witness_isEulerian",
-      "lean_statement_sha256": "e49273901ba379f16f0fa56f338a6108a0af7904e04e635f27705a9533a7a3fa",
-      "nonvacuous_witness": "CernyAutomata.martyugin7Witness_isEulerian_nonvacuous",
+      "role": "Theorem 5, supporting",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "`IsEulerian martyugin7Witness`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "e49273901ba379f16f0fa56f338a6108a0af7904e04e635f27705a9533a7a3fa",
+      "nonvacuous_witness": "CernyAutomata.martyugin7Witness_isEulerian_nonvacuous"
     },
     {
       "claim_id": "C64",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "`HasExactResetThreshold martyugin7Witness 22`.",
+      "id": "C64",
       "lean_theorem": "CernyAutomata.martyugin7Witness_exact_rt",
-      "lean_statement_sha256": "5fe33aa391e6979a3fe68e8a52285c77a6e72f6f1f7a534ac174f73106918282",
-      "nonvacuous_witness": "",
+      "role": "Theorem 5, compound core",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "`HasExactResetThreshold martyugin7Witness 22`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "5fe33aa391e6979a3fe68e8a52285c77a6e72f6f1f7a534ac174f73106918282",
+      "nonvacuous_witness": ""
     },
     {
       "claim_id": "C65",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "`IsSinkState sink5Witness 0` and `HasExactResetThreshold sink5Witness 9`.",
+      "id": "C65",
       "lean_theorem": "CernyAutomata.sink5Witness_sink_and_exact_rt",
-      "lean_statement_sha256": "cb03f46a9fa6f4d5c9849c2f32f8650fd26699090c284f447565eb367cb802f6",
-      "nonvacuous_witness": "",
+      "role": "Theorem 4(2), compound core",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "`IsSinkState sink5Witness 0` and `HasExactResetThreshold sink5Witness 9`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "cb03f46a9fa6f4d5c9849c2f32f8650fd26699090c284f447565eb367cb802f6",
+      "nonvacuous_witness": ""
     },
     {
       "claim_id": "C66",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "`IsSinkState sink6Witness 0` and `HasExactResetThreshold sink6Witness 13`.",
+      "id": "C66",
       "lean_theorem": "CernyAutomata.sink6Witness_sink_and_exact_rt",
-      "lean_statement_sha256": "a54eb363c1cc03f5fa9a9904ec547b5facd6658a3b1e6b8f128ea4ee3de9026c",
-      "nonvacuous_witness": "",
+      "role": "Theorem 4(2), compound core",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "`IsSinkState sink6Witness 0` and `HasExactResetThreshold sink6Witness 13`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "a54eb363c1cc03f5fa9a9904ec547b5facd6658a3b1e6b8f128ea4ee3de9026c",
+      "nonvacuous_witness": ""
     },
     {
       "claim_id": "C67",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "`HasExactRankThreshold kari6DFA 2 17` (`λ_4(K_6) = 17`, refuting Pin's corank-square bound `4^2 = 16`).",
+      "id": "C67",
       "lean_theorem": "CernyAutomata.kari6_corank4_threshold_eq_17",
-      "lean_statement_sha256": "8045c9453fc5f4cffecf5f1619555e9cca3e66a07643dbc5672b3bd0166dd954",
-      "nonvacuous_witness": "",
+      "role": "Theorem 3(3), direct main",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "`HasExactRankThreshold kari6DFA 2 17` (`λ_4(K_6) = 17`, refuting Pin's corank-square bound `4^2 = 16`).",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "8045c9453fc5f4cffecf5f1619555e9cca3e66a07643dbc5672b3bd0166dd954",
+      "nonvacuous_witness": ""
     },
     {
       "claim_id": "C68",
-      "is_main": false,
-      "role": "supporting",
-      "informal_statement": "`HasExactResetThreshold kari6DFA 25` (`rt(K_6) = 25`).",
+      "id": "C68",
       "lean_theorem": "CernyAutomata.kari6_exact_rt",
-      "lean_statement_sha256": "c2a0dfef28a0bfb0d544560ae91d1a2124ad24779b22aa36e68250e0f63c28e5",
-      "nonvacuous_witness": "",
+      "role": "Theorem 3(3), compound core",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "`HasExactResetThreshold kari6DFA 25` (`rt(K_6) = 25`).",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "c2a0dfef28a0bfb0d544560ae91d1a2124ad24779b22aa36e68250e0f63c28e5",
+      "nonvacuous_witness": ""
     },
     {
       "claim_id": "C69",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "Exact full corank threshold sequence `(0, 1, 4, 9, 17, 25)` on `kari6DFA` for ranks `≤ 6, 5, 4, 3, 2, 1`.",
+      "id": "C69",
       "lean_theorem": "CernyAutomata.kari6_corank_profile",
-      "lean_statement_sha256": "cbbcf33fb4020ba50da8662291ec7349613ac471e539b2e837359fdedec5a486",
-      "nonvacuous_witness": "",
+      "role": "Theorem 3(3), direct main",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "Exact full corank threshold sequence `(0, 1, 4, 9, 17, 25)` on `kari6DFA` for ranks `≤ 6, 5, 4, 3, 2, 1`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "cbbcf33fb4020ba50da8662291ec7349613ac471e539b2e837359fdedec5a486",
+      "nonvacuous_witness": ""
     },
     {
       "claim_id": "C70",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "Every synchronizing 2-state binary DFA with a sink state has reset threshold `≤ 1` (from Rystsov's bound `2 · 1 / 2 = 1`), and there exist `A : DFA (Fin 2) Bool` and `z : Fin 2` with `IsSinkState A z` and `HasExactResetThreshold A 1` (witnessed by `a = (0, 0)`, `b = (0, 1)`).",
+      "id": "C70",
       "lean_theorem": "CernyAutomata.binary_sink2_max_reset_threshold_eq_1",
-      "lean_statement_sha256": "f3e66af9e4046c408e77ed43389508f575eac70307ed8815ff8145b0b9dfd629",
-      "nonvacuous_witness": "",
+      "role": "Theorem 4(2), direct main",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "Every synchronizing 2-state binary DFA with a sink state has reset threshold `≤ 1` (from Rystsov's bound `2 · 1 / 2 = 1`), and there exist `A : DFA (Fin 2) Bool` and `z : Fin 2` with `IsSinkState A z` and `HasExactResetThreshold A 1` (witnessed by `a = (0, 0)`, `b = (0, 1)`).",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "f3e66af9e4046c408e77ed43389508f575eac70307ed8815ff8145b0b9dfd629",
+      "nonvacuous_witness": ""
     },
     {
       "claim_id": "C71",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "Every synchronizing 3-state binary DFA with a sink state has reset threshold `≤ 3` (from Rystsov's bound `3 · 2 / 2 = 3`), and there exist `A : DFA (Fin 3) Bool` and `z : Fin 3` with `IsSinkState A z` and `HasExactResetThreshold A 3` (witnessed by `a = (0, 0, 2)`, `b = (0, 2, 1)`).",
+      "id": "C71",
       "lean_theorem": "CernyAutomata.binary_sink3_max_reset_threshold_eq_3",
-      "lean_statement_sha256": "c83ed189ce9e1e2f5f5664c6062e3336f02255db637f2be4df5124afc07b1151",
-      "nonvacuous_witness": "",
+      "role": "Theorem 4(2), direct main",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "Every synchronizing 3-state binary DFA with a sink state has reset threshold `≤ 3` (from Rystsov's bound `3 · 2 / 2 = 3`), and there exist `A : DFA (Fin 3) Bool` and `z : Fin 3` with `IsSinkState A z` and `HasExactResetThreshold A 3` (witnessed by `a = (0, 0, 2)`, `b = (0, 2, 1)`).",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "c83ed189ce9e1e2f5f5664c6062e3336f02255db637f2be4df5124afc07b1151",
+      "nonvacuous_witness": ""
     },
     {
       "claim_id": "C72",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "Every synchronizing 4-state binary DFA with a sink state has reset threshold `≤ 6` (from Rystsov's bound `4 · 3 / 2 = 6`), and there exist `A : DFA (Fin 4) Bool` and `z : Fin 4` with `IsSinkState A z` and `HasExactResetThreshold A 6` (witnessed by `a = (0, 0, 3, 2)`, `b = (0, 2, 3, 1)`).",
+      "id": "C72",
       "lean_theorem": "CernyAutomata.binary_sink4_max_reset_threshold_eq_6",
-      "lean_statement_sha256": "469caf1ead0732554685e81450a5bd766370225347f1652ff4fdf1428d33bffd",
-      "nonvacuous_witness": "",
+      "role": "Theorem 4(2), direct main",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "Every synchronizing 4-state binary DFA with a sink state has reset threshold `≤ 6` (from Rystsov's bound `4 · 3 / 2 = 6`), and there exist `A : DFA (Fin 4) Bool` and `z : Fin 4` with `IsSinkState A z` and `HasExactResetThreshold A 6` (witnessed by `a = (0, 0, 3, 2)`, `b = (0, 2, 3, 1)`).",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "469caf1ead0732554685e81450a5bd766370225347f1652ff4fdf1428d33bffd",
+      "nonvacuous_witness": ""
     },
     {
       "claim_id": "C73",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "For every `A : DFA (Fin 5) Bool` and `z : Fin 5` with `IsSinkState A z` and `IsSynchronizing A`, `HasResetThresholdAtMost A 9`.",
+      "id": "C73",
       "lean_theorem": "CernyAutomata.binary_sink5_reset_threshold_le_9",
-      "lean_statement_sha256": "e24063610b8b584c96281e46bdb90e44e475b784055ba743ab692d2d13565051",
-      "nonvacuous_witness": "CernyAutomata.binary_sink5_reset_threshold_le_9_nonvacuous",
+      "role": "Theorem 4(2), direct main",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "For every `A : DFA (Fin 5) Bool` and `z : Fin 5` with `IsSinkState A z` and `IsSynchronizing A`, `HasResetThresholdAtMost A 9`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "e24063610b8b584c96281e46bdb90e44e475b784055ba743ab692d2d13565051",
+      "nonvacuous_witness": "CernyAutomata.binary_sink5_reset_threshold_le_9_nonvacuous"
     },
     {
       "claim_id": "C74",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "Every synchronizing 5-state binary DFA with a sink state has reset threshold `≤ 9`, and there exist `A : DFA (Fin 5) Bool` and `z : Fin 5` with `IsSinkState A z` and `HasExactResetThreshold A 9`. (The concrete extremizer `sink5Witness` is certified separately in `[C65]`.)",
+      "id": "C74",
       "lean_theorem": "CernyAutomata.binary_sink5_max_reset_threshold_eq_9",
-      "lean_statement_sha256": "196e43f8c34fe657215c34b014e60e86dc8336ce3e68b44eace1f57d18a7c457",
-      "nonvacuous_witness": "",
+      "role": "Theorem 4(2), direct main",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "Every synchronizing 5-state binary DFA with a sink state has reset threshold `≤ 9`, and there exist `A : DFA (Fin 5) Bool` and `z : Fin 5` with `IsSinkState A z` and `HasExactResetThreshold A 9`. (The concrete extremizer `sink5Witness` is certified separately in `[C65]`.)",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "196e43f8c34fe657215c34b014e60e86dc8336ce3e68b44eace1f57d18a7c457",
+      "nonvacuous_witness": ""
     },
     {
       "claim_id": "C75",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "For any finite state type `Q` with `[DecidableEq Q]`, any alphabet `α`, any `A : DFA Q α`, subsets `S, T : Finset Q` with `T.Nonempty` and `T ⊂ S`, and witness word `w : List α` with `¬ (T ⊆ imgSet A w S)`, there exists `w' : List α` with `w'.length ≤ Fintype.card Q - T.card` such that `¬ (T ⊆ imgSet A w' S) ∨ IsCompWord A S w'`.",
+      "id": "C75",
       "lean_theorem": "CernyAutomata.szykula_lemma2",
-      "lean_statement_sha256": "3e4ebcb809848c0e0d74798cced286db09da8c2adbfe1e6dffdbe1e2884e4737",
-      "nonvacuous_witness": "CernyAutomata.szykula_lemma2_nonvacuous",
+      "role": "Theorem 1(2), unconditional main",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "For any finite state type `Q` with `[DecidableEq Q]`, any alphabet `α`, any `A : DFA Q α`, subsets `S, T : Finset Q` with `T.Nonempty` and `T ⊂ S`, and witness word `w : List α` with `¬ (T ⊆ imgSet A w S)`, there exists `w' : List α` with `w'.length ≤ Fintype.card Q - T.card` such that `¬ (T ⊆ imgSet A w' S) ∨ IsCompWord A S w'`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "3e4ebcb809848c0e0d74798cced286db09da8c2adbfe1e6dffdbe1e2884e4737",
+      "nonvacuous_witness": "CernyAutomata.szykula_lemma2_nonvacuous"
     },
     {
       "claim_id": "C76",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "For any finite state type `Q` with `[DecidableEq Q]` and `1 ≤ Fintype.card Q`, any alphabet `α`, and any `A : DFA Q α` satisfying `IsSynchronizing A`, `FranklSubsetCompBound A`, and `PinRank3Bound A`, `HasResetThresholdAtMost A (pinFrankl (Fintype.card Q))` (sole compared theorem using `PinRank3Bound`).",
+      "id": "C76",
       "lean_theorem": "CernyAutomata.pin_frankl_dfa_bound",
-      "lean_statement_sha256": "2a2b6fbb7db229ff42b5947159b2824d48ff37245b136939e96887224f09b364",
-      "nonvacuous_witness": "CernyAutomata.pin_frankl_dfa_bound_nonvacuous",
+      "role": "parameterized bridge (retained for backward compatibility; discharged unconditionally by C91 via C87 and C90)",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "For any finite state type `Q` with `[DecidableEq Q]` and `1 ≤ Fintype.card Q`, any alphabet `α`, and any `A : DFA Q α` satisfying `IsSynchronizing A`, `FranklSubsetCompBound A`, and `PinRank3Bound A`, `HasResetThresholdAtMost A (pinFrankl (Fintype.card Q))` (retained for backward compatibility; both premises are proved in pure-kernel Lean 4 by `[C87]` and `[C90]`, yielding unconditional `[C91]`).",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "2a2b6fbb7db229ff42b5947159b2824d48ff37245b136939e96887224f09b364",
+      "nonvacuous_witness": "CernyAutomata.pin_frankl_dfa_bound_nonvacuous"
     },
     {
       "claim_id": "C77",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "For any finite state type `Q` with `[DecidableEq Q]` and `159 ≤ Fintype.card Q`, any alphabet `α`, and any `A : DFA Q α` satisfying `IsSynchronizing A`, `IsSinkFree A`, and `FranklSubsetCompBound A`, `HasResetThresholdAtMost A (as24ClosedPoly (Fintype.card Q))`.",
+      "id": "C77",
       "lean_theorem": "CernyAutomata.as24_sinkfree_dfa_bound_ge_159",
-      "lean_statement_sha256": "fc79b153ed2e2772f439388454de038f5af20aa425f56ee3f834d1a1840a1e4f",
-      "nonvacuous_witness": "CernyAutomata.as24_sinkfree_dfa_bound_ge_159_nonvacuous",
+      "role": "parameterized bridge (retained for backward compatibility; discharged unconditionally by C88 via C87)",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "For any finite state type `Q` with `[DecidableEq Q]` and `159 ≤ Fintype.card Q`, any alphabet `α`, and any `A : DFA Q α` satisfying `IsSynchronizing A`, `IsSinkFree A`, and `FranklSubsetCompBound A`, `HasResetThresholdAtMost A (as24ClosedPoly (Fintype.card Q))` (retained for backward compatibility; premise discharged unconditionally by `[C87]`, yielding `[C88]`).",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "fc79b153ed2e2772f439388454de038f5af20aa425f56ee3f834d1a1840a1e4f",
+      "nonvacuous_witness": "CernyAutomata.as24_sinkfree_dfa_bound_ge_159_nonvacuous"
     },
     {
       "claim_id": "C78",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "For any finite state type `Q` with `[DecidableEq Q]` and `1 ≤ Fintype.card Q`, any alphabet `α`, and any `A : DFA Q α` satisfying `IsSynchronizing A` and `FranklSubsetCompBound A`, `HasResetThresholdAtMost A (as24ClosedPoly (Fintype.card Q))` (depends solely on atomic `FranklSubsetCompBound` for all `n ≥ 1`, with no `PinRank3Bound` hypothesis).",
+      "id": "C78",
       "lean_theorem": "CernyAutomata.as24_dfa_bound_all_n",
-      "lean_statement_sha256": "641b0c368cdfd58aaa3f06009a9f1f184ad9306d079523f9f7b88392f8b35f38",
-      "nonvacuous_witness": "CernyAutomata.as24_dfa_bound_all_n_nonvacuous",
+      "role": "parameterized bridge (retained for backward compatibility; discharged unconditionally by C89 via C87)",
+      "counts_as_lean": true,
+      "is_main": false,
+      "informal_statement": "For any finite state type `Q` with `[DecidableEq Q]` and `1 ≤ Fintype.card Q`, any alphabet `α`, and any `A : DFA Q α` satisfying `IsSynchronizing A` and `FranklSubsetCompBound A`, `HasResetThresholdAtMost A (as24ClosedPoly (Fintype.card Q))` (retained for backward compatibility; premise discharged unconditionally by `[C87]`, yielding `[C89]`).",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "641b0c368cdfd58aaa3f06009a9f1f184ad9306d079523f9f7b88392f8b35f38",
+      "nonvacuous_witness": "CernyAutomata.as24_dfa_bound_all_n_nonvacuous"
     },
     {
       "claim_id": "C79",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "On `b3DFA` (`n = 3`, binary), exact reset threshold `4`, exact rank thresholds `(0, 1, 4)` for ranks `≤ 3, 2, 1`, exact compression thresholds `(3, 1)` for subset sizes `k = 2, 3`, exact extension thresholds `(2, 3)` for subset sizes `s = 1, 2`, and exact avoiding thresholds `(3, 2, 1)` for states `0, 1, 2`.",
+      "id": "C79",
       "lean_theorem": "CernyAutomata.b3_full_profile",
-      "lean_statement_sha256": "8df8e0ee39d40c30d40ac5bfbcc1f19c82aa99cde1b0edd20ed1f750457b491b",
-      "nonvacuous_witness": "",
+      "role": "Theorem 3(3), direct main",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "On `b3DFA` (`n = 3`, binary), exact reset threshold `4`, exact rank thresholds `(0, 1, 4)` for ranks `≤ 3, 2, 1`, exact compression thresholds `(3, 1)` for subset sizes `k = 2, 3`, exact extension thresholds `(2, 3)` for subset sizes `s = 1, 2`, and exact avoiding thresholds `(3, 2, 1)` for states `0, 1, 2`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "8df8e0ee39d40c30d40ac5bfbcc1f19c82aa99cde1b0edd20ed1f750457b491b",
+      "nonvacuous_witness": ""
     },
     {
       "claim_id": "C80",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "On `t31DFA` (`n = 3`, ternary), exact reset threshold `4`, exact rank thresholds `(0, 1, 4)` for ranks `≤ 3, 2, 1`, exact compression thresholds `(3, 1)` for subset sizes `k = 2, 3`, exact extension thresholds `(2, 3)` for subset sizes `s = 1, 2`, and exact avoiding thresholds `(2, 1, 3)` for states `0, 1, 2`.",
+      "id": "C80",
       "lean_theorem": "CernyAutomata.t31_full_profile",
-      "lean_statement_sha256": "bbaf916994c95de1560fe31a999778abf07c5274fb4637ef73aba3ccbd7f6cfb",
-      "nonvacuous_witness": "",
+      "role": "Theorem 3(3), direct main",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "On `t31DFA` (`n = 3`, ternary), exact reset threshold `4`, exact rank thresholds `(0, 1, 4)` for ranks `≤ 3, 2, 1`, exact compression thresholds `(3, 1)` for subset sizes `k = 2, 3`, exact extension thresholds `(2, 3)` for subset sizes `s = 1, 2`, and exact avoiding thresholds `(2, 1, 3)` for states `0, 1, 2`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "bbaf916994c95de1560fe31a999778abf07c5274fb4637ef73aba3ccbd7f6cfb",
+      "nonvacuous_witness": ""
     },
     {
       "claim_id": "C81",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "On `t32DFA` (`n = 3`, ternary), exact reset threshold `4`, exact rank thresholds `(0, 1, 4)` for ranks `≤ 3, 2, 1`, exact compression thresholds `(3, 1)` for subset sizes `k = 2, 3`, exact extension thresholds `(3, 3)` for subset sizes `s = 1, 2`, and exact avoiding thresholds `(3, 2, 1)` for states `0, 1, 2`.",
+      "id": "C81",
       "lean_theorem": "CernyAutomata.t32_full_profile",
-      "lean_statement_sha256": "e73985fe6e05cf89e23b20e4502c1804175503b5cae6ade7f38f76df8f8ec4ee",
-      "nonvacuous_witness": "",
+      "role": "Theorem 3(3), direct main",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "On `t32DFA` (`n = 3`, ternary), exact reset threshold `4`, exact rank thresholds `(0, 1, 4)` for ranks `≤ 3, 2, 1`, exact compression thresholds `(3, 1)` for subset sizes `k = 2, 3`, exact extension thresholds `(3, 3)` for subset sizes `s = 1, 2`, and exact avoiding thresholds `(3, 2, 1)` for states `0, 1, 2`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "e73985fe6e05cf89e23b20e4502c1804175503b5cae6ade7f38f76df8f8ec4ee",
+      "nonvacuous_witness": ""
     },
     {
       "claim_id": "C82",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "On `cpr4DFA` (`n = 4`, binary), exact reset threshold `9`, exact rank thresholds `(0, 1, 4, 9)` for ranks `≤ 4, 3, 2, 1`, exact compression thresholds `(6, 3, 1)` for subset sizes `k = 2, 3, 4`, exact extension thresholds `(4, 4, 6)` for subset sizes `s = 1, 2, 3`, and exact avoiding thresholds `(6, 2, 3, 1)` for states `0, 1, 2, 3`.",
+      "id": "C82",
       "lean_theorem": "CernyAutomata.cpr4_full_profile",
-      "lean_statement_sha256": "715522cda8a6e9c4fc9712586fd3dae2e29ceb1f8b6f58381434985cf204f7d7",
-      "nonvacuous_witness": "",
+      "role": "Theorem 3(3), direct main",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "On `cpr4DFA` (`n = 4`, binary), exact reset threshold `9`, exact rank thresholds `(0, 1, 4, 9)` for ranks `≤ 4, 3, 2, 1`, exact compression thresholds `(6, 3, 1)` for subset sizes `k = 2, 3, 4`, exact extension thresholds `(4, 4, 6)` for subset sizes `s = 1, 2, 3`, and exact avoiding thresholds `(6, 2, 3, 1)` for states `0, 1, 2, 3`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "715522cda8a6e9c4fc9712586fd3dae2e29ceb1f8b6f58381434985cf204f7d7",
+      "nonvacuous_witness": ""
     },
     {
       "claim_id": "C83",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "On `t41DFA` (`n = 4`, ternary), exact reset threshold `9`, exact rank thresholds `(0, 1, 4, 9)` for ranks `≤ 4, 3, 2, 1`, exact compression thresholds `(6, 3, 1)` for subset sizes `k = 2, 3, 4`, exact extension thresholds `(3, 4, 6)` for subset sizes `s = 1, 2, 3`, and exact avoiding thresholds `(3, 6, 2, 1)` for states `0, 1, 2, 3`.",
+      "id": "C83",
       "lean_theorem": "CernyAutomata.t41_full_profile",
-      "lean_statement_sha256": "1a92249c82312911e0db9688a6c5076337351fac1008399e0cfcb5d949c04552",
-      "nonvacuous_witness": "",
+      "role": "Theorem 3(3), direct main",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "On `t41DFA` (`n = 4`, ternary), exact reset threshold `9`, exact rank thresholds `(0, 1, 4, 9)` for ranks `≤ 4, 3, 2, 1`, exact compression thresholds `(6, 3, 1)` for subset sizes `k = 2, 3, 4`, exact extension thresholds `(3, 4, 6)` for subset sizes `s = 1, 2, 3`, and exact avoiding thresholds `(3, 6, 2, 1)` for states `0, 1, 2, 3`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "1a92249c82312911e0db9688a6c5076337351fac1008399e0cfcb5d949c04552",
+      "nonvacuous_witness": ""
     },
     {
       "claim_id": "C84",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "On `t42DFA` (`n = 4`, ternary), exact reset threshold `9`, exact rank thresholds `(0, 1, 4, 9)` for ranks `≤ 4, 3, 2, 1`, exact compression thresholds `(6, 3, 1)` for subset sizes `k = 2, 3, 4`, exact extension thresholds `(3, 4, 4)` for subset sizes `s = 1, 2, 3`, and exact avoiding thresholds `(4, 1, 3, 2)` for states `0, 1, 2, 3`.",
+      "id": "C84",
       "lean_theorem": "CernyAutomata.t42_full_profile",
-      "lean_statement_sha256": "2e8478b53156f48104f9d7ee91e85e91d2d4b43069d9364797f5d7ec128734c8",
-      "nonvacuous_witness": "",
+      "role": "Theorem 3(3), direct main",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "On `t42DFA` (`n = 4`, ternary), exact reset threshold `9`, exact rank thresholds `(0, 1, 4, 9)` for ranks `≤ 4, 3, 2, 1`, exact compression thresholds `(6, 3, 1)` for subset sizes `k = 2, 3, 4`, exact extension thresholds `(3, 4, 4)` for subset sizes `s = 1, 2, 3`, and exact avoiding thresholds `(4, 1, 3, 2)` for states `0, 1, 2, 3`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "2e8478b53156f48104f9d7ee91e85e91d2d4b43069d9364797f5d7ec128734c8",
+      "nonvacuous_witness": ""
     },
     {
       "claim_id": "C85",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "On `roman5DFA` (`n = 5`, ternary), exact reset threshold `16`, exact rank thresholds `(0, 1, 4, 9, 16)` for ranks `≤ 5, 4, 3, 2, 1`, exact compression thresholds `(9, 6, 3, 1)` for subset sizes `k = 2, 3, 4, 5`, exact extension thresholds `(3, 4, 7, 7)` for subset sizes `s = 1, 2, 3, 4`, and exact avoiding thresholds `(2, 1, 6, 3, 7)` for states `0, 1, 2, 3, 4`.",
+      "id": "C85",
       "lean_theorem": "CernyAutomata.roman5_full_profile",
-      "lean_statement_sha256": "e7e0c993ae800221e6c055750df300249f882983e225e582a7c5b7c329039fe6",
-      "nonvacuous_witness": "",
+      "role": "Theorem 3(3), direct main",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "On `roman5DFA` (`n = 5`, ternary), exact reset threshold `16`, exact rank thresholds `(0, 1, 4, 9, 16)` for ranks `≤ 5, 4, 3, 2, 1`, exact compression thresholds `(9, 6, 3, 1)` for subset sizes `k = 2, 3, 4, 5`, exact extension thresholds `(3, 4, 7, 7)` for subset sizes `s = 1, 2, 3, 4`, and exact avoiding thresholds `(2, 1, 6, 3, 7)` for states `0, 1, 2, 3, 4`.",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "e7e0c993ae800221e6c055750df300249f882983e225e582a7c5b7c329039fe6",
+      "nonvacuous_witness": ""
     },
     {
       "claim_id": "C86",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "On `kari6DFA` (`n = 6`, binary), exact compression thresholds `(11, 8, 6, 3, 1)` for subset sizes `k = 2, 3, 4, 5, 6`, exact extension thresholds `(4, 4, 7, 8, 8)` for subset sizes `s = 1, 2, 3, 4, 5`, and exact avoiding thresholds `(7, 8, 6, 3, 1, 2)` for states `0, 1, 2, 3, 4, 5` (complementing `kari6_corank_profile` and `kari6_exact_rt` in `[C67]`–`[C69]`).",
+      "id": "C86",
       "lean_theorem": "CernyAutomata.kari6_comp_ext_avoid_profile",
-      "lean_statement_sha256": "e10f68a2c80b180a895ebbe08c871411e997f8419b4e049fcfa7fbbacff57c78",
-      "nonvacuous_witness": "",
+      "role": "Theorem 3(3), direct main",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "On `kari6DFA` (`n = 6`, binary), exact compression thresholds `(11, 8, 6, 3, 1)` for subset sizes `k = 2, 3, 4, 5, 6`, exact extension thresholds `(4, 4, 7, 8, 8)` for subset sizes `s = 1, 2, 3, 4, 5`, and exact avoiding thresholds `(7, 8, 6, 3, 1, 2)` for states `0, 1, 2, 3, 4, 5` (complementing `kari6_corank_profile` and `kari6_exact_rt` in `[C67]`–`[C69]`).",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "lean_statement_sha256": "e10f68a2c80b180a895ebbe08c871411e997f8419b4e049fcfa7fbbacff57c78",
+      "nonvacuous_witness": ""
     },
     {
-      "claim_id": "E1",
-      "is_main": false,
-      "role": "outside_lean_barrier",
-      "informal_statement": "Szykuła's (2018) Lemma 2 (`C75`) and the entire DFA-to-corank-profile construction (`C76`–`C78`, including singleton-fiber antecedents, odd endpoint, parity-bin grouping, `T = S`, composition, telescoping, the unshaved small-`n` Frankl bound, and Pin's `-1` saving) are proved in pure-kernel Lean 4. Only two atomic external published theorems remain outside Mathlib `v4.35.0`: `FranklSubsetCompBound` (Frankl 1982 skew set-pair theorem via exterior algebra `⋀^2`), which is the **sole** external input for `as24_sinkfree_dfa_bound_ge_159` (`C77`, for `n ≥ 159`) and `as24_dfa_bound_all_n` (`C78`, for all `n ≥ 1`), and `PinRank3Bound` (Pin 1983 / Klyachko–Rystsov–Spivak 1987 `λ_3 ≤ 9` for `n ≥ 4`), used **solely** in `pin_frankl_dfa_bound` (`C76`) (`../BARRIERS.md` §1).",
-      "lean_theorem": "",
-      "lean_statement_sha256": "",
-      "nonvacuous_witness": "",
-      "fidelity": "unformalized",
-      "counts_as_lean": false,
-      "outside_lean_class": "external_literature_not_in_mathlib",
-      "outside_lean_barrier": "The DFA bounds use the external Frankl subset compression proposition. The sharper Pin–Frankl comparison also uses the external short corank-three word proposition."
+      "claim_id": "C87",
+      "id": "C87",
+      "lean_theorem": "CernyAutomata.frankl_subset_comp_bound",
+      "role": "unconditional main (formalized literature theorem: Frankl 1982 / Pin subset-compression bound, synchronizing-DFA form)",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "For any finite state type `Q` with `[DecidableEq Q]`, any alphabet `α`, and any `A : DFA Q α` satisfying `IsSynchronizing A`, `FranklSubsetCompBound A` (every subset `S : Finset Q` with `2 ≤ S.card` admits a compressing word `w : List α` with `w.length ≤ (Fintype.card Q - S.card + 1) * (Fintype.card Q - S.card + 2) / 2` and `IsCompWord A S w`, proved unconditionally in pure-kernel Lean 4 via elementary alternating-polynomial skew Bollobás over `ℚ`).",
+      "fidelity": "exact",
+      "lean_statement_sha256": "fe2769ca2fe381659afe4c66c1b7c0167ab6bc173c026aac58db8daf65829cd1",
+      "nonvacuous_witness": "CernyAutomata.frankl_subset_comp_bound_nonvacuous"
+    },
+    {
+      "claim_id": "C88",
+      "id": "C88",
+      "lean_theorem": "CernyAutomata.as24_sinkfree_dfa_bound_ge_159_unconditional",
+      "role": "unconditional main (sink-free regime n ≥ 159; implied by C89)",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "For any finite state type `Q` with `[DecidableEq Q]` and `159 ≤ Fintype.card Q`, any alphabet `α`, and any `A : DFA Q α` satisfying `IsSynchronizing A` and `IsSinkFree A`, `HasResetThresholdAtMost A (as24ClosedPoly (Fintype.card Q))` (zero external hypotheses).",
+      "fidelity": "exact",
+      "lean_statement_sha256": "6edfc0c56132b934daf751c227e0f28fe3cce23caa0f1f3d7d2e402799134105",
+      "nonvacuous_witness": "CernyAutomata.as24_sinkfree_dfa_bound_ge_159_unconditional_nonvacuous"
+    },
+    {
+      "claim_id": "C89",
+      "id": "C89",
+      "lean_theorem": "CernyAutomata.as24_dfa_bound_all_n_unconditional",
+      "role": "unconditional main (headline DFA-level universal cubic bound)",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "For any finite state type `Q` with `[DecidableEq Q]` and `1 ≤ Fintype.card Q`, any alphabet `α`, and any `A : DFA Q α` satisfying `IsSynchronizing A`, `HasResetThresholdAtMost A (as24ClosedPoly (Fintype.card Q))` (unconditional DFA-level universal cubic bound across all synchronizing DFAs for all `n ≥ 1`, zero external hypotheses).",
+      "fidelity": "exact",
+      "lean_statement_sha256": "fae254870cc7e80d4964b30dace154cc6cbbb6c0081bbeb533418b1c51e7f440",
+      "nonvacuous_witness": "CernyAutomata.as24_dfa_bound_all_n_unconditional_nonvacuous"
+    },
+    {
+      "claim_id": "C90",
+      "id": "C90",
+      "lean_theorem": "CernyAutomata.pin_rank3_bound",
+      "role": "unconditional main (formalized literature theorem: Pin 1983 corank-3 bound via de Bondt, synchronizing-DFA form)",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "For any finite state type `Q` with `[DecidableEq Q]`, any alphabet `α`, and any `A : DFA Q α` satisfying `IsSynchronizing A`, `PinRank3Bound A` (whenever `4 ≤ Fintype.card Q`, there exists `w : List α` with `w.length ≤ 9` and `(imgSet A w Finset.univ).card ≤ Fintype.card Q - 3`, proved unconditionally in pure-kernel Lean 4 following de Bondt `arXiv:1811.11660v3`).",
+      "fidelity": "exact",
+      "lean_statement_sha256": "f5ebcdd255501174d7ced7ef1615293d346246683e9490d2ebf0d3518671ed1c",
+      "nonvacuous_witness": "CernyAutomata.pin_rank3_bound_nonvacuous"
+    },
+    {
+      "claim_id": "C91",
+      "id": "C91",
+      "lean_theorem": "CernyAutomata.pin_frankl_dfa_bound_unconditional",
+      "role": "unconditional main (DFA-level Pin–Frankl bound)",
+      "counts_as_lean": true,
+      "is_main": true,
+      "informal_statement": "For any finite state type `Q` with `[DecidableEq Q]` and `1 ≤ Fintype.card Q`, any alphabet `α`, and any `A : DFA Q α` satisfying `IsSynchronizing A`, `HasResetThresholdAtMost A (pinFrankl (Fintype.card Q))` (unconditional DFA-level Pin–Frankl cubic bound across all synchronizing DFAs for all `n ≥ 1`, zero external hypotheses).",
+      "fidelity": "exact",
+      "lean_statement_sha256": "1366bf16d7fbb916976a8d4fb1b35363a0f3cbe51413c94e619e73863731821a",
+      "nonvacuous_witness": "CernyAutomata.pin_frankl_dfa_bound_unconditional_nonvacuous"
     },
     {
       "claim_id": "E2",
-      "is_main": false,
-      "role": "outside_lean_barrier",
-      "informal_statement": "Exact `Fraction` coupled Shitov LP solves (`n ≤ 40`, crossing Pin–Frankl at `15/25`) and discrete Abel-summation / telescoping crossover scans across `n ≤ 1101` (`42/58`, `100/128`, Szykuła Lemma 10 `361/415`) exceed pure-kernel Lean reduction scale without `native_decide` and remain deterministic zero-float Python certificates while all closed-form polynomial crossovers (`159`, `724`, `1101`) and the `n = 1000` un-capped dual refutation are proved in Lean 4 (`../BARRIERS.md` §2.1).",
+      "id": "E2",
       "lean_theorem": "",
+      "role": "outside-Lean compute-scale barrier (headline row 5, reported external Python computation (not included in this standalone package))",
+      "counts_as_lean": false,
+      "is_main": true,
+      "informal_statement": "Exact `Fraction` coupled Shitov LP solves (`n ≤ 40`, crossing Pin–Frankl at `15/25`) and discrete Abel-summation / telescoping crossover scans across `n ≤ 1101` (`42/58`, `100/128`, Szykuła Lemma 10 `361/415`) exceed pure-kernel Lean reduction scale without `native_decide` and remain deterministic zero-float Python certificates while all closed-form polynomial crossovers (`159`, `724`, `1101`) and the `n = 1000` un-capped dual refutation are proved in Lean 4 (`BARRIERS.md` §2.1).",
+      "fidelity": "unformalized",
       "lean_statement_sha256": "",
       "nonvacuous_witness": "",
-      "fidelity": "unformalized",
-      "counts_as_lean": false,
-      "outside_lean_class": "external_compute_scale",
-      "outside_lean_barrier": "Exact rational LP certificates through 40 and discrete telescoping and Lemma 10 scans through 1101 remain outside the kernel."
+      "outside_lean_class": "external_compute_scale"
     },
     {
       "claim_id": "E3",
-      "is_main": false,
-      "role": "outside_lean_barrier",
-      "informal_statement": "Canonical `S_n × S_2` isomorphism classification and subset-BFS across `10,180` strongly connected synchronizing binary DFAs at `n = 5` (OEIS `A245686`; `10,599` cumulative for `n ≤ 5`, vs. `10,701` strongly connected classes at `n = 5` without requiring synchronization), `4,129` binary Eulerian synchronizing DFAs at `n = 6` (`4,549` cumulative for `n ≤ 6`, replayed in `paper/recompute.py`; the `n = 7` count `59,273` is reported in the manuscript outside `paper/recompute.py`, while `martyugin7Witness` is certified in Lean 4), and `34,265` general binary synchronizing classes at `n = 5` (OEIS `A230401`; `35,436` cumulative for `n ≤ 5`) exceed pure-kernel Lean reduction scale and remain deterministic integer Python certificates while the individual finite DFA witnesses `eul4Witness1`, `eul4Witness2`, `tern3AvoidWitness`, `eul6Witness`, and `martyugin7Witness` have certified exact thresholds in Lean 4 (class-wide optimality for those Eulerian and avoiding classes is established only in the external censuses above, not in Lean; `../BARRIERS.md` §2.2).",
+      "id": "E3",
       "lean_theorem": "",
+      "role": "outside-Lean compute-scale barrier (headline row 16, reported external Python computation (not included in this standalone package))",
+      "counts_as_lean": false,
+      "is_main": true,
+      "informal_statement": "Canonical `S_n × S_2` isomorphism classification and subset-BFS across `10,180` strongly connected synchronizing binary DFAs at `n = 5` (OEIS `A245686`; `10,599` cumulative for `n ≤ 5`, vs. `10,701` strongly connected classes at `n = 5` without requiring synchronization), `4,129` binary Eulerian synchronizing DFAs at `n = 6` (`4,549` cumulative for `n ≤ 6`, replayed in the companion verification archive; the `n = 7` count `59,273` is reported in the manuscript outside the paper replay script, while `martyugin7Witness` is certified in Lean 4), and `34,265` general binary synchronizing classes at `n = 5` (OEIS `A230401`; `35,436` cumulative for `n ≤ 5`) exceed pure-kernel Lean reduction scale and remain reported external Python computations (not included in this standalone package) while the individual finite DFA witnesses `eul4Witness1`, `eul4Witness2`, `tern3AvoidWitness`, `eul6Witness`, and `martyugin7Witness` have certified exact thresholds in Lean 4 (class-wide optimality for those Eulerian and avoiding classes is established only in the external censuses above, not in Lean; `BARRIERS.md` §2.2).",
+      "fidelity": "unformalized",
       "lean_statement_sha256": "",
       "nonvacuous_witness": "",
-      "fidelity": "unformalized",
-      "counts_as_lean": false,
-      "outside_lean_class": "external_compute_scale",
-      "outside_lean_barrier": "Canonical orbit enumeration and subset BFS for strongly connected avoiding and general binary synchronizing classes through five states, and binary Eulerian synchronizing classes through six."
+      "outside_lean_class": "external_compute_scale"
     },
     {
       "claim_id": "E4",
-      "is_main": false,
-      "role": "outside_lean_barrier",
-      "informal_statement": "While the 3-state nonempty reduced action-set orbit total `11,193,343 = ((2^26 - 1) + 3(2^14 - 1) + 2(2^10 - 1)) / 6` is an elementary Burnside count, exhaustively classifying the synchronization status and full reset-threshold distribution across all `11,193,343` orbits at `n = 3` (`44` nonsynchronizing; synchronizing histogram `1: 9,793,024`, `2: 1,399,900`, `3: 360`, `4: 15`, `4` irreducible `rt = 4` cores) and the exhaustive upper tail `rt ≥ 8` at `n = 4` (`12` reduced classes at `rt = 9` with `4` irreducible cores, `447` at `rt = 8` with `26` irreducible cores; no histogram below `rt = 8`) remain deterministic Python certificates in `evidence/pod/theoretician/m1_verify.py` and `m1_receipt.json` (with the `n = 3` orbit total and `n = 4` tail counts `12`/`447` checked in `paper/recompute.py`, reproducing Don–Zantema–de Bondt's published small-state spectra). All eight sporadic extremal DFA profiles (`B_3`, `T_{3,1}`, `T_{3,2}`, `CPR_4`, `T_{4,1}`, `T_{4,2}`, `R_5`, `K_6`: exact `rt`, rank, `c_max`, `e_max`, and avoiding thresholds) are proved in pure-kernel Lean 4 (`../BARRIERS.md` §2.3).",
+      "id": "E4",
       "lean_theorem": "",
+      "role": "outside-Lean compute-scale barrier (headline row 15, reported external Python computation (not included in this standalone package))",
+      "counts_as_lean": false,
+      "is_main": true,
+      "informal_statement": "While the 3-state nonempty reduced action-set orbit total `11,193,343 = ((2^26 - 1) + 3(2^14 - 1) + 2(2^10 - 1)) / 6` is an elementary Burnside count, exhaustively classifying the synchronization status and full reset-threshold distribution across all `11,193,343` orbits at `n = 3` (`44` nonsynchronizing; synchronizing histogram `1: 9,793,024`, `2: 1,399,900`, `3: 360`, `4: 15`, `4` irreducible `rt = 4` cores) and the exhaustive upper tail `rt ≥ 8` at `n = 4` (`12` reduced classes at `rt = 9` with `4` irreducible cores, `447` at `rt = 8` with `26` irreducible cores; no histogram below `rt = 8`) remain reported external Python computations (not included in this standalone package) in the companion verification archive (`https://mathdiscoveries.org/results/cerny-synchronizing-automata`, with the `n = 3` orbit total and `n = 4` tail counts `12`/`447` checked in the companion replay bundle, reproducing Don–Zantema–de Bondt's published small-state spectra). Exact profiles for eight named sporadic extremal DFA examples (`B_3`, `T_{3,1}`, `T_{3,2}`, `CPR_4`, `T_{4,1}`, `T_{4,2}`, `R_5`, `K_6`: exact `rt`, rank, `c_max`, `e_max`, and avoiding thresholds; completeness of this eight-example selection is not established in Lean) are proved in pure-kernel Lean 4 (`BARRIERS.md` §2.3).",
+      "fidelity": "unformalized",
       "lean_statement_sha256": "",
       "nonvacuous_witness": "",
-      "fidelity": "unformalized",
-      "counts_as_lean": false,
-      "outside_lean_class": "external_compute_scale",
-      "outside_lean_barrier": "The arbitrary-alphabet classifier and its receipt give the full three-state reset-threshold distribution and the exhaustive four-state upper tail at rt ≥ 8. The four-state receipt has no histogram below 8."
+      "outside_lean_class": "external_compute_scale"
     },
     {
       "claim_id": "E5",
-      "is_main": false,
-      "role": "outside_lean_barrier",
-      "informal_statement": "Full orbit-class multiplicity distributions for synchronizing binary sink automata (`n ≤ 5` and `n = 6`) remain outside both pure-kernel Lean 4 and `paper/recompute.py` (at lines 402–404, `paper/recompute.py` verifies only the four maxima `1, 3, 6, 9` for `n = 2..5` and the single `n = 6` witness `sink6Witness` with `rt = 13`, all five of which are proved unconditionally in pure-kernel Lean 4 via `C66` and `C70`–`C74`), while the circular, orientable, and order-monotonic comparison curves in `paper/figures/make_figures.py` (`n = 2..10`) are finite evaluations of published literature upper-bound formulas (`(n - 1)^2` and `n - 1`), not empirical Python census certificates; Rystsov's general `n(n - 1)/2` theorem, `RystsovSinkDFA`, `sink5Witness`, `sink6Witness`, and all four universal binary sink maxima `1, 3, 6, 9` for `n = 2, 3, 4, 5` (`binary_sink2_max_reset_threshold_eq_1`, `binary_sink3_max_reset_threshold_eq_3`, `binary_sink4_max_reset_threshold_eq_6`, `binary_sink5_reset_threshold_le_9`, `binary_sink5_max_reset_threshold_eq_9`) are proved in pure-kernel Lean 4 (`../BARRIERS.md` §2.4).",
+      "id": "E5",
       "lean_theorem": "",
+      "role": "outside-Lean compute-scale barrier (headline row 16; sink orbit multiplicities and published-formula comparison curves)",
+      "counts_as_lean": false,
+      "is_main": true,
+      "informal_statement": "Full orbit-class multiplicity distributions for synchronizing binary sink automata (`n ≤ 5` and `n = 6`) remain outside both pure-kernel Lean 4 and the companion paper replay script (which verifies only the four maxima `1, 3, 6, 9` for `n = 2..5` and the single `n = 6` witness `sink6Witness` with `rt = 13`, all five of which are proved unconditionally in pure-kernel Lean 4 via `C66` and `C70`–`C74`), while the circular, orientable, and order-monotonic comparison curves in the companion paper figures (`n = 2..10`) are finite evaluations of published literature upper-bound formulas (`(n - 1)^2` and `n - 1`), not empirical Python census certificates; Rystsov's general `n(n - 1)/2` theorem, `RystsovSinkDFA`, `sink5Witness`, `sink6Witness`, and all four universal binary sink maxima `1, 3, 6, 9` for `n = 2, 3, 4, 5` (`binary_sink2_max_reset_threshold_eq_1`, `binary_sink3_max_reset_threshold_eq_3`, `binary_sink4_max_reset_threshold_eq_6`, `binary_sink5_reset_threshold_le_9`, `binary_sink5_max_reset_threshold_eq_9`) are proved in pure-kernel Lean 4 (`BARRIERS.md` §2.4).",
+      "fidelity": "unformalized",
       "lean_statement_sha256": "",
       "nonvacuous_witness": "",
-      "fidelity": "unformalized",
-      "counts_as_lean": false,
-      "outside_lean_class": "external_compute_scale",
-      "outside_lean_barrier": "Full binary sink orbit-class multiplicities through six states remain outside both pure-kernel Lean 4 and paper/recompute.py. The circular, orientable and order-monotonic comparison curves use published upper bounds."
+      "outside_lean_class": "external_compute_scale"
     }
   ],
+  "external_hypotheses": [],
   "footgun_signoffs": [
     {
-      "kind": "junk_value_api",
       "declaration": "<anonymous>",
-      "justification": "Challenge line 270 decides the same conjunction as instDecidableIsPow2Ge4. The base is 2 and n ≥ 4 on every accepting input. At n = 0 the total log is 0 and the first conjunct is false."
+      "kind": "junk_value_api",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Decidability instance for isPow2Ge4; the 4 <= n conjunct guards Nat.log 2 n away from 0."
     },
     {
-      "kind": "modulo_operator",
       "declaration": "CernyAutomata.CernyDFA",
-      "justification": "The cyclic letter reduces q+1 modulo n. The constructor requires n ≥ 2, including the last-state wrap to zero."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CernyAutomata.FranklSubsetCompBound",
-      "justification": "The two consecutive factors for deficit |Q|−|S| have even product. The natural divisor is 2."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CernyAutomata.FranklSubsetCompBound",
-      "justification": "S is a finite subset of the entire finite state type, so |S| ≤ |Q| before either deficit is formed."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CernyAutomata.PinRank3Bound",
-      "justification": "The implication requires |Q| ≥ 4 before any use of |Q|−3."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CernyAutomata.RystsovSinkDFA",
-      "justification": "The alphabet has n−1 letters and n ≥ 2, so at least letter zero exists."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CernyAutomata.SinkFreeCorankProfile",
-      "justification": "Both triangular caps and the midpoint use the fixed divisor 2. Only the midpoint can discard a remainder."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CernyAutomata.SinkFreeCorankProfile",
-      "justification": "At n ≤ 1 the range j < n−1 is empty. In an active bin t ≥ 1 ensures 2t−1 is positive."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CernyAutomata.SinkFreeCorankProfile.mk",
-      "justification": "The constructor takes the triangular gap cap and the parity-bin field with midpoint floor((n−1)/2). All divisors are 2."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CernyAutomata.SinkFreeCorankProfile.mk",
-      "justification": "The constructor permits n = 0 with empty positive-index ranges. Its bin endpoints subtract one only at t ≥ 1."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CernyAutomata.SinkFreeCorankProfile.mk.inj",
-      "justification": "Constructor injectivity inherits the displayed field types. Their consecutive-factor quotient is integral and their midpoint is a floor, both over 2."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CernyAutomata.SinkFreeCorankProfile.mk.inj",
-      "justification": "The inherited fields use saturated n−1 for an empty small-n interval and 2t−1 only within 1 ≤ t ≤ r."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CernyAutomata.SinkFreeCorankProfile.mk.injEq",
-      "justification": "Equality of constructor applications includes the record fields with the same half-triangle and floored midpoint, each with positive divisor 2."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CernyAutomata.SinkFreeCorankProfile.mk.injEq",
-      "justification": "The constructor equality principle inherits the explicit natural ranges. For n ≤ 1 there is no active positive index, and live bins have t ≥ 1."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CernyAutomata.SinkFreeCorankProfile.rec",
-      "justification": "The recursor's constructor case receives the same two divided expressions as fields, each with fixed natural divisor 2."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CernyAutomata.SinkFreeCorankProfile.rec",
-      "justification": "The motive's constructor case ranges over the record at arbitrary n. The n−1 limit can be zero and the summation guard t ≥ 1 protects 2t−1."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CernyAutomata.SinkFreeCorankProfile.totalReset",
-      "justification": "The range is empty at n = 0 and n = 1. The reset bound on arbitrary profiles uses n ≥ 159."
-    },
-    {
       "kind": "modulo_operator",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Modulo is the intended cyclic successor on Fin n (rotation letter of the automaton); n >= 2 or n >= 3 is a parameter guard."
+    },
+    {
+      "declaration": "CernyAutomata.FranklSubsetCompBound",
+      "kind": "division_operator",
+      "status": "benign",
+      "blocking": false,
+      "justification": "(m + 1)(m + 2) is a product of consecutive integers, so the division by 2 is exact; this is the published Frankl bound."
+    },
+    {
+      "declaration": "CernyAutomata.FranklSubsetCompBound",
+      "kind": "nat_truncating_sub",
+      "status": "benign",
+      "blocking": false,
+      "justification": "card Q - |S| is non-negative because S is a subset of Q."
+    },
+    {
+      "declaration": "CernyAutomata.PinRank3Bound",
+      "kind": "nat_truncating_sub",
+      "status": "benign",
+      "blocking": false,
+      "justification": "card Q - 3 is under the hypothesis card Q >= 4, so it is exact."
+    },
+    {
+      "declaration": "CernyAutomata.RystsovSinkDFA",
+      "kind": "nat_truncating_sub",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Alphabet Fin (n - 1) with hn : 2 <= n has n - 1 >= 1 letters; exact."
+    },
+    {
+      "declaration": "CernyAutomata.SinkFreeCorankProfile",
+      "kind": "division_operator",
+      "status": "benign",
+      "blocking": false,
+      "justification": "(j + 1)(j + 2)/2 is exact (consecutive product); this is the Frankl per-step bound."
+    },
+    {
+      "declaration": "CernyAutomata.SinkFreeCorankProfile",
+      "kind": "nat_truncating_sub",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Auto-generated structure API inheriting the field constraints of SinkFreeCorankProfile; the n - 1 range bound and (j + 1)(j + 2)/2 Frankl step are intended and exact."
+    },
+    {
+      "declaration": "CernyAutomata.SinkFreeCorankProfile.mk",
+      "kind": "division_operator",
+      "status": "benign",
+      "blocking": false,
+      "justification": "(j + 1)(j + 2)/2 is exact (consecutive product); this is the Frankl per-step bound."
+    },
+    {
+      "declaration": "CernyAutomata.SinkFreeCorankProfile.mk",
+      "kind": "nat_truncating_sub",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Auto-generated structure API inheriting the field constraints of SinkFreeCorankProfile; the n - 1 range bound and (j + 1)(j + 2)/2 Frankl step are intended and exact."
+    },
+    {
+      "declaration": "CernyAutomata.SinkFreeCorankProfile.mk.inj",
+      "kind": "division_operator",
+      "status": "benign",
+      "blocking": false,
+      "justification": "(j + 1)(j + 2)/2 is exact (consecutive product); this is the Frankl per-step bound."
+    },
+    {
+      "declaration": "CernyAutomata.SinkFreeCorankProfile.mk.inj",
+      "kind": "nat_truncating_sub",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Auto-generated structure API inheriting the field constraints of SinkFreeCorankProfile; the n - 1 range bound and (j + 1)(j + 2)/2 Frankl step are intended and exact."
+    },
+    {
+      "declaration": "CernyAutomata.SinkFreeCorankProfile.mk.injEq",
+      "kind": "division_operator",
+      "status": "benign",
+      "blocking": false,
+      "justification": "(j + 1)(j + 2)/2 is exact (consecutive product); this is the Frankl per-step bound."
+    },
+    {
+      "declaration": "CernyAutomata.SinkFreeCorankProfile.mk.injEq",
+      "kind": "nat_truncating_sub",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Auto-generated structure API inheriting the field constraints of SinkFreeCorankProfile; the n - 1 range bound and (j + 1)(j + 2)/2 Frankl step are intended and exact."
+    },
+    {
+      "declaration": "CernyAutomata.SinkFreeCorankProfile.rec",
+      "kind": "division_operator",
+      "status": "benign",
+      "blocking": false,
+      "justification": "(j + 1)(j + 2)/2 is exact (consecutive product); this is the Frankl per-step bound."
+    },
+    {
+      "declaration": "CernyAutomata.SinkFreeCorankProfile.rec",
+      "kind": "nat_truncating_sub",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Auto-generated structure API inheriting the field constraints of SinkFreeCorankProfile; the n - 1 range bound and (j + 1)(j + 2)/2 Frankl step are intended and exact."
+    },
+    {
+      "declaration": "CernyAutomata.SinkFreeCorankProfile.totalReset",
+      "kind": "nat_truncating_sub",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Auto-generated structure API inheriting the field constraints of SinkFreeCorankProfile; the n - 1 range bound and (j + 1)(j + 2)/2 Frankl step are intended and exact."
+    },
+    {
       "declaration": "CernyAutomata.WielandtDFA",
-      "justification": "The cyclic transition has positive modulus because this family is defined only at n ≥ 3."
+      "kind": "modulo_operator",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Modulo is the intended cyclic successor on Fin n (rotation letter of the automaton); n >= 2 or n >= 3 is a parameter guard."
     },
     {
-      "kind": "division_operator",
       "declaration": "CernyAutomata.as24ClosedPoly",
-      "justification": "Natural division by 249615 implements the intended floor for a nonnegative numerator, including its value zero."
+      "kind": "division_operator",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Floor of (41285 n^3 + 49923 n^2)/249615, which equals floor(shitovConst n^3 + n^2/5) exactly; the floor is intended."
     },
     {
-      "kind": "division_operator",
       "declaration": "CernyAutomata.as24ClosedRat",
-      "justification": "One fifth is rational with positive denominator 5. The state count is cast before the powers."
+      "kind": "division_operator",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Division is intended: on Nat it is the floor of an exactly specified closed form (matching the informal floor), and on Q it is exact field division of nonzero literal denominators."
     },
     {
-      "kind": "division_operator",
       "declaration": "CernyAutomata.as24_refute_one_sixth_at_1000",
-      "justification": "The natural quotient uses divisor 258 and floors 125000/258 to 484. The other displayed floor acts on the separate rational dual."
-    },
-    {
       "kind": "division_operator",
-      "declaration": "CernyAutomata.as24_theorem_1_2_all_n",
-      "justification": "The triangular clause uses fixed divisor 2 on an even product."
+      "status": "benign",
+      "blocking": false,
+      "justification": "125 * 1000 / 258 = 484 is an explicit Nat floor stated as part of the theorem; intended."
     },
     {
+      "declaration": "CernyAutomata.as24_theorem_1_2_all_n",
+      "kind": "division_operator",
+      "status": "benign",
+      "blocking": false,
+      "justification": "n(n - 1)/2 is exact (even product); as24ClosedPoly floor is intended."
+    },
+    {
+      "declaration": "CernyAutomata.as24_theorem_1_2_all_n",
       "kind": "nat_truncating_sub",
-      "declaration": "CernyAutomata.as24_theorem_1_2_all_n",
-      "justification": "Only the triangular clause forms n−1 explicitly and its quantifier starts at n = 2."
+      "status": "benign",
+      "blocking": false,
+      "justification": "Natural-number subtraction is guarded: every use is under a hypothesis (n >= 2, 3, 4 or 5, k <= n, |S| <= card Q, or m >= 2) that keeps the minuend at least the subtrahend wherever the value matters, so truncation never changes the meaning."
     },
     {
+      "declaration": "CernyAutomata.avoidingBound",
       "kind": "junk_value_api",
-      "declaration": "CernyAutomata.avoidingBound",
-      "justification": "The bound uses floor log base two at n−3. Applications start at n = 4, hence the argument is ≥ 1. The total definition uses log 0 = 0 below that range."
+      "status": "benign",
+      "blocking": false,
+      "justification": "Nat.log 2 (n - 3) is positive-argument for n >= 4, the guard used by every compared statement mentioning avoidingBound."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.avoidingBound",
-      "justification": "On n ≥ 4 the differences n−2, n−1 and n−3 are nonnegative and floor(log₂(n−3)) ≤ n−3. At n = 0,1,2,3 the total bound is 2,2,2,4 respectively."
+      "kind": "nat_truncating_sub",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Natural-number subtraction is guarded: every use is under a hypothesis (n >= 2, 3, 4 or 5, k <= n, |S| <= card Q, or m >= 2) that keeps the minuend at least the subtrahend wherever the value matters, so truncation never changes the meaning."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.avoidingBound_eq_sum",
-      "justification": "Here n ≥ 4 and 2 ≤ j < n−1, so the interval endpoint is valid and ceil(log₂ j) ≤ j ≤ n."
+      "kind": "nat_truncating_sub",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Natural-number subtraction is guarded: every use is under a hypothesis (n >= 2, 3, 4 or 5, k <= n, |S| <= card Q, or m >= 2) that keeps the minuend at least the subtrahend wherever the value matters, so truncation never changes the meaning."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.avoidingBound_lt_szykula",
-      "justification": "Both factors n−1 and n−2 are evaluated only for n ≥ 5."
+      "kind": "nat_truncating_sub",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Natural-number subtraction is guarded: every use is under a hypothesis (n >= 2, 3, 4 or 5, k <= n, |S| <= card Q, or m >= 2) that keeps the minuend at least the subtrahend wherever the value matters, so truncation never changes the meaning."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.card_nonzero_zeroOne_in_submodule_le",
-      "justification": "Even at rational dimension zero the natural power of two is at least one before the decrement."
+      "kind": "nat_truncating_sub",
+      "status": "benign",
+      "blocking": false,
+      "justification": "2^d - 1 with 2^d >= 1 is exact."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.cerny_rank_wall_barrier",
-      "justification": "The comparison assumes n ≥ 4 and the inclusive sum only uses subset sizes k ≥ 2."
+      "kind": "nat_truncating_sub",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Under 4 <= n, (n - 1)^2 is exact."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.cerny_upper_bound",
-      "justification": "The family starts at n = 2 and the quadratic uses the ordinary nonnegative difference n−1."
+      "kind": "nat_truncating_sub",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Under hn : 2 <= n, (n - 1)^2 is exact."
     },
     {
-      "kind": "division_operator",
       "declaration": "CernyAutomata.cmaxCerny",
-      "justification": "The compression theorems use 2 ≤ k ≤ n. The definition also gives zero at k = 0 by Lean's total natural division."
+      "kind": "division_operator",
+      "status": "benign",
+      "blocking": false,
+      "justification": "n / k is the intended floor in the published c_max formula, used only under 2 <= k <= n."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.cmaxCerny",
-      "justification": "For 2 ≤ k ≤ n, k(floor(n/k)+1) ≤ n+k ≤ 2n. The natural expression outside this range is explicitly saturated."
+      "kind": "nat_truncating_sub",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Natural-number subtraction is guarded: every use is under a hypothesis (n >= 2, 3, 4 or 5, k <= n, |S| <= card Q, or m >= 2) that keeps the minuend at least the subtrahend wherever the value matters, so truncation never changes the meaning."
     },
     {
-      "kind": "division_operator",
       "declaration": "CernyAutomata.cmaxCerny_sub_cmaxWielandt",
-      "justification": "Both bounds 2 ≤ k and k ≤ n apply, so the floor quotient is defined with positive divisor k."
+      "kind": "division_operator",
+      "status": "benign",
+      "blocking": false,
+      "justification": "n / k is the intended floor; n / k - 1 >= 0 under k <= n."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.cmaxCerny_sub_cmaxWielandt",
-      "justification": "On this domain floor(n/k) ≥ 1, including the case n=k where the correction vanishes."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CernyAutomata.cmaxCerny_two",
-      "justification": "The explicit divisor is 2 and the triangular product of adjacent naturals is even."
-    },
-    {
       "kind": "nat_truncating_sub",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Natural-number subtraction is guarded: every use is under a hypothesis (n >= 2, 3, 4 or 5, k <= n, |S| <= card Q, or m >= 2) that keeps the minuend at least the subtrahend wherever the value matters, so truncation never changes the meaning."
+    },
+    {
       "declaration": "CernyAutomata.cmaxCerny_two",
-      "justification": "The pair formula starts at n = 2 and n−1 is positive."
-    },
-    {
       "kind": "division_operator",
-      "declaration": "CernyAutomata.cmaxWielandt",
-      "justification": "The admissible compression sizes all have k ≥ 2. At k = 0 the unrestricted definition returns 1 from the final addition."
+      "status": "benign",
+      "blocking": false,
+      "justification": "n(n - 1) is even, so the division by 2 is exact."
     },
     {
+      "declaration": "CernyAutomata.cmaxCerny_two",
       "kind": "nat_truncating_sub",
-      "declaration": "CernyAutomata.cmaxWielandt",
-      "justification": "On k ≤ n with k ≥ 2, k(floor(n/k)+1) ≤ n+k ≤ 2n. Outside that interval natural saturation is part of the definition."
+      "status": "benign",
+      "blocking": false,
+      "justification": "Natural-number subtraction is guarded: every use is under a hypothesis (n >= 2, 3, 4 or 5, k <= n, |S| <= card Q, or m >= 2) that keeps the minuend at least the subtrahend wherever the value matters, so truncation never changes the meaning."
     },
     {
-      "kind": "junk_value_api",
+      "declaration": "CernyAutomata.cmaxWielandt",
+      "kind": "division_operator",
+      "status": "benign",
+      "blocking": false,
+      "justification": "n / k is the intended floor in the published c_max formula, used only under 2 <= k <= n."
+    },
+    {
+      "declaration": "CernyAutomata.cmaxWielandt",
+      "kind": "nat_truncating_sub",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Natural-number subtraction is guarded: every use is under a hypothesis (n >= 2, 3, 4 or 5, k <= n, |S| <= card Q, or m >= 2) that keeps the minuend at least the subtrahend wherever the value matters, so truncation never changes the meaning."
+    },
+    {
       "declaration": "CernyAutomata.cor2A_dim_norm0_ge",
-      "justification": "The base is 2 and |ℱ|+1 ≥ 1, including the empty family where the logarithm is zero."
+      "kind": "junk_value_api",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Nat.log 2 (card + 1) has argument >= 1; it is the intended floor(log2)."
     },
     {
-      "kind": "division_operator",
       "declaration": "CernyAutomata.cubicEnvelope",
-      "justification": "The envelope and its local h use rational denominators 48, 6 and 2, all positive for arbitrary x,g."
+      "kind": "division_operator",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Division is intended: on Nat it is the floor of an exactly specified closed form (matching the informal floor), and on Q it is exact field division of nonzero literal denominators."
     },
     {
-      "kind": "division_operator",
       "declaration": "CernyAutomata.cubicEnvelope_sos_identity",
-      "justification": "The SOS identity divides by the rational constants 6 and 129, independently of x."
-    },
-    {
       "kind": "division_operator",
-      "declaration": "CernyAutomata.dualUpperBound",
-      "justification": "The midpoint floors a natural quotient by 2. The other explicit divisions are rational by 2 or 6."
+      "status": "benign",
+      "blocking": false,
+      "justification": "Division is intended: on Nat it is the floor of an exactly specified closed form (matching the informal floor), and on Q it is exact field division of nonzero literal denominators."
     },
     {
+      "declaration": "CernyAutomata.dualUpperBound",
+      "kind": "division_operator",
+      "status": "benign",
+      "blocking": false,
+      "justification": "m := (n - 1)/2 is the intended Nat floor; remaining division is exact Q division; used only at n = 1000."
+    },
+    {
+      "declaration": "CernyAutomata.dualUpperBound",
       "kind": "nat_truncating_sub",
-      "declaration": "CernyAutomata.dualUpperBound",
-      "justification": "The n−1 and m−γ differences are natural before casting. At the C24 specialization m=499 and γ=484. Later differences in the dual are signed rationals."
+      "status": "benign",
+      "blocking": false,
+      "justification": "m := (n - 1)/2 is used only at the ground instance n = 1000."
     },
     {
+      "declaration": "CernyAutomata.eulerianBound",
       "kind": "junk_value_api",
-      "declaration": "CernyAutomata.eulerianBound",
-      "justification": "At n ≥ 3 the logarithm sees n−1 ≥ 2. The definition extends to n=0,1 with log 0 = 0."
+      "status": "benign",
+      "blocking": false,
+      "justification": "Nat.log 2 (n - 1) has argument >= 2 for n >= 3, the guard used by every compared statement mentioning eulerianBound (ground values are at n = 4, 8, 16, 32)."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.eulerianBound",
-      "justification": "For n ≥ 3 put L=floor(log₂(n−1)) ≤ n−2. Thus n²−(L+2)n ≥ 0 and 2^(L+1) covers the last decrement. At n=0,1 the total definition gives 1,0."
+      "kind": "nat_truncating_sub",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Natural-number subtraction is guarded: every use is under a hypothesis (n >= 2, 3, 4 or 5, k <= n, |S| <= card Q, or m >= 2) that keeps the minuend at least the subtrahend wherever the value matters, so truncation never changes the meaning."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.eulerianBoundPow2",
-      "justification": "At n=2^m ≥ 4, the unsharpened bound is n(n−m)−1 ≥ 1 and the decrement is valid. Other sizes take the unchanged branch."
+      "kind": "nat_truncating_sub",
+      "status": "benign",
+      "blocking": false,
+      "justification": "eulerianBound n - 1 is taken only for powers of two n >= 4, where eulerianBound n >= 7; exact."
     },
     {
+      "declaration": "CernyAutomata.eulerianBound_eq_sum",
       "kind": "junk_value_api",
-      "declaration": "CernyAutomata.eulerianBound_eq_sum",
-      "justification": "The sum has j ≥ 1 so j+1 ≥ 2 and base two is valid."
+      "status": "benign",
+      "blocking": false,
+      "justification": "Nat.log 2 (j + 1) has argument >= 2 on the summation range."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.eulerianBound_eq_sum",
-      "justification": "For n ≥ 3 both the endpoint n−1 and the summands n−floor(log₂(j+1)) are nonnegative since j+1 ≤ n−1."
+      "kind": "nat_truncating_sub",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Natural-number subtraction is guarded: every use is under a hypothesis (n >= 2, 3, 4 or 5, k <= n, |S| <= card Q, or m >= 2) that keeps the minuend at least the subtrahend wherever the value matters, so truncation never changes the meaning."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.eulerianBound_lt_kari",
-      "justification": "The strict improvement requires n ≥ 5 before forming the factors n−1 and n−2."
+      "kind": "nat_truncating_sub",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Natural-number subtraction is guarded: every use is under a hypothesis (n >= 2, 3, 4 or 5, k <= n, |S| <= card Q, or m >= 2) that keeps the minuend at least the subtrahend wherever the value matters, so truncation never changes the meaning."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.frobeniusNotInSemigroup",
-      "justification": "Here n ≥ 3 implies n² ≥ 3n as well as n ≥ 1, including equality of the quadratic terms at n=3."
+      "kind": "nat_truncating_sub",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Under 3 <= n, n^2 - 3n + 1 >= 1 and n - 1 >= 2; exact."
     },
     {
-      "kind": "division_operator",
       "declaration": "CernyAutomata.harmonicSum",
-      "justification": "The summand denominator is a natural cast to ℚ plus one. Every term has positive denominator, including r=0."
+      "kind": "division_operator",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Division is intended: on Nat it is the floor of an exactly specified closed form (matching the informal floor), and on Q it is exact field division of nonzero literal denominators."
     },
     {
-      "kind": "junk_value_api",
       "declaration": "CernyAutomata.instDecidableIsPow2Ge4",
-      "justification": "The instance decides n ≥ 4 and the power test with base 2. Inputs with n < 4 are rejected, including the total-log case at zero."
-    },
-    {
       "kind": "junk_value_api",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Decidability instance for isPow2Ge4; the 4 <= n conjunct guards Nat.log 2 n away from 0."
+    },
+    {
       "declaration": "CernyAutomata.isPow2Ge4",
-      "justification": "The conjunct 4 ≤ n ensures a positive log argument whenever the predicate holds. At n=0 the predicate is false."
+      "kind": "junk_value_api",
+      "status": "benign",
+      "blocking": false,
+      "justification": "4 <= n is conjoined, so Nat.log 2 n is the true floor(log2 n) and n = 2^(log n) characterises powers of two >= 4."
     },
     {
-      "kind": "division_operator",
       "declaration": "CernyAutomata.lemma3Upper",
-      "justification": "The quadratic correction divides a rational square by the positive constant 8."
+      "kind": "division_operator",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Division is intended: on Nat it is the floor of an exactly specified closed form (matching the informal floor), and on Q it is exact field division of nonzero literal denominators."
     },
     {
-      "kind": "division_operator",
       "declaration": "CernyAutomata.lemma3_barrier_all_z",
-      "justification": "Both inequalities compare the rational quotient y²/2 at arbitrary z, with denominator independent of y."
+      "kind": "division_operator",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Division is intended: on Nat it is the floor of an exactly specified closed form (matching the informal floor), and on Q it is exact field division of nonzero literal denominators."
     },
     {
-      "kind": "division_operator",
       "declaration": "CernyAutomata.lemma3_upper_sos_identity",
-      "justification": "The auxiliary rational u has divisor 4 and the square term has divisor 2."
+      "kind": "division_operator",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Division is intended: on Nat it is the floor of an exactly specified closed form (matching the informal floor), and on Q it is exact field division of nonzero literal denominators."
     },
     {
-      "kind": "division_operator",
       "declaration": "CernyAutomata.oneSixthPoly",
-      "justification": "The natural quotient by 299538 discards the remainder as required by the floored polynomial comparison."
-    },
-    {
       "kind": "division_operator",
-      "declaration": "CernyAutomata.pinFrankl",
-      "justification": "Only the large-n branch divides by 6. The product (n−1)n(n+1) is divisible by 6."
+      "status": "benign",
+      "blocking": false,
+      "justification": "Floor of (49542 n^3 + 49923 n^2)/299538 = floor(shitovConst n^3 + n^2/6); the floor is intended."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.pinFrankl",
-      "justification": "At n=0 the small branch returns zero by natural saturation. For n ≥ 4, n³−n ≥ 60 and its quotient by 6 exceeds one."
+      "kind": "division_operator",
+      "status": "benign",
+      "blocking": false,
+      "justification": "(n^3 - n) is always divisible by 6, so the floor division is exact."
     },
     {
+      "declaration": "CernyAutomata.pinFrankl",
       "kind": "nat_truncating_sub",
+      "status": "benign",
+      "blocking": false,
+      "justification": "For n >= 4, n^3 - n >= 60 so (n^3 - n)/6 - 1 is exact; for n <= 3 the (n - 1)^2 branch is used and n - 1 truncates only at n = 0, which every DFA statement excludes via 1 <= card Q."
+    },
+    {
       "declaration": "CernyAutomata.pow2_complement_sum_parity_sharpening",
-      "justification": "Since m ≥ 2, 2^m−2 is the ordinary nonnegative cardinality in the hypothesis."
+      "kind": "nat_truncating_sub",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Under 2 <= m, 2^m - 2 >= 2; exact."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.pow2_distinct_sizes_sum",
-      "justification": "With m ≥ 2 both m−1 and 2^(m−1)−1 are positive."
+      "kind": "nat_truncating_sub",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Under 2 <= m, m - 1 >= 1 and 2^(m - 1) - 1 >= 1; exact."
     },
     {
-      "kind": "division_operator",
       "declaration": "CernyAutomata.primalCubicRatio",
-      "justification": "The total definition gives 7/48 at k=0 because its rational division by zero returns zero. Every compared approximation uses k ≥ 1."
-    },
-    {
       "kind": "division_operator",
-      "declaration": "CernyAutomata.primalCubicRatio_closed_form",
-      "justification": "The hypothesis k ≥ 1 makes 12(258k)³ a positive rational denominator."
+      "status": "benign",
+      "blocking": false,
+      "justification": "Division is intended: on Nat it is the floor of an exactly specified closed form (matching the informal floor), and on Q it is exact field division of nonzero literal denominators."
     },
     {
+      "declaration": "CernyAutomata.primalCubicRatio_closed_form",
+      "kind": "division_operator",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Division is intended: on Nat it is the floor of an exactly specified closed form (matching the informal floor), and on Q it is exact field division of nonzero literal denominators."
+    },
+    {
+      "declaration": "CernyAutomata.primalCubicRatio_closed_form",
       "kind": "nat_truncating_sub",
-      "declaration": "CernyAutomata.primalCubicRatio_closed_form",
-      "justification": "The source flag is lexical. Both terms of 49575k²−1101k are rational after casting k, so this is signed subtraction."
+      "status": "benign",
+      "blocking": false,
+      "justification": "The flagged subtraction 49575k^2 - 1101k + 6 is in Q, not Nat; no truncation occurs."
     },
     {
-      "kind": "division_operator",
       "declaration": "CernyAutomata.primalCubicRatio_k20",
-      "justification": "At k=20 the ratio denominator is nonzero. The displayed exact fractions have positive denominators 274776192000 and 49923."
+      "kind": "division_operator",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Division is intended: on Nat it is the floor of an exactly specified closed form (matching the informal floor), and on Q it is exact field division of nonzero literal denominators."
     },
     {
-      "kind": "division_operator",
       "declaration": "CernyAutomata.primalLam",
-      "justification": "The branch test divides x₀ by 4, and the quadratic branch divides x₀² by 8, both in ℚ."
+      "kind": "division_operator",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Division is intended: on Nat it is the floor of an exactly specified closed form (matching the informal floor), and on Q it is exact field division of nonzero literal denominators."
     },
     {
-      "kind": "division_operator",
       "declaration": "CernyAutomata.primalPhi",
-      "justification": "Every term in the inclusive sum divides the rational squared index by 4, including the zero index at k=0."
+      "kind": "division_operator",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Division is intended: on Nat it is the floor of an exactly specified closed form (matching the informal floor), and on Q it is exact field division of nonzero literal denominators."
     },
     {
-      "kind": "division_operator",
       "declaration": "CernyAutomata.primalS",
-      "justification": "The middle branch uses 4r only when 50k < r, so r ≥ 1. Its other divisor is 2 and the endpoint branch uses 4."
+      "kind": "division_operator",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Division is intended: on Nat it is the floor of an exactly specified closed form (matching the informal floor), and on Q it is exact field division of nonzero literal denominators."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.primalS",
-      "justification": "The displayed difference 1/2−1/(4r) is rational in the middle branch, so no natural truncation occurs."
+      "kind": "nat_truncating_sub",
+      "status": "benign",
+      "blocking": false,
+      "justification": "False positive: the flagged subtraction 1/2 - 1/(4r) is in Q, not Nat; no truncation occurs."
     },
     {
-      "kind": "division_operator",
       "declaration": "CernyAutomata.rystsovSinkDFA_exact_rt",
-      "justification": "The Rystsov family threshold divides the even product of consecutive state counts by 2."
+      "kind": "division_operator",
+      "status": "benign",
+      "blocking": false,
+      "justification": "n(n - 1) is even, so the division by 2 is exact."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.rystsovSinkDFA_exact_rt",
-      "justification": "The required family argument n ≥ 2 guards both the bound and the alphabet size n−1."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CernyAutomata.rystsov_le_as24ClosedPoly",
-      "justification": "For n ≥ 2 the consecutive naturals n and n−1 have even product. Division by 2 therefore gives the exact triangular number compared with as24ClosedPoly n."
-    },
-    {
       "kind": "nat_truncating_sub",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Natural-number subtraction is guarded: every use is under a hypothesis (n >= 2, 3, 4 or 5, k <= n, |S| <= card Q, or m >= 2) that keeps the minuend at least the subtrahend wherever the value matters, so truncation never changes the meaning."
+    },
+    {
       "declaration": "CernyAutomata.rystsov_le_as24ClosedPoly",
-      "justification": "The lower size hypothesis 2 ≤ n precedes the use of n−1 in the triangular comparison."
-    },
-    {
       "kind": "division_operator",
-      "declaration": "CernyAutomata.rystsov_sink_reset_threshold_le",
-      "justification": "The general sink upper bound has denominator 2 and numerator |Q|(|Q|−1), an even integer."
+      "status": "benign",
+      "blocking": false,
+      "justification": "n(n - 1) is even, so the division by 2 is exact."
     },
     {
+      "declaration": "CernyAutomata.rystsov_le_as24ClosedPoly",
       "kind": "nat_truncating_sub",
-      "declaration": "CernyAutomata.rystsov_sink_reset_threshold_le",
-      "justification": "The universal sink theorem assumes at least two states before forming |Q|−1."
+      "status": "benign",
+      "blocking": false,
+      "justification": "Natural-number subtraction is guarded: every use is under a hypothesis (n >= 2, 3, 4 or 5, k <= n, |S| <= card Q, or m >= 2) that keeps the minuend at least the subtrahend wherever the value matters, so truncation never changes the meaning."
     },
     {
+      "declaration": "CernyAutomata.rystsov_sink_reset_threshold_le",
       "kind": "division_operator",
+      "status": "benign",
+      "blocking": false,
+      "justification": "n(n - 1) is even, so the division by 2 is exact."
+    },
+    {
+      "declaration": "CernyAutomata.rystsov_sink_reset_threshold_le",
+      "kind": "nat_truncating_sub",
+      "status": "benign",
+      "blocking": false,
+      "justification": "card Q - 1 is exact since a sink state exists, so card Q >= 1; n(n - 1)/2 is the published Rystsov bound."
+    },
+    {
       "declaration": "CernyAutomata.shitovConst",
-      "justification": "The fixed exact rational has positive denominator 49923."
+      "kind": "division_operator",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Division is intended: on Nat it is the floor of an exactly specified closed form (matching the informal floor), and on Q it is exact field division of nonzero literal denominators."
     },
     {
-      "kind": "division_operator",
       "declaration": "CernyAutomata.shitovG",
-      "justification": "The fixed rational g has positive denominator 258."
+      "kind": "division_operator",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Division is intended: on Nat it is the floor of an exactly specified closed form (matching the informal floor), and on Q it is exact field division of nonzero literal denominators."
     },
     {
-      "kind": "division_operator",
       "declaration": "CernyAutomata.shitovH",
-      "justification": "The half in g(1/2−g) uses positive rational divisor 2."
+      "kind": "division_operator",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Exact Q arithmetic on literal constants; shitovH is an auxiliary definition not referenced by any compared theorem."
     },
     {
-      "kind": "division_operator",
       "declaration": "CernyAutomata.shitovX0",
-      "justification": "The optimizer coordinate has positive rational denominator 129."
-    },
-    {
       "kind": "division_operator",
-      "declaration": "CernyAutomata.szykulaPoly",
-      "justification": "The natural quotient by 511104 floors the polynomial after the natural subtraction."
+      "status": "benign",
+      "blocking": false,
+      "justification": "Division is intended: on Nat it is the floor of an exactly specified closed form (matching the informal floor), and on Q it is exact field division of nonzero literal denominators."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.szykulaPoly",
-      "justification": "At n=0 the numerator saturates at zero. At every n ≥ 1 the linear term alone exceeds 10648, including all crossover inputs."
+      "kind": "division_operator",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Floor division by 511104 is the intended integer floor of the published Szykula cubic; compared values are at n >= 723."
     },
     {
+      "declaration": "CernyAutomata.szykulaPoly",
       "kind": "nat_truncating_sub",
+      "status": "benign",
+      "blocking": false,
+      "justification": "The term 196504n - 10648 truncates only at n = 0; szykulaPoly is used only at n = 723 and n >= 724, where it is exact."
+    },
+    {
       "declaration": "CernyAutomata.szykula_lemma2",
-      "justification": "T is a proper subset of S and S ⊆ univ. Thus |T| < |Q| for every instance of the short-word bound."
+      "kind": "nat_truncating_sub",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Subtraction of card values with the subtrahend bounded by the minuend under the stated subset hypotheses; exact."
     },
     {
-      "kind": "division_operator",
       "declaration": "CernyAutomata.threeRegimeClosedPoly",
-      "justification": "The natural polynomial is floored by the fixed positive denominator 249615."
+      "kind": "division_operator",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Intended integer floor of the three-regime closed form; compared only at n = 1100 and n >= 1101."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.wielandt_exact_rt",
-      "justification": "For n ≥ 3 the natural difference n²−3n is nonnegative. At n=3 the exact length is 3."
+      "kind": "nat_truncating_sub",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Under 3 <= n, n^2 - 3n + 3 is exact (n^2 >= 3n)."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.wielandt_upper_bound",
-      "justification": "For n ≥ 3 the quadratic difference cannot underflow, also at the endpoint before adding 3."
+      "kind": "nat_truncating_sub",
+      "status": "benign",
+      "blocking": false,
+      "justification": "Under 3 <= n, n^2 - 3n + 3 is exact (n^2 >= 3n)."
     }
-  ],
-  "shipped_source_files": 26
+  ]
 }

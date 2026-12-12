@@ -1206,6 +1206,30 @@ CernyAutomata.binary_sink5_max_reset_threshold_eq_9 : (∀ (A : CernyAutomata.DF
 'CernyAutomata.pin_frankl_dfa_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CernyAutomata.as24_sinkfree_dfa_bound_ge_159' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CernyAutomata.as24_dfa_bound_all_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CernyAutomata.frankl_subset_comp_bound : ∀ {Q : Type u_1} {α : Type u_2} [inst : Fintype Q] [inst_1 : DecidableEq Q]
+  (A : CernyAutomata.DFA Q α), CernyAutomata.IsSynchronizing A → CernyAutomata.FranklSubsetCompBound A
+@CernyAutomata.as24_sinkfree_dfa_bound_ge_159_unconditional : ∀ {Q : Type u_1} {α : Type u_2} [inst : Fintype Q]
+  [inst_1 : DecidableEq Q] (A : CernyAutomata.DFA Q α),
+  159 ≤ Fintype.card Q →
+    CernyAutomata.IsSynchronizing A →
+      CernyAutomata.IsSinkFree A →
+        CernyAutomata.HasResetThresholdAtMost A (CernyAutomata.as24ClosedPoly (Fintype.card Q))
+@CernyAutomata.as24_dfa_bound_all_n_unconditional : ∀ {Q : Type u_1} {α : Type u_2} [inst : Fintype Q]
+  [inst_1 : DecidableEq Q] (A : CernyAutomata.DFA Q α),
+  1 ≤ Fintype.card Q →
+    CernyAutomata.IsSynchronizing A →
+      CernyAutomata.HasResetThresholdAtMost A (CernyAutomata.as24ClosedPoly (Fintype.card Q))
+'CernyAutomata.frankl_subset_comp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.as24_sinkfree_dfa_bound_ge_159_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.as24_dfa_bound_all_n_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CernyAutomata.pin_rank3_bound : ∀ {Q : Type u_1} {α : Type u_2} [inst : Fintype Q] [inst_1 : DecidableEq Q]
+  (A : CernyAutomata.DFA Q α), CernyAutomata.IsSynchronizing A → CernyAutomata.PinRank3Bound A
+@CernyAutomata.pin_frankl_dfa_bound_unconditional : ∀ {Q : Type u_1} {α : Type u_2} [inst : Fintype Q]
+  [inst_1 : DecidableEq Q] (A : CernyAutomata.DFA Q α),
+  1 ≤ Fintype.card Q →
+    CernyAutomata.IsSynchronizing A → CernyAutomata.HasResetThresholdAtMost A (CernyAutomata.pinFrankl (Fintype.card Q))
+'CernyAutomata.pin_rank3_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CernyAutomata.pin_frankl_dfa_bound_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
 @CernyAutomata.HasExactCompThreshold : {Q : Type u_1} →
   {α : Type u_2} → [DecidableEq Q] → CernyAutomata.DFA Q α → ℕ → ℕ → Prop
 @CernyAutomata.HasExactExtThreshold : {Q : Type u_1} →

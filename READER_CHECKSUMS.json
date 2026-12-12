@@ -3,6 +3,14 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
   "files": [
     {
+      "path": ".zenodo.json",
+      "source_sha256": "55d1bf05967f85fe96075fb37a38282f34d8d74d4c417951b3a827ee6f8070b1",
+      "source_lines": 121,
+      "reader_sha256": "2c499a0a177e182274934dd46de82c08a6175bf9a6f4b0dd5f6631c54ef5b1af",
+      "reader_lines": 131,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "CernyAutomata/ExtremalWitnesses.lean",
       "source_sha256": "a9ef4ff0bf7d84183d40a31db47d8a3a7bb9aa5c1a22c3cbd3cb29ae5f6ba090",
       "source_lines": 455,
@@ -33,6 +41,16 @@
       "dossier_code_sha256": "38e4bf6cd08c21f066f38c2d6b798af28790f01ffb5ace5fa467ae43a93c05a3"
     },
     {
+      "path": "CernyAutomata/RREFAndPowerOfTwo.lean",
+      "source_sha256": "d7eefd1d88d444355289eed7bc7e8bbf8db3a35bc0515f263a08736f47c670e7",
+      "source_lines": 916,
+      "reader_sha256": "d7eefd1d88d444355289eed7bc7e8bbf8db3a35bc0515f263a08736f47c670e7",
+      "reader_lines": 916,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "4b8aa6812ea03100d9267f57dc91548bac01cacc6f4bf92afeb93a52ba715ca8",
+      "dossier_code_sha256": "ae026bb0d0229014212867345b06aa013581edf35885c69a00cfe57533c99e14"
+    },
+    {
       "path": "CernyAutomata/SinkFreeDFABridge.lean",
       "source_sha256": "c62443f3ac7a06d94aac71765b89d742bf0b9440773b0fcfe88e1ffbc1828ed6",
       "source_lines": 1047,
@@ -56,15 +74,15 @@
       "path": "CernyAutomata/fidelity.json",
       "source_sha256": "f29a66726f097ca23af9c9da6042a8c4ccc0b636a3a45d64bc970a88bc9ac130",
       "source_lines": 1821,
-      "reader_sha256": "7e9649ecc72c956e4c4eac70de2a123dde2926c7689bcd2033599c466491ed4b",
+      "reader_sha256": "314c147abca98054bce9cb7d29c5e38ee206cd9db245fa9f2d95632468c7d8ac",
       "reader_lines": 1702,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "CernyAutomata/receipt.json",
-      "source_sha256": "1caaf095959d6437a9a88e7c7d2b0c99521f833641f1e0ed7ebb553d83c196c5",
-      "source_lines": 9118,
-      "reader_sha256": "fff13f0c5f6cbd5b8e6ae2eb151d271d595f4dcd9da06d7e12f85b8e393425f5",
+      "source_sha256": "d57c83d40d36eb22b25d8e5c0ce4c6d21e1826c010738103ef27c5dc411d8ec9",
+      "source_lines": 9119,
+      "reader_sha256": "deab10c5afe409f5305d867747797693de0a6b84d7b9c83313ae376066237aec",
       "reader_lines": 8535,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
@@ -80,18 +98,18 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "e230ead0a4360c38938937d5bbc9e62f73dda72281e82ba15a2070e86f70af47",
-      "source_lines": 42,
-      "reader_sha256": "8b89a122e172632ebe1fcc38600abfb2aed9d4c2ff54d4f1cacc611d632e6a3f",
-      "reader_lines": 44,
+      "source_sha256": "ef15cd7e343e9e2573cef17dbbc90b13a708b937ccf876c833e280ce1a6a494e",
+      "source_lines": 43,
+      "reader_sha256": "a2eda1548a06b68e6bea5002cd44bfbbc27d09a53d132335db8635e675485ad8",
+      "reader_lines": 45,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "d6aa369edb2f08f78b531a11b24c2fad6da5d59f8754d3704543917c834394b3",
-      "source_lines": 385,
-      "reader_sha256": "e4aaa93e037fb97bccbd2e5052d51e59e394adf9afa7fa0d7d7eeee004301d68",
-      "reader_lines": 385,
+      "source_sha256": "0287d4800dd3a8a851d7c961ee8c6177845fafde8dcbeb42836d0d9abc35d172",
+      "source_lines": 393,
+      "reader_sha256": "9b00041084e8ba2af04a0e5b2e8f83ebc57093f2acb85f004b0900dff44cccda",
+      "reader_lines": 393,
       "summary": "standalone reader metadata export"
     },
     {

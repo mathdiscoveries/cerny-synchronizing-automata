@@ -143,6 +143,14 @@ sources:
     location: "Russian Math. Surveys 77(5) (2022), 819-891"
     relationship: background
     note: "Survey accounts and partial preprint sections consulted; full published text not read locally. General survey of synchronizing automata, known slowly synchronizing sporadic examples, and bounds contextualizing the eight named examples profiled in Lean (without establishing catalog completeness here)."
+  - title: "The averaging trick and the Černý conjecture"
+    authors:
+      - "Benjamin Steinberg"
+    id: "https://doi.org/10.1142/S0129054111008970"
+    type: paper
+    location: "Int. J. Found. Comput. Sci. 22(7) (2011), 1697-1706"
+    relationship: background
+    note: "Abstract and survey accounts consulted; full text not read locally. Extends Kari's (2003) n^2 - 3n + 3 averaging-trick reset bound from Eulerian automata to the broader pseudo-Eulerian class (positive stationary letter weights); our pseudo_eulerian_reset_threshold_le strictly improves this n^2 - 3n + 3 benchmark to eulerianBoundPow2 n < n^2 - 3n + 3 for every n >= 4 (eulerianBoundPow2 4 = 6 < 7 via eulerianBoundPow2_values, and eulerianBound n < n^2 - 3n + 3 for every n >= 5 via eulerianBound_lt_kari, with an extra -1 reset-length reduction at powers of two n = 2^m >= 4)."
   - title: "An extremal series of Eulerian synchronizing automata"
     authors:
       - "Marek Szykuła"
@@ -151,7 +159,7 @@ sources:
     type: paper
     location: "DLT 2016, LNCS 9840 (2016), 380-392 (https://arxiv.org/abs/1604.02879)"
     relationship: background
-    note: "Full text of arXiv:1604.02879v2 consulted. Establishes the four-letter Eulerian lower bound floor((n^2 - 3)/2) and exhaustive binary Eulerian searches noting floor((n^2 - 5)/2) = 15 is unreachable at n = 6, 10."
+    note: "Full text of arXiv:1604.02879v2 consulted. Establishes the four-letter Eulerian lower bound floor((n^2 - 3)/2) and exhaustive binary Eulerian searches noting floor((n^2 - 5)/2) (equal to 15 at n = 6 and 47 at n = 10) is unreachable at n = 6 and n = 10."
   - title: "Slowly synchronizing automata with fixed alphabet size"
     authors:
       - "Michiel de Bondt"

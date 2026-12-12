@@ -120,6 +120,11 @@
       "identifier": "https://arxiv.org/abs/1801.10436",
       "relation": "references",
       "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1142/S0129054111008970",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems."

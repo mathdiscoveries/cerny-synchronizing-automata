@@ -42,8 +42,9 @@ Formalizes directly on Mathlib `Submodule ℚ (Fin n → ℚ)` and `Module.finra
    Unconditionally for every $m \ge 2$ ($n = 2^m$), any $2^m - 2$ proper subsets of
    $\mathrm{Fin}\, 2^m$ with pairwise distinct sizes $\{2, \dots, 2^m - 1\}$ have size sum
    $(2^{m-1} - 1) 2^m + (2^{m-1} - 1) \ne (2^{m-1} - 1) 2^m$, ruling out
-   $\dim(\operatorname{norm}_0) = m - 1$ (which would force complement closure) and improving
-   Corollary 2A by $-1$ at every power of two $n = 2^m \ge 4$.
+   $\dim(\operatorname{norm}_0) = m - 1$ (which would force complement closure), raising the
+   Corollary 2A dimension lower bound from $m - 1$ to $m$, and thereby lowering the resulting
+   reset-length upper bound by $1$ at every power of two $n = 2^m \ge 4$.
 4. **Forward-Induction Collision Witness on $\mathcal{C}_5$ (`c5_forward_induction_collision`)**
    and **Exact Closed-Form Sum Identities (`eulerianBound_eq_sum`, `avoidingBound_eq_sum`,
    `eulerianBound_lt_kari`, `avoidingBound_lt_szykula`)**.

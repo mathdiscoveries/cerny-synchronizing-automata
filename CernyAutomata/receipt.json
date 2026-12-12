@@ -1257,7 +1257,7 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "CernyAutomata/Sanity.lean",
   "source_files": 28,
-  "sources_sha256": "396b7738c6a27b7af48dc6dd276f7b2a9f78f25b350f123ace50956c38e6fd63",
+  "sources_sha256": "8d2c3f0ec8e2aed7338976de1c6a9591946019cce31155d750f4eff2985ef159",
   "per_file_sha256": {
     "CernyAutomata.lean": "f5042352ebcbbc392a3a6c7d078e61889dae6da955ada10620faf71d42f8eb53",
     "CernyAutomata/AutomatonBounds.lean": "68fa2c4ee7ebee394a6cbfe8e38dc0fe73a5bf43b4b21b37a4cdbe5d8de5f5a5",
@@ -1286,10 +1286,10 @@
     "CernyAutomata/SmallProfiles.lean": "782e320df83dd4ac68dc04625dcbe1c90c8e2924587fd0eb812b01ccd4e74cb2",
     "CernyAutomata/SmallProfilesCore.lean": "f63200a6ee098ace8a02c788e29d62550fe6bdf5de75442fe2205829adb49f4b",
     "CernyAutomata/ThreeRegimeQuadratic.lean": "7134dc59c03a9c363d9f8c9eec29cb6c56a4eaa80519286e4ea721ab9babda70",
-    "CernyAutomata/Verify.lean": "99f3a36d1d855cc527d34ab06884beeb690f81a04207cbf050e9da8c3a967ae8"
+    "CernyAutomata/Verify.lean": "7ebf9e63d69424451fa5a9f46c9e73ea758cea3c617ea2c1fb3e0795676e8173"
   },
   "inputs_sha256": {
-    "CernyAutomata/Verify.lean": "99f3a36d1d855cc527d34ab06884beeb690f81a04207cbf050e9da8c3a967ae8",
+    "CernyAutomata/Verify.lean": "7ebf9e63d69424451fa5a9f46c9e73ea758cea3c617ea2c1fb3e0795676e8173",
     "CernyAutomata.lean": "f5042352ebcbbc392a3a6c7d078e61889dae6da955ada10620faf71d42f8eb53",
     "CernyAutomata/AutomatonBounds.lean": "68fa2c4ee7ebee394a6cbfe8e38dc0fe73a5bf43b4b21b37a4cdbe5d8de5f5a5",
     "CernyAutomata/Basic.lean": "d16c0ac12dc0b372966d693cdef9033e96c3c033ef1736202441ad5d05a9f887",

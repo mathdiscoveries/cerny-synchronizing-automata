@@ -12,10 +12,12 @@ public import CernyAutomata
 # Pure-Kernel Axiom & Signature Verification Audit for `CernyAutomata`
 
 Audits `353` explicitly queried named declarations across the 14 library modules of
-`CernyAutomata` (not an exhaustive listing of every public definition; the decidability
-instance `instDecidableIsPow2Ge4` and supporting zero-Mathlib certificate modules
-`Sink5CertCore`/`Sink5CertS0`–`S8` and `SmallProfilesCore` are kernel-checked as dependencies
-through `Solution.lean` rather than exposed in `Challenge.lean`).
+`CernyAutomata` (not an exhaustive listing of every public declaration: the decidability
+instance `instDecidableIsPow2Ge4` is present in `Challenge.lean` and omitted from
+`Verify.lean`'s direct queries [checked transitively via `eulerianBoundPow2`], while the
+supporting zero-Mathlib certificate modules `Sink5CertCore`/`Sink5CertS0`–`S8` and
+`SmallProfilesCore` are kernel-checked as dependencies through `Solution.lean` rather than
+exposed in `Challenge.lean`).
 Every audited declaration must depend solely on `{propext, Classical.choice, Quot.sound}` — zero `sorryAx`/`native_decide`.
 -/
 

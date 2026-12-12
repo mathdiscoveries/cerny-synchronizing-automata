@@ -1575,7 +1575,9 @@ def unimodalR0 (n : ℕ) : ℕ :=
   let K := γ * (m - γ + 1)
   binSearchTri (5 * K + 4 * γ) 9 0 512
 
-/-- Exact unimodal maximizer $\rho^*(n)$ for Regime C on `159 ≤ n ≤ 842`. -/
+/-- Exact unimodal maximizer $\rho^*(n)$ on `159 ≤ n ≤ 842` of the Regime C upper envelope
+    `U_const` (which replaces both the harmonic sum and the reciprocal term in
+    `dualUpperBoundEarly4` with bounds fixed at `b0`). -/
 def unimodalRhoStar (n : ℕ) : ℕ :=
   let γ := (125 * n) / 258
   let b0 := (n + 8) / 9 + 1

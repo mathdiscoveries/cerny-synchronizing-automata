@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "target": "CernyAutomata",
-  "sources_sha256": "8d2c3f0ec8e2aed7338976de1c6a9591946019cce31155d750f4eff2985ef159",
+  "sources_sha256": "916c6ef5708368d3c4454b3b89e26577989bb317a39c19b63298b94b992ab0e0",
   "claims": [
     {
       "claim_id": "C05",

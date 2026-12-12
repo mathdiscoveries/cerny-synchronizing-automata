@@ -71,6 +71,16 @@
       "dossier_code_sha256": "434246a9da0b19566b465c49c4182892fe854190be3e02959e5166ef282dfdac"
     },
     {
+      "path": "CernyAutomata/ThreeRegimeQuadratic.lean",
+      "source_sha256": "03edb8b4751008537d2cf46d9d5d01c6dc53439e46e926de89af15f97f8c358a",
+      "source_lines": 2127,
+      "reader_sha256": "03edb8b4751008537d2cf46d9d5d01c6dc53439e46e926de89af15f97f8c358a",
+      "reader_lines": 2127,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "7134dc59c03a9c363d9f8c9eec29cb6c56a4eaa80519286e4ea721ab9babda70",
+      "dossier_code_sha256": "c1054168cb8e172147a4724f483e828172ad0db2740e0d2875ce1c230a1f2b77"
+    },
+    {
       "path": "CernyAutomata/Verify.lean",
       "source_sha256": "7ebf9e63d69424451fa5a9f46c9e73ea758cea3c617ea2c1fb3e0795676e8173",
       "source_lines": 754,
@@ -84,15 +94,15 @@
       "path": "CernyAutomata/fidelity.json",
       "source_sha256": "f29a66726f097ca23af9c9da6042a8c4ccc0b636a3a45d64bc970a88bc9ac130",
       "source_lines": 1821,
-      "reader_sha256": "25d6179a3cd689a5e9f944dd48818ea97ae34d8fa64629887e0677050e97c1f2",
+      "reader_sha256": "9b0feeed4cd1d2fd8d5f6a7cd62c5ba94429a1fe6135c0782349ff44fee1ed16",
       "reader_lines": 1702,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "CernyAutomata/receipt.json",
-      "source_sha256": "73ebca726db0cf0332cf90f98f8f7b3163ec83658b47ff88d93ac38873f1067a",
-      "source_lines": 9121,
-      "reader_sha256": "e80841b90c18bc118469f700b66813c254d098133a028fdfaead0fb17ff5ad56",
+      "source_sha256": "38b6b152b75efd5517b31ccb6f430ef84f7950a1cbf12dd8bbd0b2960b81a51e",
+      "source_lines": 9122,
+      "reader_sha256": "0fed3ff65933d67f62e1ac0d2d9bf489c5e3041751f1cb42ac3eb7fd603af60f",
       "reader_lines": 8535,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },

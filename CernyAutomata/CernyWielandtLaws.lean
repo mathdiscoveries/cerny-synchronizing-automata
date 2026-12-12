@@ -1924,9 +1924,11 @@ theorem wielandt_cmax_exact (n k : ℕ) (hn : 3 ≤ n) (hk : 2 ≤ k) (hkn : k �
 /-! ### Stage-Decoupled Rank-Wall Barrier -/
 
 /-- **Rank-Wall Barrier:**
-    For every $n \ge 4$, the sum of stage-wise worst-case compression lengths on $\mathcal{C}_n$
-    strictly exceeds $(n - 1)^2$, proving that decoupled per-stage compression bounds cannot reach
-    Černý's conjecture. -/
+    For every $n \ge 4$, the sum of worst-case single-step compression thresholds
+    $\sum_{k=2}^n c_{\max}(\mathcal{C}_n, k)$ strictly exceeds $(n - 1)^2$. Thus any argument
+    that bounds $\operatorname{rt}(A)$ solely by summing one worst-case per-rank compression
+    budget $c_{\max}(A, k)$ across every rank $k = 2, \dots, n$ (without coupling stages or
+    certifying rank drops larger than $1$) cannot reach Černý's $(n - 1)^2$ conjecture. -/
 theorem cerny_rank_wall_barrier (n : ℕ) (hn : 4 ≤ n) :
     (n - 1) ^ 2 < ∑ k ∈ Finset.Icc 2 n, cmaxCerny n k := by
   -- Every `k ∈ [2, n]` has `1 ≤ cmaxCerny n k`

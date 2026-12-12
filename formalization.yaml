@@ -169,7 +169,7 @@ sources:
     type: paper
     location: "Information and Computation 279 (2021), 104614 (https://arxiv.org/abs/1609.06853)"
     relationship: background
-    note: "Full text of arXiv:1609.06853v5 consulted. Primary enumeration of n = 3 and n = 4 arbitrary-alphabet reset-threshold counts and n <= 6 minimal extremals reproduced independently in the companion paper."
+    note: "Full text of arXiv:1609.06853v5 consulted. Primary enumeration of n = 3 and n = 4 arbitrary-alphabet reset-threshold counts and n <= 6 minimal extremals. In the companion paper and verification archive (BARRIERS.md §2.3, fidelity.json E4), the n = 4 enumeration is limited to the upper tail rt >= 8 (no histogram below rt = 8), with the n = 3 Burnside orbit total (11,193,343) and n = 4 upper-tail counts (12 at rt = 9, 447 at rt = 8) checked in the companion replay bundle, the full n = 3 histogram reported in the companion archive outside Lean, and exact profiles for the eight named n = 3..6 sporadic extremal examples proved in pure-kernel Lean 4 (without establishing completeness of that eight-example list)."
   - title: "Lower bounds for synchronizing word lengths in partial automata"
     authors:
       - "Michiel de Bondt"

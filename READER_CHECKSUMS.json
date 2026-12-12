@@ -33,6 +33,16 @@
       "dossier_code_sha256": "38e4bf6cd08c21f066f38c2d6b798af28790f01ffb5ace5fa467ae43a93c05a3"
     },
     {
+      "path": "CernyAutomata/SinkFreeDFABridge.lean",
+      "source_sha256": "c62443f3ac7a06d94aac71765b89d742bf0b9440773b0fcfe88e1ffbc1828ed6",
+      "source_lines": 1047,
+      "reader_sha256": "c62443f3ac7a06d94aac71765b89d742bf0b9440773b0fcfe88e1ffbc1828ed6",
+      "reader_lines": 1047,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "97ea07412f59582ff387aae96c5094101cd00b547f855cf413b4f82dccfb0dee",
+      "dossier_code_sha256": "434246a9da0b19566b465c49c4182892fe854190be3e02959e5166ef282dfdac"
+    },
+    {
       "path": "CernyAutomata/Verify.lean",
       "source_sha256": "99f3a36d1d855cc527d34ab06884beeb690f81a04207cbf050e9da8c3a967ae8",
       "source_lines": 752,
@@ -46,15 +56,15 @@
       "path": "CernyAutomata/fidelity.json",
       "source_sha256": "f29a66726f097ca23af9c9da6042a8c4ccc0b636a3a45d64bc970a88bc9ac130",
       "source_lines": 1821,
-      "reader_sha256": "511ad3ae55edd9b3a1af01b01b3319deaa9f898367ad423cdc54c4d55566c0fd",
+      "reader_sha256": "7e9649ecc72c956e4c4eac70de2a123dde2926c7689bcd2033599c466491ed4b",
       "reader_lines": 1702,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "CernyAutomata/receipt.json",
-      "source_sha256": "e85def3e06275e388bd603bb93ee8d41070744ee420f5c31aaa47b11a077bdc0",
-      "source_lines": 9123,
-      "reader_sha256": "6916e17bf2bc6b12859bafc2047c8b1974ba31b988c3a8337e4e843659f0aad0",
+      "source_sha256": "1caaf095959d6437a9a88e7c7d2b0c99521f833641f1e0ed7ebb553d83c196c5",
+      "source_lines": 9118,
+      "reader_sha256": "fff13f0c5f6cbd5b8e6ae2eb151d271d595f4dcd9da06d7e12f85b8e393425f5",
       "reader_lines": 8535,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
@@ -70,17 +80,17 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "0bccdc201ef74ced68c20bb279e116fc3407b6ba283bc9d7c67b8e849798776e",
+      "source_sha256": "e230ead0a4360c38938937d5bbc9e62f73dda72281e82ba15a2070e86f70af47",
       "source_lines": 42,
-      "reader_sha256": "5afdfd8030cd2e68190a15036b5eae445b3901bfa87202dc9c617bef52822974",
+      "reader_sha256": "8b89a122e172632ebe1fcc38600abfb2aed9d4c2ff54d4f1cacc611d632e6a3f",
       "reader_lines": 44,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "b9ae4c1f6cfeeea4ea3b967bc54145ad556a486819b3896ae62fe7acacb4af87",
+      "source_sha256": "d6aa369edb2f08f78b531a11b24c2fad6da5d59f8754d3704543917c834394b3",
       "source_lines": 385,
-      "reader_sha256": "1bb3d6b99ff612cbefa618871905988d7741fb32256569c8a17f899728d81d36",
+      "reader_sha256": "e4aaa93e037fb97bccbd2e5052d51e59e394adf9afa7fa0d7d7eeee004301d68",
       "reader_lines": 385,
       "summary": "standalone reader metadata export"
     },

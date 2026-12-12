@@ -32,9 +32,11 @@ De-bundles `SinkFreeCorankProfile` down to atomic published literature inputs by
 DFA-level linear-algebraic and combinatorial glue directly in pure-kernel Lean 4:
 
 1. **`szykula_lemma2` (unconditional):** Proves Szykuła (2018) Lemma 2 directly on any finite
-   `DFA Q α` via the pushforward Krylov subspace chain over `Q → ℚ`: for nonempty `T ⊂ S`
-   such that some word avoids `T` from `S`, there exists a word `w'` of length at most
-   `|Q| - |T|` that either avoids `T` from `S` or compresses `S`.
+   `DFA Q α` via the pushforward Krylov subspace chain over `Q → ℚ`: for nonempty `T ⊂ S`,
+   whenever some word `w` omits at least one member of `T` from the image of `S`
+   (`¬ (T ⊆ imgSet A w S)`), there exists a word `w'` of length at most `|Q| - |T|` that either
+   omits at least one member of `T` from the image of `S` (`¬ (T ⊆ imgSet A w' S)`) or strictly
+   compresses `S`.
 2. **`pin_frankl_dfa_bound`:** Derives `rt(A) ≤ pinFrankl n` for every synchronizing `n`-state
    DFA (`n ≥ 1`), conditional solely on the atomic external theorems `FranklSubsetCompBound A`
    (Frankl 1982) and `PinRank3Bound A` (Pin 1981 thesis / 1983; self-contained proof in
@@ -983,9 +985,10 @@ end SinkFreeBridge
 namespace CernyAutomata
 
 /-- **Szykuła (2018) Lemma 2 (Unconditional Pure-Kernel Proof):**
-    For any finite DFA `A`, nonempty proper subset `T ⊂ S`, and witness word avoiding `T` from `S`,
-    there exists a word `w'` of length at most `|Q| - |T|` that either avoids `T` from `S` or
-    strictly compresses `S`. -/
+    For any finite DFA `A`, nonempty proper subset `T ⊂ S`, and witness word `w` whose image of
+    `S` omits at least one member of `T` (`¬ (T ⊆ imgSet A w S)`), there exists a word `w'` of
+    length at most `|Q| - |T|` whose image of `S` either omits at least one member of `T`
+    (`¬ (T ⊆ imgSet A w' S)`) or strictly compresses `S`. -/
 theorem szykula_lemma2 {Q α : Type*} [Fintype Q] [DecidableEq Q]
     (A : DFA Q α) (S T : Finset Q) (hTne : T.Nonempty) (hTS : T ⊂ S)
     (havoid : ∃ w : List α, ¬ (T ⊆ imgSet A w S)) :

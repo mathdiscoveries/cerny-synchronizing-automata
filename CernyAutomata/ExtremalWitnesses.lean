@@ -23,9 +23,12 @@ in Lean are proved separately only for arbitrary-alphabet sink DFAs `n(n - 1)/2`
 
 - **Verified bitmask distance-potential engine (`stepMask`, `evalMask`, `evalMask_dist_le`,
   `sync_lower_of_distCert`, `avoid_lower_of_distCert`)**: proves soundness of any 1-Lipschitz
-  subset-bitmask distance table `dist : Array ℕ` satisfying `dist[2^n - 1] = 0` and
-  `dist[stepMask A m a] ≤ dist[m] + 1`, certifying exact lower bounds on $\operatorname{rt}(\mathcal{A})$
-  and $\operatorname{at}(\mathcal{A}, q)$ in milliseconds inside the Lean 4 kernel.
+  subset-bitmask distance table `dist : Array ℕ` satisfying `dist[2^n - 1] = 0`,
+  `dist[stepMask A m a] ≤ dist[m] + 1`, and the target-mask lower-bound condition (`dist[m] ≥ B`
+  for every singleton target mask `m`, or every `q`-avoiding target mask `m` respectively),
+  certifying universal lower bounds `≥ B` on $\operatorname{rt}(\mathcal{A})$ and
+  $\operatorname{at}(\mathcal{A}, q)$ inside the Lean 4 kernel; exactness is then proved by
+  pairing each lower bound with an explicit witness word attaining length `B`.
 - **Binary Eulerian $n = 4$ witnesses (refuting the naive bound `4`):**
   - `eul4Witness1`: $a = (0, 0, 3, 2)$, $b = (1, 2, 3, 1)$ — certified `IsEulerian` and
     exact $\operatorname{rt} = 5$ (attained by `abaab`).

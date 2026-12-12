@@ -33,9 +33,11 @@ set_option relaxedAutoImplicit false
 /-!
 # Palomar Challenge: Explicit Finite-State Bounds, Linear-Algebraic Parity Sharpenings, and Exact Compression Laws for Synchronizing Automata
 
-Standalone Palomar challenge specification exposing all public definitions and all 87 compared
-main theorems of `CernyAutomata` with zero proof-helper leakage and zero tactic blocks inside
-definitions.
+Standalone Palomar challenge specification exposing the specification definitions referenced
+by the 87 compared theorems of `CernyAutomata` with zero proof-helper leakage and zero tactic
+blocks inside definitions (additional implementation helpers such as `cernyBlock` and
+`maskToFinset` and certificate definitions such as `step5` and `stepState` remain in the
+implementation library reached through `Solution.lean`).
 -/
 
 @[expose] public section

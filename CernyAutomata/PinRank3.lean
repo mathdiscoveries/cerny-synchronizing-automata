@@ -32,10 +32,16 @@ most `n - 3`) directly in pure-kernel Lean 4 (`0 sorry`, `0 native_decide`, stan
    cardinality `≤ n - 3`.
 2. Otherwise every word of length `≤ 3` has image cardinality `≥ n - 1`, which forces a Pin DFA
    structure (`q₁, q₂, q₃` pairwise distinct, letters `x, y, z` with `Q·x = Q \ {q₁}`, `q₁·x = q₂·x`,
-   `Q·xy = Q \ {q₂}`, `Q·xyz = Q \ {q₃}`), the Pin letter dichotomy (Lemma 2.1), a second distinct
-   corank-2 image `Q \ {q₁, p}` reached in length `5` (Lemma 2.3), and the pair-invariance
-   contradiction (Lemmas 3.1–3.3 / Lemma 2.2) showing `Q \ {q₁, q₂, q₃}` would be preserved by
-   every letter, contradicting synchronization for `n ≥ 4`.
+   `Q·xy = Q \ {q₂}`, `Q·xyz = Q \ {q₃}`), the Pin letter dichotomy (Lemma 2.1), and two distinct
+   corank-2 images `Q \ {q₁, q₃·x}` (reached in length `4` by `xyzx`) and `Q \ {q₁, p}` (reached
+   in length `5` by `w₅`, Lemma 2.3). The proof first splits on whether either corank-2 image
+   admits a compressing word of length `≤ 4` (giving a length `≤ 9` word of image size `≤ n - 3`).
+   In the remaining branch where neither admits a length `≤ 4` compression, Lemmas 3.1–3.3 and
+   Lemma 2.2 prove that every letter simultaneously keeps the distinguished triple `C = {q₁, q₂, q₃}`
+   forward-invariant (`C·s ⊆ C`) and maps its nonempty complement `Q \ C` (`|Q \ C| = n - 3 ≥ 1`
+   for `n ≥ 4`) bijectively onto itself (`(Q \ C)·s = Q \ C`), forcing every word's image to
+   contain both `evalWord A q₁ w ∈ C` and at least one state of `Q \ C` (`≥ 2` image states),
+   contradicting synchronization.
 3. Combining `frankl_subset_comp_bound` and `pin_rank3_bound` yields
    `pin_frankl_dfa_bound_unconditional`, discharging all external hypotheses from `CernyAutomata`.
 -/

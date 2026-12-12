@@ -25,7 +25,10 @@ certification for Kari's 6-state sporadic extremal automaton `kari6DFA` (`K_6`, 
 - **`maskCard` and `maskCard_eq_card_maskToFinset`**: proves exact equality between the low-`n`
   bit popcount `maskCard n m` and `(maskToFinset n m).card`.
 - **`rank_lower_of_distCert` and `card_imgSet_le_of_evalMask`**: lifts any 1-Lipschitz distance
-  table `dist` to a universal lower bound on all words reaching image cardinality `≤ r`.
+  table `dist` satisfying `dist[2^n - 1] = 0`, `dist[stepMask A m a] ≤ dist[m] + 1`, and
+  `dist[m] ≥ B` for every target mask `m` with popcount `≤ r` to a universal lower bound `≥ B`
+  on all words reaching image cardinality `≤ r` (paired with an explicit length-`B` witness word
+  to establish exactness).
 - **`kari6_corank4_threshold_eq_17`**: proves semantically on `kari6DFA` that
   `HasExactRankThreshold kari6DFA 2 17` (i.e., `λ_4(K_6) = 17 > 16`: there exists a 17-letter
   word with image size `≤ 2`, and every word reaching image size `≤ 2` has length at least `17`).

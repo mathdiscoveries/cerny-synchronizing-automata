@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "target": "CernyAutomata",
-  "sources_sha256": "ab049229184337f2d9f935dccea5a9ef3bc8391b9b165ea062424d3303ae86d0",
+  "sources_sha256": "cd29d321323b0efe2d9455db2a8ca04c5adb3bbeab4216efc4007715f7631eb6",
   "claims": [
     {
       "claim_id": "C05",
@@ -1067,7 +1067,7 @@
       "role": "outside-Lean compute-scale barrier (headline row 16, reported external Python computation (not included in this standalone package))",
       "counts_as_lean": false,
       "is_main": true,
-      "informal_statement": "Canonical `S_n × S_2` isomorphism classification and subset-BFS across `10,180` strongly connected synchronizing binary DFAs at `n = 5` (OEIS `A245686`; `10,599` cumulative for `n ≤ 5`, vs. `10,701` strongly connected classes at `n = 5` without requiring synchronization), `4,129` binary Eulerian synchronizing DFAs at `n = 6` (`4,549` cumulative for `n ≤ 6`, replayed in the companion verification archive; the `n = 7` count `59,273` is reported in the manuscript outside the paper replay script, while `martyugin7Witness` is certified in Lean 4), and `34,265` general binary synchronizing classes at `n = 5` (OEIS `A230401`; `35,436` cumulative for `n ≤ 5`) exceed pure-kernel Lean reduction scale and remain reported external Python computations (not included in this standalone package) while the individual finite DFA witnesses `eul4Witness1`, `eul4Witness2`, `tern3AvoidWitness`, `eul6Witness`, and `martyugin7Witness` have certified exact thresholds in Lean 4 (class-wide optimality for those Eulerian and avoiding classes is established only in the external censuses above, not in Lean; `BARRIERS.md` §2.2).",
+      "informal_statement": "Canonical `S_n × S_2` isomorphism classification and subset-BFS across `10,180` strongly connected synchronizing binary DFAs at `n = 5` (OEIS `A245686`; `10,599` cumulative for `n ≤ 5`, vs. `10,701` strongly connected classes at `n = 5` without requiring synchronization), `4,129` binary Eulerian synchronizing DFAs at `n = 6` (`4,549` cumulative for `n ≤ 6`, replayed in the companion verification archive; the `n = 7` count `59,273` is reported in the manuscript outside the paper replay script, while `martyugin7Witness` is certified in Lean 4), and `34,265` general binary synchronizing classes at `n = 5` (OEIS `A230401`; `35,436` cumulative for `n ≤ 5`) exceed pure-kernel Lean reduction scale and remain reported external Python computations (not included in this standalone package) while the individual finite DFA witnesses `eul4Witness1`, `eul4Witness2`, `tern3AvoidWitness`, `eul6Witness`, and `martyugin7Witness` have certified exact thresholds in Lean 4 (class-wide binary Eulerian optimality at `n = 4` and `n = 6` is established only in the external `n ≤ 6` binary Eulerian census above, not in Lean, while `tern3AvoidWitness` [ternary, outside the binary avoiding census] and `martyugin7Witness` [`n = 7`, beyond the `n ≤ 6` Eulerian replay where the `n = 7` orbit count does not establish a reset-threshold maximum] are certified solely as exact thresholds for those individual automata; `BARRIERS.md` §2.2).",
       "fidelity": "unformalized",
       "lean_statement_sha256": "",
       "nonvacuous_witness": "",
@@ -1697,5 +1697,6 @@
       "blocking": false,
       "justification": "Under 3 <= n, n^2 - 3n + 3 is exact (n^2 >= 3n)."
     }
-  ]
+  ],
+  "shipped_source_files": 28
 }

@@ -6,7 +6,7 @@
   "spec_footguns": [
     {
       "file": "Challenge.lean",
-      "line": 270,
+      "line": 272,
       "kind": "junk_value_api",
       "declaration": "<anonymous>",
       "api": "Nat.log",
@@ -34,7 +34,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 413,
+      "line": 415,
       "kind": "division_operator",
       "declaration": "CernyAutomata.FranklSubsetCompBound",
       "snippet": "w.length ≤ (Fintype.card Q - S.card + 1) * (Fintype.card Q - S.card + 2) / 2 ∧",
@@ -75,7 +75,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 118,
+      "line": 120,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.RystsovSinkDFA",
       "snippet": "def RystsovSinkDFA (n : ℕ) (hn : 2 ≤ n) : DFA (Fin n) (Fin (n - 1)) where",
@@ -89,7 +89,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 209,
+      "line": 211,
       "kind": "division_operator",
       "declaration": "CernyAutomata.SinkFreeCorankProfile",
       "snippet": "δ_frankl : ∀ j : ℕ, j < n - 1 → δ j ≤ (j + 1) * (j + 2) / 2",
@@ -100,7 +100,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 209,
+      "line": 211,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.SinkFreeCorankProfile",
       "snippet": "δ_frankl : ∀ j : ℕ, j < n - 1 → δ j ≤ (j + 1) * (j + 2) / 2",
@@ -219,7 +219,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 224,
+      "line": 226,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.SinkFreeCorankProfile.totalReset",
       "snippet": "∑ j ∈ Finset.range (n - 1), P.δ j",
@@ -247,7 +247,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 180,
+      "line": 182,
       "kind": "division_operator",
       "declaration": "CernyAutomata.as24ClosedPoly",
       "snippet": "(41285 * n ^ 3 + 49923 * n ^ 2) / 249615",
@@ -262,7 +262,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 177,
+      "line": 179,
       "kind": "division_operator",
       "declaration": "CernyAutomata.as24ClosedRat",
       "snippet": "shitovConst * (n : ℚ) ^ 3 + (1 / 5 : ℚ) * (n : ℚ) ^ 2",
@@ -277,7 +277,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 613,
+      "line": 615,
       "kind": "division_operator",
       "declaration": "CernyAutomata.as24_refute_one_sixth_at_1000",
       "snippet": "(125 * 1000) / 258 = 484 ∧",
@@ -292,7 +292,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 608,
+      "line": 610,
       "kind": "division_operator",
       "declaration": "CernyAutomata.as24_theorem_1_2_all_n",
       "snippet": "(∀ n : ℕ, 2 ≤ n → n * (n - 1) / 2 ≤ as24ClosedPoly n) ∧",
@@ -307,7 +307,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 608,
+      "line": 610,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.as24_theorem_1_2_all_n",
       "snippet": "(∀ n : ℕ, 2 ≤ n → n * (n - 1) / 2 ≤ as24ClosedPoly n) ∧",
@@ -321,7 +321,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 274,
+      "line": 276,
       "kind": "junk_value_api",
       "declaration": "CernyAutomata.avoidingBound",
       "api": "Nat.log",
@@ -336,7 +336,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 274,
+      "line": 276,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.avoidingBound",
       "snippet": "(n - 2) * (n - 1 - Nat.log 2 (n - 3)) + 2 ^ (Nat.log 2 (n - 3) + 1)",
@@ -350,7 +350,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 679,
+      "line": 681,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.avoidingBound_eq_sum",
       "snippet": "2 + (n - 1) + ∑ j ∈ Finset.Ico 2 (n - 1), (n - Nat.clog 2 j) = avoidingBound n",
@@ -364,7 +364,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 685,
+      "line": 687,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.avoidingBound_lt_szykula",
       "snippet": "avoidingBound n < (n - 1) * (n - 2) + 2",
@@ -378,7 +378,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 632,
+      "line": 634,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.card_nonzero_zeroOne_in_submodule_le",
       "snippet": "X.card ≤ 2 ^ Module.finrank ℚ V - 1",
@@ -392,7 +392,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 767,
+      "line": 769,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.cerny_rank_wall_barrier",
       "snippet": "(n - 1) ^ 2 < ∑ k ∈ Finset.Icc 2 n, cmaxCerny n k",
@@ -406,7 +406,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 713,
+      "line": 715,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.cerny_upper_bound",
       "snippet": "HasResetThresholdAtMost (CernyDFA n hn) ((n - 1) ^ 2)",
@@ -420,7 +420,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 287,
+      "line": 289,
       "kind": "division_operator",
       "declaration": "CernyAutomata.cmaxCerny",
       "snippet": "(n / k) * (2 * n + 1 - k * (n / k + 1))",
@@ -435,7 +435,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 287,
+      "line": 289,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.cmaxCerny",
       "snippet": "(n / k) * (2 * n + 1 - k * (n / k + 1))",
@@ -449,7 +449,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 731,
+      "line": 733,
       "kind": "division_operator",
       "declaration": "CernyAutomata.cmaxCerny_sub_cmaxWielandt",
       "snippet": "cmaxCerny n k = cmaxWielandt n k + (n / k - 1)",
@@ -464,7 +464,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 731,
+      "line": 733,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.cmaxCerny_sub_cmaxWielandt",
       "snippet": "cmaxCerny n k = cmaxWielandt n k + (n / k - 1)",
@@ -478,7 +478,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 728,
+      "line": 730,
       "kind": "division_operator",
       "declaration": "CernyAutomata.cmaxCerny_two",
       "snippet": "cmaxCerny n 2 = n * (n - 1) / 2",
@@ -493,7 +493,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 728,
+      "line": 730,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.cmaxCerny_two",
       "snippet": "cmaxCerny n 2 = n * (n - 1) / 2",
@@ -507,7 +507,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 289,
+      "line": 291,
       "kind": "division_operator",
       "declaration": "CernyAutomata.cmaxWielandt",
       "snippet": "(n / k) * (2 * n - k * (n / k + 1)) + 1",
@@ -522,7 +522,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 289,
+      "line": 291,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.cmaxWielandt",
       "snippet": "(n / k) * (2 * n - k * (n / k + 1)) + 1",
@@ -536,7 +536,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 637,
+      "line": 639,
       "kind": "junk_value_api",
       "declaration": "CernyAutomata.cor2A_dim_norm0_ge",
       "api": "Nat.log",
@@ -551,7 +551,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 139,
+      "line": 141,
       "kind": "division_operator",
       "declaration": "CernyAutomata.cubicEnvelope",
       "snippet": "let h := g * (1 / 2 - g)",
@@ -566,7 +566,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 545,
+      "line": 547,
       "kind": "division_operator",
       "declaration": "CernyAutomata.cubicEnvelope_sos_identity",
       "snippet": "-(1 / 6) * (x - shitovX0) ^ 2 * (x + 50 / 129)",
@@ -581,7 +581,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 195,
+      "line": 197,
       "kind": "division_operator",
       "declaration": "CernyAutomata.dualUpperBound",
       "snippet": "let m := (n - 1) / 2",
@@ -597,7 +597,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 195,
+      "line": 197,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.dualUpperBound",
       "snippet": "let m := (n - 1) / 2",
@@ -611,7 +611,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 264,
+      "line": 266,
       "kind": "junk_value_api",
       "declaration": "CernyAutomata.eulerianBound",
       "api": "Nat.log",
@@ -626,7 +626,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 264,
+      "line": 266,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.eulerianBound",
       "snippet": "n ^ 2 + 2 ^ (Nat.log 2 (n - 1) + 1) - (Nat.log 2 (n - 1) + 2) * n - 1",
@@ -640,7 +640,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 272,
+      "line": 274,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.eulerianBoundPow2",
       "snippet": "if isPow2Ge4 n then eulerianBound n - 1 else eulerianBound n",
@@ -654,7 +654,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 676,
+      "line": 678,
       "kind": "junk_value_api",
       "declaration": "CernyAutomata.eulerianBound_eq_sum",
       "api": "Nat.log",
@@ -669,7 +669,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 676,
+      "line": 678,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.eulerianBound_eq_sum",
       "snippet": "1 + ∑ j ∈ Finset.Ico 1 (n - 1), (n - Nat.log 2 (j + 1)) = eulerianBound n",
@@ -683,7 +683,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 682,
+      "line": 684,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.eulerianBound_lt_kari",
       "snippet": "eulerianBound n < (n - 1) * (n - 2) + 1",
@@ -697,7 +697,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 749,
+      "line": 751,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.frobeniusNotInSemigroup",
       "snippet": "∀ u v : ℕ, u * (n - 1) + v * n ≠ n ^ 2 - 3 * n + 1",
@@ -711,7 +711,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 192,
+      "line": 194,
       "kind": "division_operator",
       "declaration": "CernyAutomata.harmonicSum",
       "snippet": "∑ r ∈ Finset.Ico β γ, (1 : ℚ) / ((r : ℚ) + 1)",
@@ -739,7 +739,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 267,
+      "line": 269,
       "kind": "junk_value_api",
       "declaration": "CernyAutomata.isPow2Ge4",
       "api": "Nat.log",
@@ -754,7 +754,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 149,
+      "line": 151,
       "kind": "division_operator",
       "declaration": "CernyAutomata.lemma3Upper",
       "snippet": "2 * z ^ 2 + shitovX0 * z + shitovX0 ^ 2 / 8 + 2 * (shitovX0 - z) * y",
@@ -769,7 +769,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 559,
+      "line": 561,
       "kind": "division_operator",
       "declaration": "CernyAutomata.lemma3_barrier_all_z",
       "snippet": "y ^ 2 / 2 ≤ lemma3Bound y z ∧ (z < shitovX0 → y ^ 2 / 2 < lemma3Bound y z)",
@@ -784,7 +784,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 554,
+      "line": 556,
       "kind": "division_operator",
       "declaration": "CernyAutomata.lemma3_upper_sos_identity",
       "snippet": "let u := (2 * y - shitovX0) / 4",
@@ -799,7 +799,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 189,
+      "line": 191,
       "kind": "division_operator",
       "declaration": "CernyAutomata.oneSixthPoly",
       "snippet": "(49542 * n ^ 3 + 49923 * n ^ 2) / 299538",
@@ -814,7 +814,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 174,
+      "line": 176,
       "kind": "division_operator",
       "declaration": "CernyAutomata.pinFrankl",
       "snippet": "if n ≤ 3 then (n - 1) ^ 2 else (n ^ 3 - n) / 6 - 1",
@@ -829,7 +829,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 174,
+      "line": 176,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.pinFrankl",
       "snippet": "if n ≤ 3 then (n - 1) ^ 2 else (n ^ 3 - n) / 6 - 1",
@@ -843,7 +843,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 655,
+      "line": 657,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.pow2_complement_sum_parity_sharpening",
       "snippet": "(hcard : ℱ.card = 2 ^ m - 2)",
@@ -857,7 +857,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 650,
+      "line": 652,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.pow2_distinct_sizes_sum",
       "snippet": "∑ s ∈ Finset.Ico 2 (2 ^ m), s = (2 ^ (m - 1) - 1) * 2 ^ m + (2 ^ (m - 1) - 1) ∧",
@@ -871,7 +871,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 169,
+      "line": 171,
       "kind": "division_operator",
       "declaration": "CernyAutomata.primalCubicRatio",
       "snippet": "7 / 48 + 2 * primalPhi k / (258 * (k : ℚ)) ^ 3",
@@ -886,7 +886,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 566,
+      "line": 568,
       "kind": "division_operator",
       "declaration": "CernyAutomata.primalCubicRatio_closed_form",
       "snippet": "shitovConst + (49575 * (k : ℚ) ^ 2 - 1101 * (k : ℚ) + 6) /",
@@ -901,7 +901,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 566,
+      "line": 568,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.primalCubicRatio_closed_form",
       "snippet": "shitovConst + (49575 * (k : ℚ) ^ 2 - 1101 * (k : ℚ) + 6) /",
@@ -912,7 +912,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 570,
+      "line": 572,
       "kind": "division_operator",
       "declaration": "CernyAutomata.primalCubicRatio_k20",
       "snippet": "primalCubicRatio 20 = 45449829331 / 274776192000 ∧",
@@ -927,7 +927,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 143,
+      "line": 145,
       "kind": "division_operator",
       "declaration": "CernyAutomata.primalLam",
       "snippet": "if z < shitovX0 / 4 then",
@@ -942,7 +942,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 166,
+      "line": 168,
       "kind": "division_operator",
       "declaration": "CernyAutomata.primalPhi",
       "snippet": "∑ r ∈ Finset.Icc (50 * k) (129 * k), min ((r : ℚ) ^ 2 / 4) (primalPrefixTS k r)",
@@ -957,7 +957,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 156,
+      "line": 158,
       "kind": "division_operator",
       "declaration": "CernyAutomata.primalS",
       "snippet": "((50 * k : ℚ) + 1) / 4",
@@ -972,7 +972,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 158,
+      "line": 160,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.primalS",
       "snippet": "1 / 2 - 1 / (4 * (r : ℚ))",
@@ -983,7 +983,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 724,
+      "line": 726,
       "kind": "division_operator",
       "declaration": "CernyAutomata.rystsovSinkDFA_exact_rt",
       "snippet": "HasExactResetThreshold (RystsovSinkDFA n hn) (n * (n - 1) / 2)",
@@ -998,7 +998,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 724,
+      "line": 726,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.rystsovSinkDFA_exact_rt",
       "snippet": "HasExactResetThreshold (RystsovSinkDFA n hn) (n * (n - 1) / 2)",
@@ -1012,7 +1012,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 604,
+      "line": 606,
       "kind": "division_operator",
       "declaration": "CernyAutomata.rystsov_le_as24ClosedPoly",
       "snippet": "n * (n - 1) / 2 ≤ as24ClosedPoly n",
@@ -1027,7 +1027,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 604,
+      "line": 606,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.rystsov_le_as24ClosedPoly",
       "snippet": "n * (n - 1) / 2 ≤ as24ClosedPoly n",
@@ -1041,7 +1041,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 721,
+      "line": 723,
       "kind": "division_operator",
       "declaration": "CernyAutomata.rystsov_sink_reset_threshold_le",
       "snippet": "HasResetThresholdAtMost A (Fintype.card Q * (Fintype.card Q - 1) / 2)",
@@ -1069,7 +1069,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 130,
+      "line": 132,
       "kind": "division_operator",
       "declaration": "CernyAutomata.shitovConst",
       "snippet": "def shitovConst : ℚ := 8257 / 49923",
@@ -1084,7 +1084,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 132,
+      "line": 134,
       "kind": "division_operator",
       "declaration": "CernyAutomata.shitovG",
       "snippet": "def shitovG : ℚ := 125 / 258",
@@ -1099,7 +1099,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 136,
+      "line": 138,
       "kind": "division_operator",
       "declaration": "CernyAutomata.shitovH",
       "snippet": "def shitovH : ℚ := shitovG * (1 / 2 - shitovG)",
@@ -1114,7 +1114,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 134,
+      "line": 136,
       "kind": "division_operator",
       "declaration": "CernyAutomata.shitovX0",
       "snippet": "def shitovX0 : ℚ := 25 / 129",
@@ -1129,7 +1129,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 186,
+      "line": 188,
       "kind": "division_operator",
       "declaration": "CernyAutomata.szykulaPoly",
       "snippet": "(85059 * n ^ 3 + 90024 * n ^ 2 + 196504 * n - 10648) / 511104",
@@ -1144,7 +1144,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 186,
+      "line": 188,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.szykulaPoly",
       "snippet": "(85059 * n ^ 3 + 90024 * n ^ 2 + 196504 * n - 10648) / 511104",
@@ -1171,7 +1171,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 183,
+      "line": 185,
       "kind": "division_operator",
       "declaration": "CernyAutomata.threeRegimeClosedPoly",
       "snippet": "(41285 * n ^ 3 + 349461 * n ^ 2) / 249615",
@@ -1186,7 +1186,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 752,
+      "line": 754,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.wielandt_exact_rt",
       "snippet": "HasExactResetThreshold (WielandtDFA n hn) (n ^ 2 - 3 * n + 3)",
@@ -1200,7 +1200,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 716,
+      "line": 718,
       "kind": "nat_truncating_sub",
       "declaration": "CernyAutomata.wielandt_upper_bound",
       "snippet": "HasResetThresholdAtMost (WielandtDFA n hn) (n ^ 2 - 3 * n + 3)",
@@ -1257,17 +1257,17 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "CernyAutomata/Sanity.lean",
   "source_files": 28,
-  "sources_sha256": "ab049229184337f2d9f935dccea5a9ef3bc8391b9b165ea062424d3303ae86d0",
+  "sources_sha256": "cd29d321323b0efe2d9455db2a8ca04c5adb3bbeab4216efc4007715f7631eb6",
   "per_file_sha256": {
     "CernyAutomata.lean": "f5042352ebcbbc392a3a6c7d078e61889dae6da955ada10620faf71d42f8eb53",
     "CernyAutomata/AutomatonBounds.lean": "68fa2c4ee7ebee394a6cbfe8e38dc0fe73a5bf43b4b21b37a4cdbe5d8de5f5a5",
     "CernyAutomata/Basic.lean": "d16c0ac12dc0b372966d693cdef9033e96c3c033ef1736202441ad5d05a9f887",
     "CernyAutomata/CernyWielandtLaws.lean": "6cd1db9f3d31dd7ced53e03afc382010b81ae99bb69a3e8e5b83defa04e5866e",
     "CernyAutomata/Defs.lean": "b8f371ece69292fe81192ef1e9ecd17e439c37284ab2accb51950aa1a5eefb06",
-    "CernyAutomata/ExtremalWitnesses.lean": "2d6c5851cd76e6950d854cf4c4b17881ddd6a0b91c2d24dbd5696d7153d976ee",
+    "CernyAutomata/ExtremalWitnesses.lean": "a9ef4ff0bf7d84183d40a31db47d8a3a7bb9aa5c1a22c3cbd3cb29ae5f6ba090",
     "CernyAutomata/FranklBound.lean": "4c636c6b6463ab3c3eb434b94264ee169216604297a8b120ccb9775f92283b00",
-    "CernyAutomata/KariCorank.lean": "49761699da8435a1f9255fe4d531390e738f3026fac2ad01fc7fc852d4fe9d06",
-    "CernyAutomata/PinRank3.lean": "61e6092f9cb77f70ff2d72e3043345c49dc3715a0c898e7a79bbcc049eaf0248",
+    "CernyAutomata/KariCorank.lean": "0a622a48e4c660b4b4b33a4a0a80af7780a4fd150f9bf29726f06f6ddc46723f",
+    "CernyAutomata/PinRank3.lean": "5c08743aacef80f86a824687adc379930340da7c111d70b1514dcaf35afa79bb",
     "CernyAutomata/PrimalDualBarrier.lean": "975960e15f819d08532fa7eff3057bfdcebf87fabb9d4f92ab8f2c8c0cb75643",
     "CernyAutomata/RREFAndPowerOfTwo.lean": "4b8aa6812ea03100d9267f57dc91548bac01cacc6f4bf92afeb93a52ba715ca8",
     "CernyAutomata/Sanity.lean": "ba5c221fa1a1f18fe1419d7f0030b7834ee91e6d005484cb7b7740dbd9e68505",
@@ -1286,19 +1286,19 @@
     "CernyAutomata/SmallProfiles.lean": "782e320df83dd4ac68dc04625dcbe1c90c8e2924587fd0eb812b01ccd4e74cb2",
     "CernyAutomata/SmallProfilesCore.lean": "f63200a6ee098ace8a02c788e29d62550fe6bdf5de75442fe2205829adb49f4b",
     "CernyAutomata/ThreeRegimeQuadratic.lean": "7134dc59c03a9c363d9f8c9eec29cb6c56a4eaa80519286e4ea721ab9babda70",
-    "CernyAutomata/Verify.lean": "c5dfc788be0991d49d8b2b903f6b0edc84978c0f8a2f2896e44007d89a3e9471"
+    "CernyAutomata/Verify.lean": "99f3a36d1d855cc527d34ab06884beeb690f81a04207cbf050e9da8c3a967ae8"
   },
   "inputs_sha256": {
-    "CernyAutomata/Verify.lean": "c5dfc788be0991d49d8b2b903f6b0edc84978c0f8a2f2896e44007d89a3e9471",
+    "CernyAutomata/Verify.lean": "99f3a36d1d855cc527d34ab06884beeb690f81a04207cbf050e9da8c3a967ae8",
     "CernyAutomata.lean": "f5042352ebcbbc392a3a6c7d078e61889dae6da955ada10620faf71d42f8eb53",
     "CernyAutomata/AutomatonBounds.lean": "68fa2c4ee7ebee394a6cbfe8e38dc0fe73a5bf43b4b21b37a4cdbe5d8de5f5a5",
     "CernyAutomata/Basic.lean": "d16c0ac12dc0b372966d693cdef9033e96c3c033ef1736202441ad5d05a9f887",
     "CernyAutomata/CernyWielandtLaws.lean": "6cd1db9f3d31dd7ced53e03afc382010b81ae99bb69a3e8e5b83defa04e5866e",
     "CernyAutomata/Defs.lean": "b8f371ece69292fe81192ef1e9ecd17e439c37284ab2accb51950aa1a5eefb06",
-    "CernyAutomata/ExtremalWitnesses.lean": "2d6c5851cd76e6950d854cf4c4b17881ddd6a0b91c2d24dbd5696d7153d976ee",
+    "CernyAutomata/ExtremalWitnesses.lean": "a9ef4ff0bf7d84183d40a31db47d8a3a7bb9aa5c1a22c3cbd3cb29ae5f6ba090",
     "CernyAutomata/FranklBound.lean": "4c636c6b6463ab3c3eb434b94264ee169216604297a8b120ccb9775f92283b00",
-    "CernyAutomata/KariCorank.lean": "49761699da8435a1f9255fe4d531390e738f3026fac2ad01fc7fc852d4fe9d06",
-    "CernyAutomata/PinRank3.lean": "61e6092f9cb77f70ff2d72e3043345c49dc3715a0c898e7a79bbcc049eaf0248",
+    "CernyAutomata/KariCorank.lean": "0a622a48e4c660b4b4b33a4a0a80af7780a4fd150f9bf29726f06f6ddc46723f",
+    "CernyAutomata/PinRank3.lean": "5c08743aacef80f86a824687adc379930340da7c111d70b1514dcaf35afa79bb",
     "CernyAutomata/PrimalDualBarrier.lean": "975960e15f819d08532fa7eff3057bfdcebf87fabb9d4f92ab8f2c8c0cb75643",
     "CernyAutomata/RREFAndPowerOfTwo.lean": "4b8aa6812ea03100d9267f57dc91548bac01cacc6f4bf92afeb93a52ba715ca8",
     "CernyAutomata/Sink5Bound.lean": "1bc9c59578124ec5caef52f450f680d1f49ec339a804c0fd6142b8b9f6333b89",

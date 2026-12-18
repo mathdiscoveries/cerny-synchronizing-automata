@@ -54,7 +54,7 @@ sources:
     id: "https://doi.org/10.1016/S0304-0208(08)73432-7"
     type: paper
     location: "Ann. Discrete Math. 17 (1983), 535-548"
-    relationship: formalizes
+    relationship: independently-proves
     note: "Abstract and survey accounts consulted (together with full-text citations in Szykula 2018 and de Bondt 2018/2022); full text not read locally. Introduces the subset-compression reduction paired with Frankl (1982) and states the original nine-letter corank-three theorem (PinRank3Bound: for n >= 4, every synchronizing n-state DFA admits a word of length at most 9 reaching image cardinality / rank at most n - 3, improving Frankl's (n^3 - n)/6 bound by 1 to (n^3 - n)/6 - 1), proved unconditionally here in CernyAutomata/PinRank3.lean (pin_rank3_bound, pin_frankl_dfa_bound_unconditional)."
   - title: "A short and elegant proof of a theorem of J.-E. Pin"
     authors:

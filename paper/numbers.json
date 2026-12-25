@@ -1,0 +1,1596 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "shitov_exact_fraction",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n159_beats_pin_frankl",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n158_below_pin_frankl_false",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n1000_dual_exceeds_one_sixth",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cerny_sum_rank_wall_small",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "wielandt_sum_gt_rt_small",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "av_10": {
+      "auxiliary": false,
+      "key": "av_10",
+      "note": "Theorem 2 avoiding bound at n = 10",
+      "ratio": null,
+      "raw": "64",
+      "tex": "64",
+      "word": "sixty-four"
+    },
+    "av_16": {
+      "auxiliary": false,
+      "key": "av_16",
+      "note": "Theorem 2 avoiding bound at n = 16",
+      "ratio": null,
+      "raw": "184",
+      "tex": "184",
+      "word": "one hundred eighty-four"
+    },
+    "av_32": {
+      "auxiliary": false,
+      "key": "av_32",
+      "note": "Theorem 2 avoiding bound at n = 32",
+      "ratio": null,
+      "raw": "842",
+      "tex": "842",
+      "word": "eight hundred forty-two"
+    },
+    "av_4": {
+      "auxiliary": false,
+      "key": "av_4",
+      "note": "Theorem 2 avoiding bound at n = 4",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "av_5": {
+      "auxiliary": false,
+      "key": "av_5",
+      "note": "Theorem 2 avoiding bound at n = 5",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "av_6": {
+      "auxiliary": false,
+      "key": "av_6",
+      "note": "Theorem 2 avoiding bound at n = 6",
+      "ratio": null,
+      "raw": "20",
+      "tex": "20",
+      "word": "twenty"
+    },
+    "av_64": {
+      "auxiliary": false,
+      "key": "av_64",
+      "note": "Theorem 2 avoiding bound at n = 64",
+      "ratio": null,
+      "raw": "3660",
+      "tex": "3660",
+      "word": "three thousand six hundred sixty"
+    },
+    "av_7": {
+      "auxiliary": false,
+      "key": "av_7",
+      "note": "Theorem 2 avoiding bound at n = 7",
+      "ratio": null,
+      "raw": "28",
+      "tex": "28",
+      "word": "twenty-eight"
+    },
+    "av_8": {
+      "auxiliary": false,
+      "key": "av_8",
+      "note": "Theorem 2 avoiding bound at n = 8",
+      "ratio": null,
+      "raw": "38",
+      "tex": "38",
+      "word": "thirty-eight"
+    },
+    "av_9": {
+      "auxiliary": false,
+      "key": "av_9",
+      "note": "Theorem 2 avoiding bound at n = 9",
+      "ratio": null,
+      "raw": "50",
+      "tex": "50",
+      "word": "fifty"
+    },
+    "bin_sn_2": {
+      "auxiliary": false,
+      "key": "bin_sn_2",
+      "note": "General binary S_n classes n=2",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "bin_sn_3": {
+      "auxiliary": false,
+      "key": "bin_sn_3",
+      "note": "General binary S_n classes n=3",
+      "ratio": null,
+      "raw": "94",
+      "tex": "94",
+      "word": "ninety-four"
+    },
+    "bin_sn_4": {
+      "auxiliary": false,
+      "key": "bin_sn_4",
+      "note": "General binary S_n classes n=4",
+      "ratio": null,
+      "raw": "2185",
+      "tex": "2185",
+      "word": "two thousand one hundred eighty-five"
+    },
+    "bin_sn_5": {
+      "auxiliary": false,
+      "key": "bin_sn_5",
+      "note": "General binary S_n classes n=5",
+      "ratio": null,
+      "raw": "68227",
+      "tex": "68{,}227",
+      "word": "sixty-eight thousand two hundred twenty-seven"
+    },
+    "bin_sns2_2": {
+      "auxiliary": false,
+      "key": "bin_sns2_2",
+      "note": "General binary S_n x S_2 classes n=2",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "bin_sns2_3": {
+      "auxiliary": false,
+      "key": "bin_sns2_3",
+      "note": "General binary S_n x S_2 classes n=3",
+      "ratio": null,
+      "raw": "51",
+      "tex": "51",
+      "word": "fifty-one"
+    },
+    "bin_sns2_4": {
+      "auxiliary": false,
+      "key": "bin_sns2_4",
+      "note": "General binary S_n x S_2 classes n=4",
+      "ratio": null,
+      "raw": "1115",
+      "tex": "1115",
+      "word": "one thousand one hundred fifteen"
+    },
+    "bin_sns2_5": {
+      "auxiliary": false,
+      "key": "bin_sns2_5",
+      "note": "General binary S_n x S_2 classes n=5",
+      "ratio": null,
+      "raw": "34265",
+      "tex": "34{,}265",
+      "word": "thirty-four thousand two hundred sixty-five"
+    },
+    "bridge_count": {
+      "auxiliary": false,
+      "key": "bridge_count",
+      "note": "Count of integers in [159, 842] unimodal bridge",
+      "ratio": null,
+      "raw": "684",
+      "tex": "684",
+      "word": "six hundred eighty-four"
+    },
+    "c8_lam_1": {
+      "auxiliary": false,
+      "key": "c8_lam_1",
+      "note": "Corank threshold lambda_1(C_8)",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "c8_lam_2": {
+      "auxiliary": false,
+      "key": "c8_lam_2",
+      "note": "Corank threshold lambda_2(C_8)",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "c8_lam_3": {
+      "auxiliary": false,
+      "key": "c8_lam_3",
+      "note": "Corank threshold lambda_3(C_8)",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "c8_lam_4": {
+      "auxiliary": false,
+      "key": "c8_lam_4",
+      "note": "Corank threshold lambda_4(C_8)",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "c8_lam_5": {
+      "auxiliary": false,
+      "key": "c8_lam_5",
+      "note": "Corank threshold lambda_5(C_8)",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "c8_lam_6": {
+      "auxiliary": false,
+      "key": "c8_lam_6",
+      "note": "Corank threshold lambda_6(C_8)",
+      "ratio": null,
+      "raw": "24",
+      "tex": "24",
+      "word": "twenty-four"
+    },
+    "c8_rt": {
+      "auxiliary": false,
+      "key": "c8_rt",
+      "note": "Reset threshold of C_8",
+      "ratio": null,
+      "raw": "49",
+      "tex": "49",
+      "word": "forty-nine"
+    },
+    "c8_sum": {
+      "auxiliary": false,
+      "key": "c8_sum",
+      "note": "Sum_{k=2}^8 c_max(C_8, k)",
+      "ratio": null,
+      "raw": "70",
+      "tex": "70",
+      "word": "seventy"
+    },
+    "dual_1000": {
+      "auxiliary": false,
+      "key": "dual_1000",
+      "note": "Un-capped telescoping dual floor at n = 1000",
+      "ratio": null,
+      "raw": "165566213",
+      "tex": "165{,}566{,}213",
+      "word": null
+    },
+    "dual_1000_excess": {
+      "auxiliary": false,
+      "key": "dual_1000_excess",
+      "note": "Dual excess above +1/6 n^2 at n = 1000",
+      "ratio": null,
+      "raw": "4839",
+      "tex": "4839",
+      "word": "four thousand eight hundred thirty-nine"
+    },
+    "eul_10": {
+      "auxiliary": false,
+      "key": "eul_10",
+      "note": "Theorem 2 2^m-parity Eulerian bound at n = 10",
+      "ratio": null,
+      "raw": "65",
+      "tex": "65",
+      "word": "sixty-five"
+    },
+    "eul_16": {
+      "auxiliary": false,
+      "key": "eul_16",
+      "note": "Theorem 2 2^m-parity Eulerian bound at n = 16",
+      "ratio": null,
+      "raw": "190",
+      "tex": "190",
+      "word": "one hundred ninety"
+    },
+    "eul_32": {
+      "auxiliary": false,
+      "key": "eul_32",
+      "note": "Theorem 2 2^m-parity Eulerian bound at n = 32",
+      "ratio": null,
+      "raw": "862",
+      "tex": "862",
+      "word": "eight hundred sixty-two"
+    },
+    "eul_4": {
+      "auxiliary": false,
+      "key": "eul_4",
+      "note": "Theorem 2 2^m-parity Eulerian bound at n = 4",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "eul_5": {
+      "auxiliary": false,
+      "key": "eul_5",
+      "note": "Theorem 2 2^m-parity Eulerian bound at n = 5",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "eul_6": {
+      "auxiliary": false,
+      "key": "eul_6",
+      "note": "Theorem 2 2^m-parity Eulerian bound at n = 6",
+      "ratio": null,
+      "raw": "19",
+      "tex": "19",
+      "word": "nineteen"
+    },
+    "eul_64": {
+      "auxiliary": false,
+      "key": "eul_64",
+      "note": "Theorem 2 2^m-parity Eulerian bound at n = 64",
+      "ratio": null,
+      "raw": "3710",
+      "tex": "3710",
+      "word": "three thousand seven hundred ten"
+    },
+    "eul_7": {
+      "auxiliary": false,
+      "key": "eul_7",
+      "note": "Theorem 2 2^m-parity Eulerian bound at n = 7",
+      "ratio": null,
+      "raw": "28",
+      "tex": "28",
+      "word": "twenty-eight"
+    },
+    "eul_8": {
+      "auxiliary": false,
+      "key": "eul_8",
+      "note": "Theorem 2 2^m-parity Eulerian bound at n = 8",
+      "ratio": null,
+      "raw": "38",
+      "tex": "38",
+      "word": "thirty-eight"
+    },
+    "eul_9": {
+      "auxiliary": false,
+      "key": "eul_9",
+      "note": "Theorem 2 2^m-parity Eulerian bound at n = 9",
+      "ratio": null,
+      "raw": "51",
+      "tex": "51",
+      "word": "fifty-one"
+    },
+    "eul_cls_3": {
+      "auxiliary": false,
+      "key": "eul_cls_3",
+      "note": "Binary Eulerian sync classes n=3",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "eul_cls_4": {
+      "auxiliary": false,
+      "key": "eul_cls_4",
+      "note": "Binary Eulerian sync classes n=4",
+      "ratio": null,
+      "raw": "34",
+      "tex": "34",
+      "word": "thirty-four"
+    },
+    "eul_cls_5": {
+      "auxiliary": false,
+      "key": "eul_cls_5",
+      "note": "Binary Eulerian sync classes n=5",
+      "ratio": null,
+      "raw": "379",
+      "tex": "379",
+      "word": "three hundred seventy-nine"
+    },
+    "eul_cls_6": {
+      "auxiliary": false,
+      "key": "eul_cls_6",
+      "note": "Binary Eulerian sync classes n=6",
+      "ratio": null,
+      "raw": "4129",
+      "tex": "4129",
+      "word": "four thousand one hundred twenty-nine"
+    },
+    "eul_ext_3": {
+      "auxiliary": false,
+      "key": "eul_ext_3",
+      "note": "Binary Eulerian extremal classes n=3",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "eul_ext_4": {
+      "auxiliary": false,
+      "key": "eul_ext_4",
+      "note": "Binary Eulerian extremal classes n=4",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "eul_ext_5": {
+      "auxiliary": false,
+      "key": "eul_ext_5",
+      "note": "Binary Eulerian extremal classes n=5",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "eul_ext_6": {
+      "auxiliary": false,
+      "key": "eul_ext_6",
+      "note": "Binary Eulerian extremal classes n=6",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "eul_max_3": {
+      "auxiliary": false,
+      "key": "eul_max_3",
+      "note": "Binary Eulerian max rt n=3",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "eul_max_4": {
+      "auxiliary": false,
+      "key": "eul_max_4",
+      "note": "Binary Eulerian max rt n=4",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "eul_max_5": {
+      "auxiliary": false,
+      "key": "eul_max_5",
+      "note": "Binary Eulerian max rt n=5",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "eul_max_6": {
+      "auxiliary": false,
+      "key": "eul_max_6",
+      "note": "Binary Eulerian max rt n=6",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "eul_max_at_3": {
+      "auxiliary": false,
+      "key": "eul_max_at_3",
+      "note": "Binary Eulerian max at n=3",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "eul_max_at_4": {
+      "auxiliary": false,
+      "key": "eul_max_at_4",
+      "note": "Binary Eulerian max at n=4",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "eul_max_at_5": {
+      "auxiliary": false,
+      "key": "eul_max_at_5",
+      "note": "Binary Eulerian max at n=5",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "eul_max_at_6": {
+      "auxiliary": false,
+      "key": "eul_max_at_6",
+      "note": "Binary Eulerian max at n=6",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "eul_raw_10": {
+      "auxiliary": false,
+      "key": "eul_raw_10",
+      "note": "Pre-parity Q-RREF Pivot 2A Eulerian bound at n = 10",
+      "ratio": null,
+      "raw": "65",
+      "tex": "65",
+      "word": "sixty-five"
+    },
+    "eul_raw_16": {
+      "auxiliary": false,
+      "key": "eul_raw_16",
+      "note": "Pre-parity Q-RREF Pivot 2A Eulerian bound at n = 16",
+      "ratio": null,
+      "raw": "191",
+      "tex": "191",
+      "word": "one hundred ninety-one"
+    },
+    "eul_raw_32": {
+      "auxiliary": false,
+      "key": "eul_raw_32",
+      "note": "Pre-parity Q-RREF Pivot 2A Eulerian bound at n = 32",
+      "ratio": null,
+      "raw": "863",
+      "tex": "863",
+      "word": "eight hundred sixty-three"
+    },
+    "eul_raw_4": {
+      "auxiliary": false,
+      "key": "eul_raw_4",
+      "note": "Pre-parity Q-RREF Pivot 2A Eulerian bound at n = 4",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "eul_raw_5": {
+      "auxiliary": false,
+      "key": "eul_raw_5",
+      "note": "Pre-parity Q-RREF Pivot 2A Eulerian bound at n = 5",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "eul_raw_6": {
+      "auxiliary": false,
+      "key": "eul_raw_6",
+      "note": "Pre-parity Q-RREF Pivot 2A Eulerian bound at n = 6",
+      "ratio": null,
+      "raw": "19",
+      "tex": "19",
+      "word": "nineteen"
+    },
+    "eul_raw_64": {
+      "auxiliary": false,
+      "key": "eul_raw_64",
+      "note": "Pre-parity Q-RREF Pivot 2A Eulerian bound at n = 64",
+      "ratio": null,
+      "raw": "3711",
+      "tex": "3711",
+      "word": "three thousand seven hundred eleven"
+    },
+    "eul_raw_7": {
+      "auxiliary": false,
+      "key": "eul_raw_7",
+      "note": "Pre-parity Q-RREF Pivot 2A Eulerian bound at n = 7",
+      "ratio": null,
+      "raw": "28",
+      "tex": "28",
+      "word": "twenty-eight"
+    },
+    "eul_raw_8": {
+      "auxiliary": false,
+      "key": "eul_raw_8",
+      "note": "Pre-parity Q-RREF Pivot 2A Eulerian bound at n = 8",
+      "ratio": null,
+      "raw": "39",
+      "tex": "39",
+      "word": "thirty-nine"
+    },
+    "eul_raw_9": {
+      "auxiliary": false,
+      "key": "eul_raw_9",
+      "note": "Pre-parity Q-RREF Pivot 2A Eulerian bound at n = 9",
+      "ratio": null,
+      "raw": "51",
+      "tex": "51",
+      "word": "fifty-one"
+    },
+    "k6_emax": {
+      "auxiliary": false,
+      "key": "k6_emax",
+      "note": "Max extension threshold of K_6",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "k6_lam4": {
+      "auxiliary": false,
+      "key": "k6_lam4",
+      "note": "Corank threshold lambda_4(K_6)",
+      "ratio": null,
+      "raw": "17",
+      "tex": "17",
+      "word": "seventeen"
+    },
+    "k6_rt": {
+      "auxiliary": false,
+      "key": "k6_rt",
+      "note": "Reset threshold of Kari K_6",
+      "ratio": null,
+      "raw": "25",
+      "tex": "25",
+      "word": "twenty-five"
+    },
+    "k6_sum": {
+      "auxiliary": false,
+      "key": "k6_sum",
+      "note": "Sum c_max(K_6)",
+      "ratio": null,
+      "raw": "29",
+      "tex": "29",
+      "word": "twenty-nine"
+    },
+    "kari_10": {
+      "auxiliary": false,
+      "key": "kari_10",
+      "note": "Kari bound at n = 10",
+      "ratio": null,
+      "raw": "73",
+      "tex": "73",
+      "word": "seventy-three"
+    },
+    "kari_16": {
+      "auxiliary": false,
+      "key": "kari_16",
+      "note": "Kari bound at n = 16",
+      "ratio": null,
+      "raw": "211",
+      "tex": "211",
+      "word": "two hundred eleven"
+    },
+    "kari_32": {
+      "auxiliary": false,
+      "key": "kari_32",
+      "note": "Kari bound at n = 32",
+      "ratio": null,
+      "raw": "931",
+      "tex": "931",
+      "word": "nine hundred thirty-one"
+    },
+    "kari_4": {
+      "auxiliary": false,
+      "key": "kari_4",
+      "note": "Kari bound at n = 4",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "kari_5": {
+      "auxiliary": false,
+      "key": "kari_5",
+      "note": "Kari bound at n = 5",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "kari_6": {
+      "auxiliary": false,
+      "key": "kari_6",
+      "note": "Kari bound at n = 6",
+      "ratio": null,
+      "raw": "21",
+      "tex": "21",
+      "word": "twenty-one"
+    },
+    "kari_64": {
+      "auxiliary": false,
+      "key": "kari_64",
+      "note": "Kari bound at n = 64",
+      "ratio": null,
+      "raw": "3907",
+      "tex": "3907",
+      "word": "three thousand nine hundred seven"
+    },
+    "kari_7": {
+      "auxiliary": false,
+      "key": "kari_7",
+      "note": "Kari bound at n = 7",
+      "ratio": null,
+      "raw": "31",
+      "tex": "31",
+      "word": "thirty-one"
+    },
+    "kari_8": {
+      "auxiliary": false,
+      "key": "kari_8",
+      "note": "Kari bound at n = 8",
+      "ratio": null,
+      "raw": "43",
+      "tex": "43",
+      "word": "forty-three"
+    },
+    "kari_9": {
+      "auxiliary": false,
+      "key": "kari_9",
+      "note": "Kari bound at n = 9",
+      "ratio": null,
+      "raw": "57",
+      "tex": "57",
+      "word": "fifty-seven"
+    },
+    "l10_first": {
+      "auxiliary": false,
+      "key": "l10_first",
+      "note": "Earliest Szykula Lemma 10 crossover n",
+      "ratio": null,
+      "raw": "361",
+      "tex": "361",
+      "word": "three hundred sixty-one"
+    },
+    "l10_perm": {
+      "auxiliary": false,
+      "key": "l10_perm",
+      "note": "Permanent Szykula Lemma 10 crossover n",
+      "ratio": null,
+      "raw": "415",
+      "tex": "415",
+      "word": "four hundred fifteen"
+    },
+    "lp_first": {
+      "auxiliary": false,
+      "key": "lp_first",
+      "note": "Earliest coupled LP crossover n",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "lp_n15_pf": {
+      "auxiliary": false,
+      "key": "lp_n15_pf",
+      "note": "Pin-Frankl bound at n = 15",
+      "ratio": null,
+      "raw": "559",
+      "tex": "559",
+      "word": "five hundred fifty-nine"
+    },
+    "lp_n15_val": {
+      "auxiliary": false,
+      "key": "lp_n15_val",
+      "note": "Coupled LP value at n = 15",
+      "ratio": null,
+      "raw": "558",
+      "tex": "558",
+      "word": "five hundred fifty-eight"
+    },
+    "lp_n25_pf": {
+      "auxiliary": false,
+      "key": "lp_n25_pf",
+      "note": "Pin-Frankl bound at n = 25",
+      "ratio": null,
+      "raw": "2599",
+      "tex": "2599",
+      "word": "two thousand five hundred ninety-nine"
+    },
+    "lp_n25_val": {
+      "auxiliary": false,
+      "key": "lp_n25_val",
+      "note": "Coupled LP value at n = 25",
+      "ratio": null,
+      "raw": "2595",
+      "tex": "2595",
+      "word": "two thousand five hundred ninety-five"
+    },
+    "lp_perm": {
+      "auxiliary": false,
+      "key": "lp_perm",
+      "note": "Permanent coupled LP crossover n",
+      "ratio": null,
+      "raw": "25",
+      "tex": "25",
+      "word": "twenty-five"
+    },
+    "martyugin7_rt": {
+      "auxiliary": false,
+      "key": "martyugin7_rt",
+      "note": "Martyugin n=7 binary Eulerian rt",
+      "ratio": null,
+      "raw": "22",
+      "tex": "22",
+      "word": "twenty-two"
+    },
+    "min_slack_n": {
+      "auxiliary": false,
+      "key": "min_slack_n",
+      "note": "Minimum quadratic beta0 slack state count n",
+      "ratio": null,
+      "raw": "171",
+      "tex": "171",
+      "word": "one hundred seventy-one"
+    },
+    "n158_pf": {
+      "auxiliary": false,
+      "key": "n158_pf",
+      "note": "Pin-Frankl bound at n = 158",
+      "ratio": null,
+      "raw": "657358",
+      "tex": "657{,}358",
+      "word": "six hundred fifty-seven thousand three hundred fifty-eight"
+    },
+    "n158_poly": {
+      "auxiliary": false,
+      "key": "n158_poly",
+      "note": "Closed +1/5 n^2 poly at n = 158",
+      "ratio": null,
+      "raw": "657361",
+      "tex": "657{,}361",
+      "word": "six hundred fifty-seven thousand three hundred sixty-one"
+    },
+    "n159_margin": {
+      "auxiliary": false,
+      "key": "n159_margin",
+      "note": "Pin-Frankl minus poly at n = 159",
+      "ratio": null,
+      "raw": "30",
+      "tex": "30",
+      "word": "thirty"
+    },
+    "n159_pf": {
+      "auxiliary": false,
+      "key": "n159_pf",
+      "note": "Pin-Frankl bound at n = 159",
+      "ratio": null,
+      "raw": "669919",
+      "tex": "669{,}919",
+      "word": "six hundred sixty-nine thousand nine hundred nineteen"
+    },
+    "n159_poly": {
+      "auxiliary": false,
+      "key": "n159_poly",
+      "note": "Closed +1/5 n^2 poly at n = 159",
+      "ratio": null,
+      "raw": "669889",
+      "tex": "669{,}889",
+      "word": "six hundred sixty-nine thousand eight hundred eighty-nine"
+    },
+    "n3_irr4": {
+      "auxiliary": false,
+      "key": "n3_irr4",
+      "note": "n=3 irreducible synchronizing cores at rt=4",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "n3_orb_nonsync": {
+      "auxiliary": false,
+      "key": "n3_orb_nonsync",
+      "note": "Non-synchronizing reduced orbits at n=3",
+      "ratio": null,
+      "raw": "44",
+      "tex": "44",
+      "word": "forty-four"
+    },
+    "n3_orb_rt1": {
+      "auxiliary": false,
+      "key": "n3_orb_rt1",
+      "note": "n=3 reduced orbits with rt=1",
+      "ratio": null,
+      "raw": "9793024",
+      "tex": "9{,}793{,}024",
+      "word": null
+    },
+    "n3_orb_rt2": {
+      "auxiliary": false,
+      "key": "n3_orb_rt2",
+      "note": "n=3 reduced orbits with rt=2",
+      "ratio": null,
+      "raw": "1399900",
+      "tex": "1{,}399{,}900",
+      "word": null
+    },
+    "n3_orb_rt3": {
+      "auxiliary": false,
+      "key": "n3_orb_rt3",
+      "note": "n=3 reduced orbits with rt=3",
+      "ratio": null,
+      "raw": "360",
+      "tex": "360",
+      "word": "three hundred sixty"
+    },
+    "n3_orb_rt4": {
+      "auxiliary": false,
+      "key": "n3_orb_rt4",
+      "note": "n=3 reduced orbits with rt=4",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "n3_orb_sync": {
+      "auxiliary": false,
+      "key": "n3_orb_sync",
+      "note": "Synchronizing reduced orbits at n=3",
+      "ratio": null,
+      "raw": "11193299",
+      "tex": "11{,}193{,}299",
+      "word": null
+    },
+    "n3_orb_total": {
+      "auxiliary": false,
+      "key": "n3_orb_total",
+      "note": "Total reduced action-set orbits at n=3",
+      "ratio": null,
+      "raw": "11193343",
+      "tex": "11{,}193{,}343",
+      "word": null
+    },
+    "n4_arb_irr8": {
+      "auxiliary": false,
+      "key": "n4_arb_irr8",
+      "note": "n=4 irreducible cores at rt=8",
+      "ratio": null,
+      "raw": "26",
+      "tex": "26",
+      "word": "twenty-six"
+    },
+    "n4_arb_irr9": {
+      "auxiliary": false,
+      "key": "n4_arb_irr9",
+      "note": "n=4 irreducible cores at rt=9",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "n4_arb_rt8": {
+      "auxiliary": false,
+      "key": "n4_arb_rt8",
+      "note": "n=4 arbitrary-alphabet reduced DFAs at rt=8",
+      "ratio": null,
+      "raw": "447",
+      "tex": "447",
+      "word": "four hundred forty-seven"
+    },
+    "n4_arb_rt9": {
+      "auxiliary": false,
+      "key": "n4_arb_rt9",
+      "note": "n=4 arbitrary-alphabet reduced DFAs at rt=9",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "n4_rt9_a2": {
+      "auxiliary": false,
+      "key": "n4_rt9_a2",
+      "note": "n=4 reduced DFAs at rt=9 with alphabet size 2",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "n4_rt9_a3": {
+      "auxiliary": false,
+      "key": "n4_rt9_a3",
+      "note": "n=4 reduced DFAs at rt=9 with alphabet size 3",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "n4_rt9_a4": {
+      "auxiliary": false,
+      "key": "n4_rt9_a4",
+      "note": "n=4 reduced DFAs at rt=9 with alphabet size 4",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "n4_rt9_a5": {
+      "auxiliary": false,
+      "key": "n4_rt9_a5",
+      "note": "n=4 reduced DFAs at rt=9 with alphabet size 5",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "one_fifth_1000": {
+      "auxiliary": false,
+      "key": "one_fifth_1000",
+      "note": "Proved +1/5 n^2 floor at n = 1000",
+      "ratio": null,
+      "raw": "165594707",
+      "tex": "165{,}594{,}707",
+      "word": null
+    },
+    "one_sixth_1000": {
+      "auxiliary": false,
+      "key": "one_sixth_1000",
+      "note": "Candidate +1/6 n^2 floor at n = 1000",
+      "ratio": null,
+      "raw": "165561374",
+      "tex": "165{,}561{,}374",
+      "word": null
+    },
+    "poly_cross_1_5": {
+      "auxiliary": false,
+      "key": "poly_cross_1_5",
+      "note": "Permanent crossover n for +1/5 n^2 poly",
+      "ratio": null,
+      "raw": "159",
+      "tex": "159",
+      "word": "one hundred fifty-nine"
+    },
+    "poly_cross_7_5": {
+      "auxiliary": false,
+      "key": "poly_cross_7_5",
+      "note": "Coarse +7/5 n^2 poly crossover n",
+      "ratio": null,
+      "raw": "1101",
+      "tex": "1101",
+      "word": "one thousand one hundred one"
+    },
+    "primal_k20_den": {
+      "auxiliary": false,
+      "key": "primal_k20_den",
+      "note": "Exact primal ratio denominator at k = 20",
+      "ratio": null,
+      "raw": "274776192000",
+      "tex": "274{,}776{,}192{,}000",
+      "word": null
+    },
+    "primal_k20_n": {
+      "auxiliary": false,
+      "key": "primal_k20_n",
+      "note": "Finite primal state count 258 * 20",
+      "ratio": null,
+      "raw": "5160",
+      "tex": "5160",
+      "word": "five thousand one hundred sixty"
+    },
+    "primal_k20_num": {
+      "auxiliary": false,
+      "key": "primal_k20_num",
+      "note": "Exact primal ratio numerator at k = 20",
+      "ratio": null,
+      "raw": "45449829331",
+      "tex": "45{,}449{,}829{,}331",
+      "word": null
+    },
+    "r5_rt": {
+      "auxiliary": false,
+      "key": "r5_rt",
+      "note": "Reset threshold of Roman R_5",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "r5_sum": {
+      "auxiliary": false,
+      "key": "r5_sum",
+      "note": "Sum c_max(R_5)",
+      "ratio": null,
+      "raw": "19",
+      "tex": "19",
+      "word": "nineteen"
+    },
+    "sc_avoid_2": {
+      "auxiliary": false,
+      "key": "sc_avoid_2",
+      "note": "SC binary avoiding classes n=2",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "sc_avoid_3": {
+      "auxiliary": false,
+      "key": "sc_avoid_3",
+      "note": "SC binary avoiding classes n=3",
+      "ratio": null,
+      "raw": "21",
+      "tex": "21",
+      "word": "twenty-one"
+    },
+    "sc_avoid_4": {
+      "auxiliary": false,
+      "key": "sc_avoid_4",
+      "note": "SC binary avoiding classes n=4",
+      "ratio": null,
+      "raw": "395",
+      "tex": "395",
+      "word": "three hundred ninety-five"
+    },
+    "sc_avoid_5": {
+      "auxiliary": false,
+      "key": "sc_avoid_5",
+      "note": "SC binary avoiding classes n=5",
+      "ratio": null,
+      "raw": "10180",
+      "tex": "10{,}180",
+      "word": "ten thousand one hundred eighty"
+    },
+    "sc_ext_2": {
+      "auxiliary": false,
+      "key": "sc_ext_2",
+      "note": "SC binary extremal avoiding class count n=2",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "sc_ext_3": {
+      "auxiliary": false,
+      "key": "sc_ext_3",
+      "note": "SC binary extremal avoiding class count n=3",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "sc_ext_4": {
+      "auxiliary": false,
+      "key": "sc_ext_4",
+      "note": "SC binary extremal avoiding class count n=4",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "sc_ext_5": {
+      "auxiliary": false,
+      "key": "sc_ext_5",
+      "note": "SC binary extremal avoiding class count n=5",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "sc_max_at_2": {
+      "auxiliary": false,
+      "key": "sc_max_at_2",
+      "note": "SC binary max at n=2",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "sc_max_at_3": {
+      "auxiliary": false,
+      "key": "sc_max_at_3",
+      "note": "SC binary max at n=3",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "sc_max_at_4": {
+      "auxiliary": false,
+      "key": "sc_max_at_4",
+      "note": "SC binary max at n=4",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "sc_max_at_5": {
+      "auxiliary": false,
+      "key": "sc_max_at_5",
+      "note": "SC binary max at n=5",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "shitov_dec": {
+      "auxiliary": false,
+      "key": "shitov_dec",
+      "note": "Six-decimal outward-close summary of 8257/49923",
+      "ratio": null,
+      "raw": "0.165395",
+      "tex": "0.165395",
+      "word": null
+    },
+    "shitov_den": {
+      "auxiliary": false,
+      "key": "shitov_den",
+      "note": "Reduced denominator of Shitov constant",
+      "ratio": null,
+      "raw": "49923",
+      "tex": "49{,}923",
+      "word": "forty-nine thousand nine hundred twenty-three"
+    },
+    "shitov_gcd": {
+      "auxiliary": false,
+      "key": "shitov_gcd",
+      "note": "gcd(132112, 798768)",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "shitov_h_den": {
+      "auxiliary": false,
+      "key": "shitov_h_den",
+      "note": "h = g*(1/2 - g) denominator",
+      "ratio": null,
+      "raw": "16641",
+      "tex": "16{,}641",
+      "word": "sixteen thousand six hundred forty-one"
+    },
+    "shitov_h_num": {
+      "auxiliary": false,
+      "key": "shitov_h_num",
+      "note": "h = g*(1/2 - g) numerator",
+      "ratio": null,
+      "raw": "125",
+      "tex": "125",
+      "word": "one hundred twenty-five"
+    },
+    "shitov_num": {
+      "auxiliary": false,
+      "key": "shitov_num",
+      "note": "Reduced numerator of Shitov constant",
+      "ratio": null,
+      "raw": "8257",
+      "tex": "8257",
+      "word": "eight thousand two hundred fifty-seven"
+    },
+    "shitov_typo_gcd": {
+      "auxiliary": false,
+      "key": "shitov_typo_gcd",
+      "note": "gcd(132121, 798768) for transposed numerator check",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "shitov_unred_den": {
+      "auxiliary": false,
+      "key": "shitov_unred_den",
+      "note": "Unreduced denominator from 7/48 + 2*15625/1597536",
+      "ratio": null,
+      "raw": "798768",
+      "tex": "798{,}768",
+      "word": "seven hundred ninety-eight thousand seven hundred sixty-eight"
+    },
+    "shitov_unred_num": {
+      "auxiliary": false,
+      "key": "shitov_unred_num",
+      "note": "Unreduced numerator 798768 * B*",
+      "ratio": null,
+      "raw": "132112",
+      "tex": "132{,}112",
+      "word": "one hundred thirty-two thousand one hundred twelve"
+    },
+    "sink6_rt": {
+      "auxiliary": false,
+      "key": "sink6_rt",
+      "note": "Binary n=6 sink witness rt",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "sink_bin_max_5": {
+      "auxiliary": false,
+      "key": "sink_bin_max_5",
+      "note": "Exhaustive binary sink max rt at n=5",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "sink_rys_5": {
+      "auxiliary": false,
+      "key": "sink_rys_5",
+      "note": "Rystsov sink ceiling n(n-1)/2 at n=5",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "sink_rys_6": {
+      "auxiliary": false,
+      "key": "sink_rys_6",
+      "note": "Rystsov sink ceiling n(n-1)/2 at n=6",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "sporadics_count": {
+      "auxiliary": false,
+      "key": "sporadics_count",
+      "note": "Count of non-Cerny irreducibly synchronizing extremals 3 <= n <= 6",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "szy26_raw_10": {
+      "auxiliary": false,
+      "key": "szy26_raw_10",
+      "note": "Szykula 2026 Cor. 20 discrete bound at n = 10",
+      "ratio": null,
+      "raw": "70",
+      "tex": "70",
+      "word": "seventy"
+    },
+    "szy26_raw_16": {
+      "auxiliary": false,
+      "key": "szy26_raw_16",
+      "note": "Szykula 2026 Cor. 20 discrete bound at n = 16",
+      "ratio": null,
+      "raw": "196",
+      "tex": "196",
+      "word": "one hundred ninety-six"
+    },
+    "szy26_raw_32": {
+      "auxiliary": false,
+      "key": "szy26_raw_32",
+      "note": "Szykula 2026 Cor. 20 discrete bound at n = 32",
+      "ratio": null,
+      "raw": "870",
+      "tex": "870",
+      "word": "eight hundred seventy"
+    },
+    "szy26_raw_4": {
+      "auxiliary": false,
+      "key": "szy26_raw_4",
+      "note": "Szykula 2026 Cor. 20 discrete bound at n = 4",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "szy26_raw_5": {
+      "auxiliary": false,
+      "key": "szy26_raw_5",
+      "note": "Szykula 2026 Cor. 20 discrete bound at n = 5",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "szy26_raw_6": {
+      "auxiliary": false,
+      "key": "szy26_raw_6",
+      "note": "Szykula 2026 Cor. 20 discrete bound at n = 6",
+      "ratio": null,
+      "raw": "22",
+      "tex": "22",
+      "word": "twenty-two"
+    },
+    "szy26_raw_64": {
+      "auxiliary": false,
+      "key": "szy26_raw_64",
+      "note": "Szykula 2026 Cor. 20 discrete bound at n = 64",
+      "ratio": null,
+      "raw": "3720",
+      "tex": "3720",
+      "word": "three thousand seven hundred twenty"
+    },
+    "szy26_raw_7": {
+      "auxiliary": false,
+      "key": "szy26_raw_7",
+      "note": "Szykula 2026 Cor. 20 discrete bound at n = 7",
+      "ratio": null,
+      "raw": "31",
+      "tex": "31",
+      "word": "thirty-one"
+    },
+    "szy26_raw_8": {
+      "auxiliary": false,
+      "key": "szy26_raw_8",
+      "note": "Szykula 2026 Cor. 20 discrete bound at n = 8",
+      "ratio": null,
+      "raw": "42",
+      "tex": "42",
+      "word": "forty-two"
+    },
+    "szy26_raw_9": {
+      "auxiliary": false,
+      "key": "szy26_raw_9",
+      "note": "Szykula 2026 Cor. 20 discrete bound at n = 9",
+      "ratio": null,
+      "raw": "55",
+      "tex": "55",
+      "word": "fifty-five"
+    },
+    "szy_av_10": {
+      "auxiliary": false,
+      "key": "szy_av_10",
+      "note": "Szykula avoiding bound at n = 10",
+      "ratio": null,
+      "raw": "74",
+      "tex": "74",
+      "word": "seventy-four"
+    },
+    "szy_av_16": {
+      "auxiliary": false,
+      "key": "szy_av_16",
+      "note": "Szykula avoiding bound at n = 16",
+      "ratio": null,
+      "raw": "212",
+      "tex": "212",
+      "word": "two hundred twelve"
+    },
+    "szy_av_32": {
+      "auxiliary": false,
+      "key": "szy_av_32",
+      "note": "Szykula avoiding bound at n = 32",
+      "ratio": null,
+      "raw": "932",
+      "tex": "932",
+      "word": "nine hundred thirty-two"
+    },
+    "szy_av_4": {
+      "auxiliary": false,
+      "key": "szy_av_4",
+      "note": "Szykula avoiding bound at n = 4",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "szy_av_5": {
+      "auxiliary": false,
+      "key": "szy_av_5",
+      "note": "Szykula avoiding bound at n = 5",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "szy_av_6": {
+      "auxiliary": false,
+      "key": "szy_av_6",
+      "note": "Szykula avoiding bound at n = 6",
+      "ratio": null,
+      "raw": "22",
+      "tex": "22",
+      "word": "twenty-two"
+    },
+    "szy_av_64": {
+      "auxiliary": false,
+      "key": "szy_av_64",
+      "note": "Szykula avoiding bound at n = 64",
+      "ratio": null,
+      "raw": "3908",
+      "tex": "3908",
+      "word": "three thousand nine hundred eight"
+    },
+    "szy_av_7": {
+      "auxiliary": false,
+      "key": "szy_av_7",
+      "note": "Szykula avoiding bound at n = 7",
+      "ratio": null,
+      "raw": "32",
+      "tex": "32",
+      "word": "thirty-two"
+    },
+    "szy_av_8": {
+      "auxiliary": false,
+      "key": "szy_av_8",
+      "note": "Szykula avoiding bound at n = 8",
+      "ratio": null,
+      "raw": "44",
+      "tex": "44",
+      "word": "forty-four"
+    },
+    "szy_av_9": {
+      "auxiliary": false,
+      "key": "szy_av_9",
+      "note": "Szykula avoiding bound at n = 9",
+      "ratio": null,
+      "raw": "58",
+      "tex": "58",
+      "word": "fifty-eight"
+    },
+    "szykula_poly_cross": {
+      "auxiliary": false,
+      "key": "szykula_poly_cross",
+      "note": "Szykula Theorem 11 crossover n",
+      "ratio": null,
+      "raw": "724",
+      "tex": "724",
+      "word": "seven hundred twenty-four"
+    },
+    "tel_159": {
+      "auxiliary": false,
+      "key": "tel_159",
+      "note": "Sharpened telescoping dual at n = 159",
+      "ratio": null,
+      "raw": "665218",
+      "tex": "665{,}218",
+      "word": "six hundred sixty-five thousand two hundred eighteen"
+    },
+    "tel_first": {
+      "auxiliary": false,
+      "key": "tel_first",
+      "note": "Earliest sharpened telescoping crossover n",
+      "ratio": null,
+      "raw": "42",
+      "tex": "42",
+      "word": "forty-two"
+    },
+    "tel_perm": {
+      "auxiliary": false,
+      "key": "tel_perm",
+      "note": "Permanent sharpened telescoping crossover n",
+      "ratio": null,
+      "raw": "58",
+      "tex": "58",
+      "word": "fifty-eight"
+    },
+    "tern3_at": {
+      "auxiliary": false,
+      "key": "tern3_at",
+      "note": "Ternary n=3 witness avoiding threshold",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "tern3_rt": {
+      "auxiliary": false,
+      "key": "tern3_rt",
+      "note": "Ternary n=3 avoiding witness rt",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "w8_rt": {
+      "auxiliary": false,
+      "key": "w8_rt",
+      "note": "Reset threshold of W_8",
+      "ratio": null,
+      "raw": "43",
+      "tex": "43",
+      "word": "forty-three"
+    },
+    "w8_sum": {
+      "auxiliary": false,
+      "key": "w8_sum",
+      "note": "Sum_{k=2}^8 c_max(W_8, k)",
+      "ratio": null,
+      "raw": "65",
+      "tex": "65",
+      "word": "sixty-five"
+    }
+  }
+}

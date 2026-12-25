@@ -1,0 +1,6 @@
+=== Cerny Synchronizing Automata Figures Receipt ===
+dpi: 300
+hero_graphic.png: sha256=611fbec09fe5d8adda7de79178994a70c571db8e1f09639b52562941f220412c pixels=(1857, 534) aspect=3.48 print_scale=1.0005x print_font_pt=[8.0, 8.6]
+discovery_architecture.png: sha256=1e3eb50002bfcf9d2e058169ca7497c0d8095cce79a7b83eb41820fb703ef725 pixels=(3780, 1635)
+explicit_cubic_regimes.png: sha256=8d3153427c202216bbe2e8f68526c1e08596d65dd11b029149a56fc356796fca pixels=(3240, 1860)
+cerny_wielandt_extremals.png: sha256=72659cfe3fec99ac4b83284ae94e0850efce56d3b9b7fd15bfd9ed1d0147565c pixels=(3240, 1740)

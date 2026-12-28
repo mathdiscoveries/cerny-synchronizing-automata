@@ -77,7 +77,7 @@ def szykula_poly_bound(n):
 
 
 def closed_poly_1_5_bound(n):
-    """Theorem 1 sharpened two-term floor((8257/49923) n^3 + (1/5) n^2)."""
+    """Theorem 8 all-n DFA bound floor((8257/49923) n^3 + (1/5) n^2)."""
     return (41285 * (n ** 3) + 49923 * (n ** 2)) // 249615
 
 
@@ -447,7 +447,7 @@ def szykula26_cor20_discrete(n):
 
 
 def eulerian_pow2_bound(n):
-    """Theorem 2 Eulerian / pseudo-Eulerian bound with 2^m parity -1."""
+    """Eulerian and pseudo-Eulerian reset bound with 2^m parity -1 (Theorem 18, Proposition 19)."""
     return eulerian_pivot2a_bound(n) - (1 if is_pow2_ge4(n) else 0)
 
 
@@ -457,7 +457,8 @@ def szykula_avoiding_bound(n):
 
 
 def avoiding_pivot_bound(n):
-    """Theorem 2 strongly connected avoiding bound for n >= 3."""
+    """Avoiding bound: Proposition 20 for synchronizing strongly connected
+    DFAs with n >= 4; the n = 3 value 4 is Szykula (2018) Corollary 5."""
     if n == 3:
         return 4
     r_val = floor_log2_pos(n - 3)

@@ -4,9 +4,10 @@ These are the programs of the paper, with the files they read and write. The Lea
 
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
-| `paper/compute.py` | Hermetic zero-float computation driver for Cerny synchronizing automata. | Section 6 | 82 s |
-| `paper/figures/make_figures.py` | Generate all four 300-DPI figures for Draft 3 of the Cerny automata manuscript. | Section 6 | 85 s |
-| `paper/verifiers/cerny_certificates.py` | Deterministic zero-float exact verifiers for Cerny synchronizing automata. | Section 6 | 76 s |
+| `paper/compute.py` | Hermetic zero-float computation driver for Cerny synchronizing automata. | Section 6 | 22 s |
+| `paper/figures/make_figures.py` | Generate all four 300-DPI figures for Draft 3 of the Cerny automata manuscript. | Section 6 | 20 s |
+| `paper/ouropen_emit.py` | Zero-dependency value emitter for standalone `compute.py` scripts. | not named in the text | used by `compute.py` |
+| `paper/verifiers/cerny_certificates.py` | Deterministic zero-float exact verifiers for Cerny synchronizing automata. | Section 6 | used by `compute.py`, `figures/make_figures.py` |
 
 ## What rests on a program
 
@@ -19,19 +20,14 @@ These are the programs of the paper, with the files they read and write. The Lea
 ## How to run
 
 Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte. Pictures were not compared: they, their file sizes and their checksums depend on the drawing library.
-They need Python 3 and matplotlib, numpy, verifiers.
+These records are from earlier runs that were not repeated for this page: `verifiers/cerny_certificates.out`.
+They need Python 3 and matplotlib, numpy.
 
-## What was run again, and what was not
-
-On 25 December 2026, on a Linux machine:
-
-- `compute.py` and `verifiers/cerny_certificates.py` ran in full and gave the recorded numbers again. The rational linear programs, the interval checks for the sporadic groups and the two censuses are not proved in Lean; they rest on these programs.
-
-These files belong to the edition 2026-12-13-v6 of the paper.
+These files belong to the edition 2026-12-28-v7 of the paper.
 
 ## Checksums
 
 `SHA256SUMS` lists every file here; check with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
 
-- `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `f6b121229561d39d763446a5eb412070ad372d116ebcb7db4f8e54e82eeb13c2`; of this copy: `99897db42b0cbbfd2693a038c4262cd58403a33d2e32657a9259d6ffc57bd549`.
+- `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `04fd022253834bce856796c7b403372d149d3d49617915c8c90044d097c0ffd8`; of this copy: `eb99279f927dc0bd23599151f4aa53b00bc9f9eb8c42131c171464922b7ea937`.
 - `ouropen_emit.py`: internal names in comments and messages are neutral, and the output always goes beside the script. SHA-256 of the original: `5578a23615177f555320f150c94aa2c9e13c7e4a982bcbbb709a754b1b91abf1`; of this copy: `5ed4857b29129e76e61fdac0cadfffec920caf0bb12b533b98408cf656c1ee2f`.

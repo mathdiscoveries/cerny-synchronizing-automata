@@ -90,9 +90,9 @@ def main() -> None:
         e.emit(f'kari_{n_val}', cc.kari_eulerian_bound(n_val), note=f'Kari bound at n = {n_val}')
         e.emit(f'szy26_raw_{n_val}', cc.szykula26_cor20_discrete(n_val), note=f'Szykula 2026 Cor. 20 discrete bound at n = {n_val}')
         e.emit(f'eul_raw_{n_val}', cc.eulerian_pivot2a_bound(n_val), note=f'Pre-parity Q-RREF Pivot 2A Eulerian bound at n = {n_val}')
-        e.emit(f'eul_{n_val}', cc.eulerian_pow2_bound(n_val), note=f'Theorem 2 2^m-parity Eulerian bound at n = {n_val}')
+        e.emit(f'eul_{n_val}', cc.eulerian_pow2_bound(n_val), note=f'Eulerian reset bound with 2^m parity (Theorem 18, Proposition 19) at n = {n_val}')
         e.emit(f'szy_av_{n_val}', cc.szykula_avoiding_bound(n_val), note=f'Szykula avoiding bound at n = {n_val}')
-        e.emit(f'av_{n_val}', cc.avoiding_pivot_bound(n_val), note=f'Theorem 2 avoiding bound at n = {n_val}')
+        e.emit(f'av_{n_val}', cc.avoiding_pivot_bound(n_val), note=f'Avoiding bound (Proposition 20) at n = {n_val}')
 
     # C_n, W_n, and 8 sporadics
     c8_cor = cw['cerny'][8]['coranks']

@@ -180,6 +180,222 @@ sources:
     location: "Int. J. Found. Comput. Sci. 30(1) (2019), 29-60 (https://arxiv.org/abs/1801.10436)"
     relationship: background
     note: "Full text of arXiv:1801.10436v3 consulted. Unrestricted-alphabet classification of extremal synchronizing DFAs through n <= 7, confirming the 8 non-Cerny irreducibly synchronizing extremals on 3 <= n <= 6 states."
+  - title: "An efficient algorithm finds noticeable trends and examples concerning the Cerny conjecture"
+    authors:
+      - "Avraham N. Trahtman"
+    id: "https://arxiv.org/abs/0709.1197"
+    type: paper
+    location: "MFCS 2006, LNCS 4162 (2006), 789-800 (arXiv:0709.1197)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Full arXiv text read. Introduces the sporadic extremal examples B_3 and T_{3,1}, T_{3,2}, T_{4,1}, T_{4,2} profiled in Lean here."
+  - title: "Slowly Synchronizing Automata and Digraphs"
+    authors:
+      - "Dmitry Ananichev"
+      - "Vladimir Gusev"
+      - "Mikhail Volkov"
+    id: "https://doi.org/10.1007/978-3-642-15155-2_7"
+    type: paper
+    location: "MFCS 2010, LNCS 6281 (2010), 55-65"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Abstract and survey accounts consulted; full text not read locally. Introduces the Wielandt automaton family W_n and establishes its exact classical reset threshold rt(W_n) = n^2 - 3n + 3 (n >= 3) via the Sylvester-Frobenius number F(n - 1, n) = n^2 - 3n + 1, recovered independently here by wielandt_exact_rt within the broader family of exact C_n/W_n compression, extension, and avoidance laws. Published/alternate record: arXiv:1005.0129."
+  - title: "Synchronizing automata on quasi Eulerian digraph"
+    authors:
+      - "Mikhail V. Berlinkov"
+    id: "https://arxiv.org/abs/1203.3402"
+    type: paper
+    location: "arXiv:1203.3402 (2012)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract read. Quadratic bounds on reset thresholds of quasi-Eulerian automata. Related work named in the companion paper; not used in the Lean development."
+  - title: "The Černý conjecture for small automata: experimental report"
+    authors:
+      - "Jakub Kowalski"
+      - "Marek Szykuła"
+    id: "arXiv:1301.2092"
+    type: paper
+    location: "https://arxiv.org/abs/1301.2092"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Reset thresholds of automata with two cycle lengths"
+    authors:
+      - "Vladimir V. Gusev"
+      - "Elena V. Pribavkina"
+    id: "https://arxiv.org/abs/1403.3992"
+    type: paper
+    location: "arXiv:1403.3992 (2014)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract read. Reset thresholds of colorings of primitive digraphs with two cycle lengths. Related work named in the companion paper; not used in the Lean development."
+  - title: "Generating Synchronizing Automata with Large Reset Lengths"
+    authors:
+      - "Andrzej Kisielewicz"
+      - "Marek Szykuła"
+    id: "arXiv:1404.3311"
+    type: paper
+    location: "https://arxiv.org/abs/1404.3311"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Algebraic synchronization criterion and computing reset words"
+    authors:
+      - "Mikhail Berlinkov"
+      - "Marek Szykuła"
+    id: "https://arxiv.org/abs/1412.8363"
+    type: paper
+    location: "arXiv:1412.8363 (2014)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract read. Algebraic upper bounds on reset thresholds of automata with a short word of small rank. Related work named in the companion paper; not used in the Lean development."
+  - title: "The Cerny conjecture and 1-contracting automata"
+    authors:
+      - "Henk Don"
+    id: "arXiv:1507.06070"
+    type: paper
+    location: "https://arxiv.org/abs/1507.06070"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Synchronizing Automata with Extremal Properties"
+    authors:
+      - "Andrzej Kisielewicz"
+      - "Marek Szykuła"
+    id: "arXiv:1608.01268"
+    type: paper
+    location: "https://arxiv.org/abs/1608.01268"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "A new lower bound for reset threshold of synchronizing automata with sink state"
+    authors:
+      - "Dmitry Ananichev"
+    id: "arXiv:1701.07954"
+    type: paper
+    location: "https://arxiv.org/abs/1701.07954"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "On the interplay between Babai and Cerny's conjectures"
+    authors:
+      - "François Gonze"
+      - "Vladimir Gusev"
+      - "Balázs Gerencsér"
+      - "Raphaël M. Jungers"
+      - "Mikhail V. Volkov"
+    id: "arXiv:1704.04047"
+    type: paper
+    location: "https://arxiv.org/abs/1704.04047"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Preimage problems for deterministic finite automata"
+    authors:
+      - "Mikhail V. Berlinkov"
+      - "Robert Ferens"
+      - "Marek Szykuła"
+    id: "https://doi.org/10.1016/j.jcss.2020.08.002"
+    type: paper
+    location: "J. Comput. Syst. Sci. 115 (2021), 214-234 (arXiv:1704.08233)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract read. Complexity of extending, totally extending and avoiding words. Related work named in the companion paper; not used in the Lean development."
+  - title: "Matrix approach to synchronizing automata"
+    authors:
+      - "A. N. Trahtman"
+    id: "arXiv:1904.07694"
+    type: paper
+    location: "https://arxiv.org/abs/1904.07694"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Synchronizing times for k-sets in automata"
+    authors:
+      - "Natalie C. Behague"
+      - "J. Robert Johnson"
+    id: "https://doi.org/10.37236/9819"
+    type: paper
+    location: "Electron. J. Combin. 29(3) (2022), P3.41 (arXiv:2008.12166)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract read. Shortest words mapping k states onto one state. Related work named in the companion paper; not used in the Lean development."
+  - title: "Reset thresholds of transformation monoids"
+    authors:
+      - "Igor Rystsov"
+      - "Marek Szykuła"
+    id: "arXiv:2309.08321"
+    type: paper
+    location: "https://arxiv.org/abs/2309.08321"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Cerny type automata and rank conjecture"
+    authors:
+      - "Igor Rystsov"
+    id: "arXiv:2501.19166"
+    type: paper
+    location: "https://arxiv.org/abs/2501.19166"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "List of Results on the Černý Conjecture and Reset Thresholds for Synchronizing Automata"
+    authors:
+      - "Mikhail V. Volkov"
+    id: "arXiv:2508.15655"
+    type: paper
+    location: "https://arxiv.org/abs/2508.15655"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "The Černý conjecture for one-cluster automata via annular spectral descent"
+    authors:
+      - "Yinfeng Zhu"
+    id: "https://arxiv.org/abs/2607.19675"
+    type: paper
+    location: "arXiv:2607.19675 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract read. Proves the Cerny conjecture for synchronizing one-cluster automata. Related work named in the companion paper; not used in the Lean development."
+  - title: "Certificates for short extending words in a finite automaton"
+    authors:
+      - "Michele Miccinesi"
+    id: "https://arxiv.org/abs/2609.21603"
+    type: paper
+    location: "arXiv:2609.21603 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract read. Certificates for extending words of length at most n - 1. Related work named in the companion paper; not used in the Lean development."
+  - title: "Avoid-or-compress words for reachable images missing four or five states"
+    authors:
+      - "Qichao Wang"
+      - "Daoyu Dong"
+    id: "https://arxiv.org/abs/2610.39833"
+    type: paper
+    location: "arXiv:2610.39833 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract read. Longest shortest avoid-or-compress words for reachable images missing four or five states. Related work named in the companion paper; not used in the Lean development."
+  - title: "On the structure of possible minimal counterexamples to the Černý conjecture"
+    authors:
+      - "Emanuele Rodaro"
+      - "Riccardo Venturi"
+    id: "https://arxiv.org/abs/2612.02285"
+    type: paper
+    location: "arXiv:2612.02285 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract read. Structure of a smallest possible counterexample to the Cerny conjecture. Related work named in the companion paper; not used in the Lean development."
+  - title: "An asymptotic bound of 0.111n^3 for the reset thresholds of synchronizing automata"
+    authors:
+      - "Qichao Wang"
+      - "Daoyu Dong"
+    id: "https://arxiv.org/abs/2612.32328"
+    type: paper
+    location: "arXiv:2612.32328 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract read. Proves limsup R_n/n^3 < 0.111 for the largest reset threshold R_n of n-state automata, a smaller leading constant than the 8257/49923 of the explicit bound here. Related work named in the companion paper; not used in the Lean development."
 
 related_formalizations: []
 
